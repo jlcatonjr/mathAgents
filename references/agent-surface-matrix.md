@@ -19,6 +19,7 @@
 | `conflict-resolution` | ✓ | ✓ | ✓ | ✓ |
 | `content-enricher` | ✓ | ✓ | ✓ | ✓ |
 | `counterexample-hunter` | ✓ | ✓ | ✓ | ✓ |
+| `devops-bloat` | ✓ | ✓ | ✓ | — |
 | `engine-advisor` | ✓ | ✓ | ✓ | ✓ |
 | `evaluation-expert` | ✓ | ✓ | ✓ | ✓ |
 | `fidelity-auditor` | ✓ | ✓ | ✓ | ✓ |
@@ -34,6 +35,8 @@
 | `orchestrator` | ✓ | ✓ | ✓ | ✓ |
 | `output-compiler` | ✓ | ✓ | ✓ | ✓ |
 | `post-production-auditor` | ✓ | ✓ | ✓ | ✓ |
+| `pr-manager` | ✓ | ✓ | ✓ | — |
+| `pr-notifier` | ✓ | ✓ | ✓ | — |
 | `primary-producer` | ✓ | ✓ | ✓ | ✓ |
 | `proof-dossiers-expert` | ✓ | ✓ | ✓ | ✓ |
 | `proof-library-expert` | ✓ | ✓ | ✓ | ✓ |
@@ -51,12 +54,29 @@
 | `visual-designer` | ✓ | ✓ | ✓ | ✓ |
 | `work-summarizer` | ✓ | ✓ | ✓ | ✓ |
 
-## Gaps (0 of 42 agents)
+## Gaps (3 of 45 agents)
 
-Every agent exists on every present surface.
+### `devops-bloat` — missing on codex
+
+- claude: Read, Grep, Glob — read-only
+- copilot: read, search — read-only
+- goose: developer, summon — may write and run commands (assume so)
+
+### `pr-manager` — missing on codex
+
+- claude: Read, Grep, Glob — read-only
+- copilot: read, search, execute — may write and run commands (assume so)
+- goose: developer, summon — may write and run commands (assume so)
+
+### `pr-notifier` — missing on codex
+
+- claude: Read, Grep, Glob — read-only
+- copilot: read, search — read-only
+- goose: developer, summon — may write and run commands (assume so)
+
 ## Project-Specific Notes that differ by surface
 
-Rules in an agent's notes reach only the surfaces that carry them: `axiom-auditor`, `code-hygiene`, `counterexample-hunter`, `engine-advisor`, `fidelity-auditor`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `orchestrator`, `proof-strategist`, `security`, `statement-formalizer`, `tactic-planner`.
+Rules in an agent's notes reach only the surfaces that carry them: `axiom-auditor`, `code-hygiene`, `counterexample-hunter`, `devops-bloat`, `engine-advisor`, `fidelity-auditor`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `orchestrator`, `pr-manager`, `pr-notifier`, `proof-strategist`, `security`, `statement-formalizer`, `tactic-planner`.
 
 ## Skills by surface
 

@@ -4,7 +4,8 @@
 # build-logs must name it (tests/test_refresh_guard.py). Move it only in a release, with an @security row (on main, which
 # is no release line, also by an operator decision that brings it in line with what main already carries):
 #   both lines pin the peeled commit of a verified signed tag (docs/release-policy.md §3). On main both follow the 1.3
-#   line: researchteam v1.3.0 + agentteams v1.3.0 (plan T3 pin-v130, 1.3.0 metaplan, 2026-11-25). The 1.2 -> 1.3 line
+#   line: researchteam v1.3.1 + agentteams v1.3.3 (agentteams 1.3.3 fleet wave, 2026-11-29; a same-line move: no
+#   release-line rows). The 1.3.0 pin was researchteam v1.3.0 + agentteams v1.3.0 (T3 pin-v130, 2026-11-25); its 1.2 -> 1.3 line
 #   move drops both .tag= lines, then --write-lock with both tags (no --sync-extras; §3, amendment 3), under the
 #   operator-signed rows release-line-agentteams-1.3 and release-line-researchteam-1.3 (policy amendment 3, PR #39).
 #   S-10 is met through the operator-signed toolchain-group file (sequence 5, parent row
@@ -19,9 +20,9 @@
 # Release-locked (the .tag= lines): researchteam's managed scripts/agentteams_autosync_gate.sh follows the locked tags'
 # release line, verified, and never rewrites this file to main. The schedule resumes only by its own PR and the
 # operator's signed Rule 11 row (docs/release-policy.md §4).
-# researchteam tag v1.3.0 (tag object 68d0dcd8, signed SHA256:IPdnLwlF…, verified 2026-11-25)
-researchteam=jlcatonjr/researchteam@570724f5792412c2427763b4c6b102e33a9493e9
-researchteam.tag=v1.3.0
-# agentteams tag v1.3.0 (tag object 1621402d, signed SHA256:IPdnLwlF…, verified 2026-11-24 and 2026-11-25)
-agentteams=jlcatonjr/agentteams@536306d2502e3db338846677f2d37489531ac8e7
-agentteams.tag=v1.3.0
+# researchteam tag v1.3.1 (tag object 1e7e297b, signed SHA256:IPdnLwlF…, verified 2026-11-29)
+researchteam=jlcatonjr/researchteam@9250432733856cdd483aa814049141af64237e40
+researchteam.tag=v1.3.1
+# agentteams tag v1.3.3 (tag object bdca94c1, signed SHA256:IPdnLwlF…, verified 2026-11-28 and 2026-11-29)
+agentteams=jlcatonjr/agentteams@894d688ab830a1164160f035691d8927105d739f
+agentteams.tag=v1.3.3

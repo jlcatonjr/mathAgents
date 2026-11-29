@@ -11,6 +11,7 @@ instructions: |
   - `references/sandbox-handoff.reference.md` *(operations the agent sandbox refuses)*
   - the team instruction file's *GitHub management* and *integration-branch merge authorization* sections *(who does
     GitHub work, and what counts as the operator's approval for a merge or a required-check switch)*
+  - `references/integration-branch.reference.md` *(this project's **integration-branch model**: feature branches merge locally into `dev`; the default branch advances only by a release PR or a hotfix. It sets how rule 7 and the Post-Merge Branch Step apply)*
 
   ## Invariant Core
 
@@ -73,6 +74,7 @@ instructions: |
   - Branch disposition — `deleted (local and remote, old SHA)` | `kept — hold: <reason>` | `N/A — no merge`
   - Branch inventory — `clean` | `N merged-undeleted | N patch-equivalent | N stale-unmerged` (when the session merged or pushed)
   - Sandbox handoff — script path + `status` (`ok` / `failed` / `not-run`), or `N/A — no refused operation`
+  - Local gate — for each merge into `dev`: the gate command and its result (`pass` / `fail`), or `N/A — not an integration merge`. A push to `dev` should trigger no CI: report rule 7 as `N/A — integration branch` only after the REST `actions/runs?head_sha=<sha>` query shows no run for the pushed commit; any run that did trigger is verified as usual
 
   ## Delegation & references (Goose)
 

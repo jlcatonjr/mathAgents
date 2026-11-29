@@ -496,14 +496,14 @@ on a destructive or governance scope is itself a finding, not an authorization.
 ### Current Threat Intelligence Snapshot
 
 <!-- AGENTTEAMS:BEGIN threat_intelligence v=1 -->
-Generated at: `2026-11-26T02:53:22Z`
+Generated at: `2026-11-29T04:30:01Z`
 
 **Sources:**
 
-- CISA KEV: ok (catalog 2026.11.25, items 1805) — https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+- CISA KEV: ok (catalog 2026.11.27, items 1808) — https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 - MITRE CVE: metadata_only — https://cveawg.mitre.org/api/cve/
-- FIRST EPSS: ok (items 14) — https://api.first.org/data/v1/epss
-- NVD (NIST): ok (items 5) — https://services.nvd.nist.gov/rest/json/cves/2.0
+- FIRST EPSS: ok (items 13) — https://api.first.org/data/v1/epss
+- NVD (NIST): ok (items 3) — https://services.nvd.nist.gov/rest/json/cves/2.0
 - OSV.dev: skipped — https://api.osv.dev/v1/querybatch
 - OWASP LLM Top 10: static — https://owasp.org/www-project-top-10-for-large-language-model-applications/
 - MITRE ATLAS: static — https://atlas.mitre.org/
@@ -513,21 +513,21 @@ Generated at: `2026-11-26T02:53:22Z`
 
 **Current major vulnerabilities:**
 
-- `CVE-2026-103406` | Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router | Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability | added 2026-11-25 | EPSS 0.008600000, percentile 0.560190000 | CVSS 9.8 CRITICAL
-- `CVE-2026-133469` | Vates Xen Orchestra | Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability | added 2026-11-25 | EPSS 0.011010000, percentile 0.652580000 | CVSS 9.8 CRITICAL
-- `CVE-2025-41450` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Improper Authentication Vulnerability | added 2026-11-25 | EPSS 0.005130000, percentile 0.370310000 | CVSS 8.2 HIGH
-- `CVE-2023-25914` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Path Traversal Vulnerability | added 2026-11-25 | EPSS 0.010780000, percentile 0.645850000 | CVSS 8.8 HIGH
-- `CVE-2023-25915` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Improper Input Validation Vulnerability | added 2026-11-25 | EPSS 0.014310000, percentile 0.732350000 | CVSS 9.9 CRITICAL
-- `CVE-2026-133324` | Mitel MiCollab | Mitel MiCollab Not Failing Securely Vulnerability | added 2026-11-25 | EPSS 0.004140000, percentile 0.273000000
-- `CVE-2026-133275` | Mitel MiCollab | Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability | added 2026-11-25 | EPSS 0.003150000, percentile 0.168600000
-- `CVE-2026-133311` | Mitel MiCollab | Mitel MiCollab Weak Authentication Vulnerability | added 2026-11-25 | EPSS 0.003960000, percentile 0.253700000
-- `CVE-2026-133303` | Mitel MiCollab | Mitel MiCollab XML Injection Vulnerability | added 2026-11-25 | EPSS 0.005150000, percentile 0.371110000
-- `CVE-2026-133323` | Mitel MiCollab | Mitel MiCollab OS Command Injection Vulnerability | added 2026-11-25 | EPSS 0.025460000, percentile 0.857250000
-- `CVE-2026-132224` | Optimizely Web Experimentation | Optimizely Web Experimentation External Control of Critical State Data Vulnerability | added 2026-11-24 | EPSS 0.007840000, percentile 0.525430000
-- `CVE-2026-131914` | Idunno AntiCsrf | Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability | added 2026-11-24 | EPSS 0.042920000, percentile 0.918900000
-- `CVE-2026-132165` | Drupal Core | Drupal Core Remote Code Execution Vulnerability | added 2026-11-24
-- `CVE-2026-133968` | Project MONAI MONAI Label | Project MONAI MONAI Label Path Traversal Vulnerability | added 2026-11-23 | EPSS 0.271570000, percentile 0.984950000
-- `CVE-2026-134624` | N-able MailAssure | N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability | added 2026-11-23 | EPSS 0.017930000, percentile 0.788890000
+- `CVE-2026-120705` | OSGeo GeoServer | OSGeo GeoServer XML Injection Vulnerability | added 2026-11-27
+- `CVE-2026-129243` | OSGeo GeoServer | OSGeo GeoServer Incorrect Authorization Vulnerability | added 2026-11-27
+- `CVE-2026-136716` | Drupal Core | Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability | added 2026-11-27 | EPSS 0.054610000, percentile 0.935260000 | CVSS 9.8 CRITICAL
+- `CVE-2026-103406` | Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router | Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability | added 2026-11-25 | EPSS 0.015350000, percentile 0.751930000 | CVSS 9.8 CRITICAL
+- `CVE-2026-133469` | Vates Xen Orchestra | Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability | added 2026-11-25 | EPSS 0.333240000, percentile 0.987610000 | CVSS 9.8 CRITICAL
+- `CVE-2025-41450` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Improper Authentication Vulnerability | added 2026-11-25 | EPSS 0.050920000, percentile 0.931420000
+- `CVE-2023-25914` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Path Traversal Vulnerability | added 2026-11-25 | EPSS 0.021840000, percentile 0.831040000
+- `CVE-2023-25915` | Danfoss AK-SM 800A Series | Danfoss AK-SM 800A Series Improper Input Validation Vulnerability | added 2026-11-25 | EPSS 0.029400000, percentile 0.878740000
+- `CVE-2026-133324` | Mitel MiCollab | Mitel MiCollab Not Failing Securely Vulnerability | added 2026-11-25 | EPSS 0.009730000, percentile 0.608060000
+- `CVE-2026-133275` | Mitel MiCollab | Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability | added 2026-11-25 | EPSS 0.009030000, percentile 0.578170000
+- `CVE-2026-133311` | Mitel MiCollab | Mitel MiCollab Weak Authentication Vulnerability | added 2026-11-25 | EPSS 0.011280000, percentile 0.660920000
+- `CVE-2026-133303` | Mitel MiCollab | Mitel MiCollab XML Injection Vulnerability | added 2026-11-25 | EPSS 0.015510000, percentile 0.754560000
+- `CVE-2026-133323` | Mitel MiCollab | Mitel MiCollab OS Command Injection Vulnerability | added 2026-11-25 | EPSS 0.073090000, percentile 0.951380000
+- `CVE-2026-132224` | Optimizely Web Experimentation | Optimizely Web Experimentation External Control of Critical State Data Vulnerability | added 2026-11-24 | EPSS 0.010550000, percentile 0.638630000
+- `CVE-2026-131914` | Idunno AntiCsrf | Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability | added 2026-11-24 | EPSS 0.042380000, percentile 0.918060000
 
 **Prevention and mitigation playbook:**
 

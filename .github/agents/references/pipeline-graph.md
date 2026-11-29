@@ -42,6 +42,7 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `conflict-resolution` | governance | No | edit, search, read |
 | `content-enricher` | domain | Yes | read, edit, search |
 | `counterexample-hunter` | unknown | No | read, search, execute |
+| `devops-bloat` | unknown | Yes | read, search |
 | `engine-advisor` | unknown | No | read, search |
 | `evaluation-expert` | workstream_expert | No | read, search, agent |
 | `fidelity-auditor` | unknown | No | read, search |
@@ -57,6 +58,8 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `orchestrator` | governance | Yes | read, edit, search, execute, todo, agent |
 | `output-compiler` | domain | No | read, edit, execute |
 | `post-production-auditor` | unknown | No | read, search, execute |
+| `pr-manager` | unknown | Yes | read, search, execute |
+| `pr-notifier` | unknown | No | read, search |
 | `primary-producer` | domain | No | read, edit, search |
 | `proof-dossiers-expert` | workstream_expert | No | read, search, agent |
 | `proof-library-expert` | workstream_expert | No | read, search, agent |
@@ -87,15 +90,16 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `cleanup` | `code-hygiene`, `orchestrator` | `orchestrator` |
 | `code-hygiene` | `orchestrator` | `agent-refactor`, `cleanup`, `conflict-auditor`, `orchestrator`, `security` |
 | `cohesion-repairer` | `orchestrator`, `primary-producer`, `quality-auditor` | `orchestrator`, `quality-auditor` |
-| `conflict-auditor` | `adversarial`, `agent-refactor`, `agent-updater`, `code-hygiene`, `content-enricher`, `interpretation-advisor`, `orchestrator`, `post-production-auditor`, `primary-producer`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `technical-validator`, `work-summarizer` | `agent-updater`, `conflict-resolution`, `orchestrator`, `technical-validator` |
+| `conflict-auditor` | `adversarial`, `agent-refactor`, `agent-updater`, `code-hygiene`, `content-enricher`, `devops-bloat`, `interpretation-advisor`, `orchestrator`, `post-production-auditor`, `primary-producer`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `technical-validator`, `work-summarizer` | `agent-updater`, `conflict-resolution`, `orchestrator`, `technical-validator` |
 | `conflict-resolution` | `conflict-auditor`, `git-operations`, `orchestrator` | `agent-updater`, `orchestrator` |
 | `content-enricher` | `interpretation-advisor` | `adversarial`, `conflict-auditor`, `orchestrator`, `primary-producer`, `technical-validator` |
 | `counterexample-hunter` | `lean-prover`, `orchestrator`, `proof-strategist` | `lean-prover`, `orchestrator` |
+| `devops-bloat` | — | `conflict-auditor`, `orchestrator`, `security` |
 | `engine-advisor` | `orchestrator` | `orchestrator` |
 | `evaluation-expert` | `orchestrator` | `adversarial`, `orchestrator`, `primary-producer`, `reference-manager` |
 | `fidelity-auditor` | `orchestrator` | `orchestrator`, `statement-formalizer` |
 | `format-converter` | `orchestrator`, `output-compiler`, `visual-designer` | `orchestrator`, `output-compiler`, `quality-auditor` |
-| `git-operations` | `orchestrator` | `agent-updater`, `conflict-resolution`, `orchestrator`, `security` |
+| `git-operations` | `orchestrator`, `pr-manager` | `agent-updater`, `conflict-resolution`, `orchestrator`, `security` |
 | `harness-spec-expert` | `orchestrator` | `adversarial`, `orchestrator`, `primary-producer`, `reference-manager` |
 | `interpretation-advisor` | `orchestrator`, `statement-formalizer` | `adversarial`, `conflict-auditor`, `content-enricher`, `orchestrator`, `primary-producer`, `reference-manager`, `technical-validator` |
 | `lean-informalization` | `orchestrator` | `orchestrator`, `reference-manager`, `technical-validator` |
@@ -103,9 +107,11 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `logic-articulator` | `orchestrator`, `proof-strategist`, `tactic-planner` | `adversarial`, `orchestrator`, `proof-strategist`, `tactic-planner` |
 | `methods-review-expert` | `orchestrator` | `adversarial`, `orchestrator`, `primary-producer`, `reference-manager` |
 | `navigator` | `orchestrator` | `orchestrator` |
-| `orchestrator` | `adversarial`, `agent-refactor`, `agent-updater`, `axiom-auditor`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `content-enricher`, `counterexample-hunter`, `engine-advisor`, `evaluation-expert`, `fidelity-auditor`, `format-converter`, `git-operations`, `harness-spec-expert`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `methods-review-expert`, `navigator`, `output-compiler`, `post-production-auditor`, `primary-producer`, `proof-dossiers-expert`, `proof-library-expert`, `proof-strategist`, `quality-auditor`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `security`, `statement-formalizer`, `tactic-planner`, `technical-validator`, `visual-designer`, `work-summarizer` | `adversarial`, `agent-refactor`, `agent-updater`, `axiom-auditor`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `counterexample-hunter`, `engine-advisor`, `evaluation-expert`, `fidelity-auditor`, `format-converter`, `git-operations`, `harness-spec-expert`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `methods-review-expert`, `navigator`, `output-compiler`, `post-production-auditor`, `primary-producer`, `proof-dossiers-expert`, `proof-library-expert`, `proof-strategist`, `quality-auditor`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `security`, `statement-formalizer`, `tactic-planner`, `technical-validator`, `visual-designer`, `work-summarizer` |
+| `orchestrator` | `adversarial`, `agent-refactor`, `agent-updater`, `axiom-auditor`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `content-enricher`, `counterexample-hunter`, `devops-bloat`, `engine-advisor`, `evaluation-expert`, `fidelity-auditor`, `format-converter`, `git-operations`, `harness-spec-expert`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `methods-review-expert`, `navigator`, `output-compiler`, `post-production-auditor`, `pr-manager`, `primary-producer`, `proof-dossiers-expert`, `proof-library-expert`, `proof-strategist`, `quality-auditor`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `security`, `statement-formalizer`, `tactic-planner`, `technical-validator`, `visual-designer`, `work-summarizer` | `adversarial`, `agent-refactor`, `agent-updater`, `axiom-auditor`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `counterexample-hunter`, `engine-advisor`, `evaluation-expert`, `fidelity-auditor`, `format-converter`, `git-operations`, `harness-spec-expert`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `methods-review-expert`, `navigator`, `output-compiler`, `post-production-auditor`, `primary-producer`, `proof-dossiers-expert`, `proof-library-expert`, `proof-strategist`, `quality-auditor`, `reference-manager`, `repo-liaison`, `research-analyst`, `retrieval-integrator`, `security`, `statement-formalizer`, `tactic-planner`, `technical-validator`, `visual-designer`, `work-summarizer` |
 | `output-compiler` | `format-converter`, `orchestrator` | `format-converter`, `orchestrator`, `technical-validator` |
 | `post-production-auditor` | `orchestrator` | `adversarial`, `conflict-auditor`, `orchestrator`, `security`, `technical-validator` |
+| `pr-manager` | `pr-notifier` | `git-operations`, `orchestrator`, `pr-notifier`, `security` |
+| `pr-notifier` | `pr-manager` | `pr-manager`, `security` |
 | `primary-producer` | `content-enricher`, `evaluation-expert`, `harness-spec-expert`, `interpretation-advisor`, `methods-review-expert`, `orchestrator`, `proof-dossiers-expert`, `proof-library-expert`, `quality-auditor`, `technical-validator` | `cohesion-repairer`, `conflict-auditor`, `orchestrator`, `quality-auditor` |
 | `proof-dossiers-expert` | `orchestrator` | `adversarial`, `orchestrator`, `primary-producer`, `reference-manager` |
 | `proof-library-expert` | `orchestrator` | `adversarial`, `orchestrator`, `primary-producer`, `reference-manager` |
@@ -115,7 +121,7 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `repo-liaison` | `orchestrator` | `conflict-auditor`, `orchestrator`, `security` |
 | `research-analyst` | `orchestrator` | `adversarial`, `conflict-auditor`, `orchestrator`, `technical-validator` |
 | `retrieval-integrator` | `orchestrator` | `adversarial`, `conflict-auditor`, `orchestrator`, `technical-validator` |
-| `security` | `code-hygiene`, `git-operations`, `orchestrator`, `post-production-auditor`, `repo-liaison` | `orchestrator` |
+| `security` | `code-hygiene`, `devops-bloat`, `git-operations`, `orchestrator`, `post-production-auditor`, `pr-manager`, `pr-notifier`, `repo-liaison` | `orchestrator` |
 | `statement-formalizer` | `axiom-auditor`, `fidelity-auditor`, `lean-prover`, `orchestrator`, `proof-strategist` | `adversarial`, `interpretation-advisor`, `orchestrator` |
 | `tactic-planner` | `lean-prover`, `logic-articulator`, `orchestrator`, `proof-strategist` | `lean-prover`, `logic-articulator`, `orchestrator` |
 | `team-builder` | — | — |
@@ -159,6 +165,8 @@ flowchart LR
     class content_enricher domain
     counterexample_hunter["Counterexample Hunter"]
     class counterexample_hunter unknown
+    devops_bloat["DevOps Bloat"]
+    class devops_bloat unknown
     engine_advisor["Engine Advisor"]
     class engine_advisor unknown
     evaluation_expert["Harness Evaluation Expert"]
@@ -189,6 +197,10 @@ flowchart LR
     class output_compiler domain
     post_production_auditor["Post-Production Auditor"]
     class post_production_auditor unknown
+    pr_manager["PR Manager"]
+    class pr_manager unknown
+    pr_notifier["PR Notifier"]
+    class pr_notifier unknown
     primary_producer["Primary Producer"]
     class primary_producer domain
     proof_dossiers_expert["Proof Dossiers Expert"]
@@ -267,6 +279,9 @@ flowchart LR
     counterexample_hunter -->|"Return to Orchestrator for G-CX"| orchestrator
     counterexample_hunter -.-> lean_prover
     counterexample_hunter -.-> orchestrator
+    devops_bloat -->|"Conflict Audit"| conflict_auditor
+    devops_bloat -->|"Return to Orchestrator"| orchestrator
+    devops_bloat -->|"Security Review"| security
     engine_advisor -->|"Return to Orchestrator"| orchestrator
     evaluation_expert -->|"Vet Brief Before Drafting"| adversarial
     evaluation_expert -->|"Return to Orchestrator"| orchestrator
@@ -410,6 +425,12 @@ flowchart LR
     post_production_auditor -.-> orchestrator
     post_production_auditor -.-> security
     post_production_auditor -.-> technical_validator
+    pr_manager -->|"Raw Git Operation"| git_operations
+    pr_manager -->|"Return to Orchestrator"| orchestrator
+    pr_manager -->|"Notify Recipients"| pr_notifier
+    pr_manager -->|"Security Review"| security
+    pr_notifier -->|"Return to PR Manager"| pr_manager
+    pr_notifier -->|"Security Review"| security
     primary_producer -->|"Cohesion Audit"| cohesion_repairer
     primary_producer -->|"Conflict Audit"| conflict_auditor
     primary_producer -->|"Return to Orchestrator"| orchestrator
@@ -517,6 +538,7 @@ digraph "mathAgents Agent Team" {
     "conflict-resolution" [label="Conflict Resolution", fillcolor="#e8e8ff"];
     "content-enricher" [label="Content Enricher", fillcolor="#e8ffe8"];
     "counterexample-hunter" [label="Counterexample Hunter", fillcolor="#f5f5f5"];
+    "devops-bloat" [label="DevOps Bloat", fillcolor="#f5f5f5"];
     "engine-advisor" [label="Engine Advisor", fillcolor="#f5f5f5"];
     "evaluation-expert" [label="Harness Evaluation Expert", fillcolor="#fff8e8"];
     "fidelity-auditor" [label="Fidelity Auditor", fillcolor="#f5f5f5"];
@@ -532,6 +554,8 @@ digraph "mathAgents Agent Team" {
     "orchestrator" [label="Orchestrator", fillcolor="#e8e8ff"];
     "output-compiler" [label="Output Compiler", fillcolor="#e8ffe8"];
     "post-production-auditor" [label="Post-Production Auditor", fillcolor="#f5f5f5"];
+    "pr-manager" [label="PR Manager", fillcolor="#f5f5f5"];
+    "pr-notifier" [label="PR Notifier", fillcolor="#f5f5f5"];
     "primary-producer" [label="Primary Producer", fillcolor="#e8ffe8"];
     "proof-dossiers-expert" [label="Proof Dossiers Expert", fillcolor="#fff8e8"];
     "proof-library-expert" [label="Proof Library Expert", fillcolor="#fff8e8"];
@@ -580,6 +604,9 @@ digraph "mathAgents Agent Team" {
     "content-enricher" -> "primary-producer" [style=dashed];
     "counterexample-hunter" -> "lean-prover" [style=solid, label="Request a Lean Witness"];
     "counterexample-hunter" -> "orchestrator" [style=solid, label="Return to Orchestrator for G-CX"];
+    "devops-bloat" -> "conflict-auditor" [style=solid, label="Conflict Audit"];
+    "devops-bloat" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
+    "devops-bloat" -> "security" [style=solid, label="Security Review"];
     "engine-advisor" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "evaluation-expert" -> "adversarial" [style=solid, label="Vet Brief Before Drafting"];
     "evaluation-expert" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
@@ -668,6 +695,12 @@ digraph "mathAgents Agent Team" {
     "post-production-auditor" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "post-production-auditor" -> "security" [style=solid, label="Security Review"];
     "post-production-auditor" -> "technical-validator" [style=solid, label="Technical Validation"];
+    "pr-manager" -> "git-operations" [style=solid, label="Raw Git Operation"];
+    "pr-manager" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
+    "pr-manager" -> "pr-notifier" [style=solid, label="Notify Recipients"];
+    "pr-manager" -> "security" [style=solid, label="Security Review"];
+    "pr-notifier" -> "pr-manager" [style=solid, label="Return to PR Manager"];
+    "pr-notifier" -> "security" [style=solid, label="Security Review"];
     "primary-producer" -> "cohesion-repairer" [style=solid, label="Cohesion Audit"];
     "primary-producer" -> "conflict-auditor" [style=solid, label="Conflict Audit"];
     "primary-producer" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
@@ -840,6 +873,15 @@ digraph "mathAgents Agent Team" {
         "execute"
       ]
     },
+    "devops-bloat": {
+      "display_name": "DevOps Bloat",
+      "agent_type": "unknown",
+      "user_invokable": true,
+      "tools": [
+        "read",
+        "search"
+      ]
+    },
     "engine-advisor": {
       "display_name": "Engine Advisor",
       "agent_type": "unknown",
@@ -987,6 +1029,25 @@ digraph "mathAgents Agent Team" {
         "read",
         "search",
         "execute"
+      ]
+    },
+    "pr-manager": {
+      "display_name": "PR Manager",
+      "agent_type": "unknown",
+      "user_invokable": true,
+      "tools": [
+        "read",
+        "search",
+        "execute"
+      ]
+    },
+    "pr-notifier": {
+      "display_name": "PR Notifier",
+      "agent_type": "unknown",
+      "user_invokable": false,
+      "tools": [
+        "read",
+        "search"
       ]
     },
     "primary-producer": {
@@ -1430,6 +1491,24 @@ digraph "mathAgents Agent Team" {
       "target": "orchestrator",
       "edge_type": "agents-list",
       "label": null
+    },
+    {
+      "source": "devops-bloat",
+      "target": "conflict-auditor",
+      "edge_type": "handoff",
+      "label": "Conflict Audit"
+    },
+    {
+      "source": "devops-bloat",
+      "target": "orchestrator",
+      "edge_type": "handoff",
+      "label": "Return to Orchestrator"
+    },
+    {
+      "source": "devops-bloat",
+      "target": "security",
+      "edge_type": "handoff",
+      "label": "Security Review"
     },
     {
       "source": "engine-advisor",
@@ -2290,6 +2369,42 @@ digraph "mathAgents Agent Team" {
       "label": null
     },
     {
+      "source": "pr-manager",
+      "target": "git-operations",
+      "edge_type": "handoff",
+      "label": "Raw Git Operation"
+    },
+    {
+      "source": "pr-manager",
+      "target": "orchestrator",
+      "edge_type": "handoff",
+      "label": "Return to Orchestrator"
+    },
+    {
+      "source": "pr-manager",
+      "target": "pr-notifier",
+      "edge_type": "handoff",
+      "label": "Notify Recipients"
+    },
+    {
+      "source": "pr-manager",
+      "target": "security",
+      "edge_type": "handoff",
+      "label": "Security Review"
+    },
+    {
+      "source": "pr-notifier",
+      "target": "pr-manager",
+      "edge_type": "handoff",
+      "label": "Return to PR Manager"
+    },
+    {
+      "source": "pr-notifier",
+      "target": "security",
+      "edge_type": "handoff",
+      "label": "Security Review"
+    },
+    {
       "source": "primary-producer",
       "target": "cohesion-repairer",
       "edge_type": "handoff",
@@ -2879,6 +2994,11 @@ digraph "mathAgents Agent Team" {
       "lean-prover",
       "orchestrator"
     ],
+    "devops-bloat": [
+      "conflict-auditor",
+      "orchestrator",
+      "security"
+    ],
     "engine-advisor": [
       "orchestrator"
     ],
@@ -2996,6 +3116,16 @@ digraph "mathAgents Agent Team" {
       "orchestrator",
       "security",
       "technical-validator"
+    ],
+    "pr-manager": [
+      "git-operations",
+      "orchestrator",
+      "pr-notifier",
+      "security"
+    ],
+    "pr-notifier": [
+      "pr-manager",
+      "security"
     ],
     "primary-producer": [
       "cohesion-repairer",
