@@ -185,7 +185,9 @@ def test_claude_over_grants_are_refused():
 
 @pytest.mark.parametrize("extra", ["permissionMode: bypassPermissions", "mcpServers: [x]", "hooks: {}",
                                    "model: inherit", "model: haiku", "model: sonnet", "model:", "model: opus extra",
-                                   "model: claude-fable-5-2", "model: opus\nmodel: opus", "tools: Read, Bash"])
+                                   "model: claude-fable-5-2", "model: opus\nmodel: opus", "tools: Read, Bash",
+                                   "effort: turbo", "effort:", "effort: medium extra",
+                                   "effort: medium\neffort: high"])
 def test_a_claude_projection_with_any_other_or_a_repeated_key_is_refused(extra):
     with pytest.raises(surfaces.SurfaceError):
         surfaces.check_claude(f"---\nname: x\ntools: Read, Grep, Glob\n{extra}\n---\n", ["read", "search"])
@@ -198,6 +200,15 @@ def test_a_claude_projection_may_carry_the_agentteams_default_model(model):
     surfaces.check_claude(f"---\nname: x\ntools: Read, Grep, Glob\nmodel: {model}\n---\n", ["read", "search"])
     with pytest.raises(surfaces.SurfaceError):
         surfaces.check_claude(f"---\nname: x\ntools: Read, Grep, Bash\nmodel: {model}\n---\n", ["read", "search"])
+
+
+@pytest.mark.parametrize("effort", ["low", "medium", "high", "xhigh", "max", "'medium'", '"high"'])
+def test_a_claude_projection_may_carry_agentteams_effort(effort):
+    """agentteams 1.4.0+ writes `effort:` for Claude projections; allowed within CLAUDE_EFFORTS only, and tools
+    still cannot exceed grant."""
+    surfaces.check_claude(f"---\nname: x\ntools: Read, Grep, Glob\neffort: {effort}\n---\n", ["read", "search"])
+    with pytest.raises(surfaces.SurfaceError):
+        surfaces.check_claude(f"---\nname: x\ntools: Read, Grep, Bash\neffort: {effort}\n---\n", ["read", "search"])
 
 
 CODEX = "name = \"x\"\ndescription = \"d\"\nsandbox_mode = \"{mode}\"\ndeveloper_instructions = '''\nbody\n'''\n"
