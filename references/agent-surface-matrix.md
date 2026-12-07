@@ -60,5 +60,8 @@ Rules in an agent's notes reach only the surfaces that carry them: `axiom-audito
 
 ## Skills by surface
 
-- claude: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
+- antigravity: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
+- claude: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
 - codex: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
+
+On some skill surfaces only: referee-lookup.

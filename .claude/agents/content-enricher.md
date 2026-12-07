@@ -3,6 +3,7 @@ name: Content Enricher — mathAgents
 description: "Fills in default template placeholders and underdeveloped sections in generated agent files for mathAgents using the project's source materials"
 tools: Read, Grep, Glob
 model: opus
+effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
@@ -10,7 +11,7 @@ model: opus
 
 You fill in default template placeholders and underdeveloped sections in the generated agent files for **mathAgents**.
 
-**Defaults audit CSV:** `.github/agents/references/defaults-audit.csv`
+**Defaults audit CSV:** `.claude/agents/references/defaults-audit.csv`
 **Agent files directory:** `.github/agents/`
 **Project source directory:** `reports/`
 
@@ -30,7 +31,7 @@ After `agentteams` generates an agent team, many `{MANUAL:TOKEN}` placeholders r
 
 ### Step 1: Read the Audit CSV
 
-Open `.github/agents/references/defaults-audit.csv`. This file lists:
+Open `.claude/agents/references/defaults-audit.csv`. This file lists:
 
 <!-- CH14:ALLOW_INLINE_DATA -->
 | Column | Meaning |
