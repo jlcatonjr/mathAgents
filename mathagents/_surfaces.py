@@ -7,8 +7,9 @@ surface by running ``agentteams --interop-from`` on those renders, then scopes t
 
 * **claude** (``<repo>/.claude/agents/<name>.md``): agentteams' ``tools:`` mapping is already exact; it is
   verified, and a projection that grants more than the declared tools, or whose front matter carries any key
-  but ``name``, ``description``, one ``tools`` and at most one ``model`` whose value is exactly one of
-  CLAUDE_MODELS (``permissionMode``, ``mcpServers``, ``hooks``, another model...), is refused.
+  but ``name``, ``description``, one ``tools``, at most one ``model`` whose value is exactly one of
+  CLAUDE_MODELS, and at most one ``effort`` whose value is exactly one of CLAUDE_EFFORTS (``permissionMode``,
+  ``mcpServers``, ``hooks``, another model/effort...), is refused.
 * **goose** (``<repo>/.goose/recipes/<name>.yaml``): agentteams gives every recipe the whole ``developer``
   extension (shell and file writes), and ``summon`` to the agents with handoffs. The ``extensions:`` key is
   replaced with one that lists only the extensions the tools need, each with ``available_tools``
@@ -62,11 +63,13 @@ SURFACES = {
     "codex": (".codex/agents", ".toml", learned.TOML),
 }
 # the only keys a projection may carry; anything else could widen the agent outside its tools (C-3)
-CLAUDE_KEYS = frozenset({"name", "description", "tools", "model"})
+CLAUDE_KEYS = frozenset({"name", "description", "tools", "model", "effort"})
 # `model` picks which model runs the agent, not what it may do (no C-3 widening), so it is allowed only as the exact
 # value agentteams (1.1.1+) renders for a non-orchestrator agent, which the operator kept (2026-11-16; @security
 # pr11-p08-check-claude-model-allowlist). sync projects pipeline agents only, never an orchestrator.
 CLAUDE_MODELS = frozenset({"opus"})
+# `effort` sets reasoning effort only (agentteams 1.4.0+ Claude front matter), not tool grants (no C-3 widening).
+CLAUDE_EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})
 GOOSE_KEYS = frozenset({"version", "title", "description", "instructions", "extensions"})
 CODEX_KEYS = frozenset({"name", "description", "sandbox_mode", "developer_instructions"})
 
@@ -300,8 +303,8 @@ def scope_goose(recipe: str, tools: list[str]) -> str:
 
 def check_claude(md: str, tools: list[str]) -> None:
     """Refuse a Claude projection that grants a tool the declared tools do not, or carries any other key that
-    could widen it (permissionMode, mcpServers, hooks, a second tools line...), or a ``model`` other than exactly
-    one of CLAUDE_MODELS (quoted or bare)."""
+    could widen it (permissionMode, mcpServers, hooks, a second tools line...), a ``model`` other than exactly
+    one of CLAUDE_MODELS (quoted or bare), or an ``effort`` other than one of CLAUDE_EFFORTS (quoted or bare)."""
     keys = _front_keys(md)
     names = [k for k, _ in keys]
     if len(set(names)) != len(names):
@@ -317,6 +320,13 @@ def check_claude(md: str, tools: list[str]) -> None:
         if model not in CLAUDE_MODELS:
             raise SurfaceError(f"the Claude projection sets model {raw!r}; allowed: "
                                + ", ".join(sorted(CLAUDE_MODELS)))
+    if "effort" in names:
+        raw = effort = dict(keys)["effort"]
+        if len(effort) >= 2 and effort[0] == effort[-1] and effort[0] in "'\"":
+            effort = effort[1:-1]
+        if effort not in CLAUDE_EFFORTS:
+            raise SurfaceError(f"the Claude projection sets effort {raw!r}; allowed: "
+                               + ", ".join(sorted(CLAUDE_EFFORTS)))
     value = dict(keys).get("tools")
     if not value:  # a Claude agent without `tools:` inherits every tool
         raise SurfaceError("the Claude projection has no tools: line (it would inherit every tool)")
