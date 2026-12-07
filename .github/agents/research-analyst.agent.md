@@ -18,6 +18,7 @@ handoffs:
     agent: orchestrator
     prompt: "Research task complete."
     send: false
+reasoning-effort: medium
 ---
 
 <!--

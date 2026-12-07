@@ -22,6 +22,7 @@ handoffs:
     agent: orchestrator
     prompt: "Methods Literature Review has been reviewed and accepted."
     send: false
+reasoning-effort: medium
 ---
 
 <!--

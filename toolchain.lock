@@ -20,8 +20,8 @@
 # release line, verified, and never rewrites this file to main. The schedule resumes only by its own PR and the
 # operator's signed Rule 11 row (docs/release-policy.md §4).
 # researchteam tag v1.3.0 (tag object 68d0dcd8, signed SHA256:IPdnLwlF…, verified 2026-11-25)
-researchteam=jlcatonjr/researchteam@570724f5792412c2427763b4c6b102e33a9493e9
-researchteam.tag=v1.3.0
+researchteam=jlcatonjr/researchteam@91751dd28592ed9f59c615a5140ad11b3b97a11b
+researchteam.tag=v1.4.0
 # agentteams tag v1.3.0 (tag object 1621402d, signed SHA256:IPdnLwlF…, verified 2026-11-24 and 2026-11-25)
-agentteams=jlcatonjr/agentteams@536306d2502e3db338846677f2d37489531ac8e7
-agentteams.tag=v1.3.0
+agentteams=jlcatonjr/agentteams@71b8379020e276cf9600c9a7d3255b5ec1985fa4
+agentteams.tag=v1.4.0
