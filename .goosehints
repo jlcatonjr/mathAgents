@@ -55,3 +55,38 @@ requests (e.g. cross-repo coordination). Defence, in order:
    dead turn, but wraps **`goose run` (CLI) only** — it cannot see ACP/IDE or
    desktop traffic, so IDE/ACP sessions retain residual exposure with no auto-
    recovery. Prefer the CLI + wrapper for long/complex coordination runs.
+
+## Project-Specific Rules
+
+<!-- PROJECTED-RULES:BEGIN source=.claude/CLAUDE.md source-sha256=35edccb5911f06fb9619638d0db92d7d03bc3ead4ab0f9ec041acf5a22959fb5 copy-sha256=8a6bdce4b94efe903c3c52d5777fe4c353c664b92d6865be1df094f93b3a9e73 mode=copy -->
+> **Projected from `.claude/CLAUDE.md`** (`## Project-Specific Rules`) by agentteams. Edit the rules there; this block is regenerated on `--update` and by `--sync-project-rules`. Agents missing on this provider are listed in `references/agent-surface-matrix.md`.
+
+### Artifacts stay local (operator rule, 2026-10-06)
+
+Every report, page or other artifact is saved as a file in this repository (or the session scratchpad while
+being drafted), never published to the provider's cloud: no Claude Artifact publish and no Claude Docs document.
+A report for others goes in `docs/reports/` (Markdown, plus an HTML version when a page helps) for the operator
+to send. This repository is public: only a report meant to be public goes in `docs/reports/`; a private one goes
+in `tmp/private-records/docs/reports/` (see Private records below).
+
+### Private records stay local (operator decision D-0, 2026-11-13)
+
+This repository is public. Its private records live only in this checkout's gitignored `tmp/`, with no backup:
+plans in `tmp/by-week/`, and daily work summaries, handoffs, private reports, decision-spec and conditions texts
+and the full charter decisions in `tmp/private-records/` (seeded 2026-11-13 from the archived private repository at
+7803a688; see `tmp/private-records/README.md`). Rule 10 daily summaries go to
+`tmp/private-records/workSummaries/daily/YYYY-MM-DD.md`, not the tracked `workSummaries/`.
+
+- Never commit anything under `tmp/`. The pre-commit guard `scripts/hooks/private-paths-guard.sh` refuses it, even
+  after `git add -f`; install it in a new checkout with `bash scripts/install_private_paths_guard.sh`. Re-run that after
+  `agentteams --install-git-hooks` or `scripts/refresh_agent_surfaces.sh`, which can rewrite the hook.
+- Never run `git clean -x` (or `-X`) in this checkout: it would delete the only copy.
+
+### Security rows when `.github/` is not writable
+
+If your session cannot write `.github/agents/references/security-decisions.log.csv` (a sandbox
+denies it), append the `@security` row to `references/pending-security-rows.csv` instead, and commit
+it before or with the action. A pending row is never a clearance in itself. A later session that can
+write `.github/` transfers it under the rules in `references/pending-security-rows.README.md`
+(P1–P6).
+<!-- PROJECTED-RULES:END -->

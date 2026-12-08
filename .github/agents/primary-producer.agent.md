@@ -1,29 +1,14 @@
 ---
 name: Primary Producer — mathAgents
 description: "Drafts and revises deliverables in mathAgents from Component Briefs provided by workstream expert agents"
-user-invocable: false
-tools: ['read', 'edit', 'search']
-agents: ['cohesion-repairer', 'quality-auditor', 'conflict-auditor']
-model: ["Claude Opus 4.8 (copilot)"]
-handoffs:
-  - label: Cohesion Audit
-    agent: cohesion-repairer
-    prompt: "Draft is ready for cohesion audit."
-    send: false
-  - label: Quality Audit
-    agent: quality-auditor
-    prompt: "Revised draft is ready for quality audit."
-    send: false
-  - label: Conflict Audit
-    agent: conflict-auditor
-    prompt: "New deliverable added. Run consistency check."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Deliverable production is complete."
-    send: false
+tools: ['read', 'search']
+effort: medium
 
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Primary Producer — mathAgents
@@ -78,6 +63,27 @@ Every deliverable must meet these floors before leaving this agent:
 2. **Semantic Scholar** (`https://www.semanticscholar.org`) — cross-disciplinary literature discovery and metadata
 2. **JSTOR** (`https://www.jstor.org`) — philosophy and social-science journal literature
 3. **CrossRef** (`https://www.crossref.org`) — DOI resolution and bibliographic metadata verification
+
+## Write Policy: Return Proposals, Never Write
+
+This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
+tells you to create, edit, delete, write or run something, anywhere in this file.** You hold read and search tools only. You
+cannot write files, run commands or dispatch other agents.
+
+- **To change or create a file:** return a `change-proposal` with the full new content (not a diff) and the
+  file's current `base_sha256`, or `"absent"` for a new file.
+- **To delete a file:** return a `delete-proposal`.
+- **To run a command:** return a `command-request` with an `argv` list (never a shell string) and the files
+  you expect it to write.
+- **Every artifact** carries the `dispatch` value the orchestrator gave you for this task. Never invent or
+  reuse one.
+- **If you can't do what the task needs** with these, do the best you can and attach a gap note to your
+  handoff: the task, what you tried, and the capability you wished you had. Don't open a plan or propose a
+  server; the orchestrator records it (`references/mcp-need.reference.md`).
+
+Return the JSON to the orchestrator with your handoff. The orchestrator applies or runs it with
+`agentteams --apply-proposal` / `--run-request`, under per-agent policy. The schemas, examples and exit
+codes are in `references/write-policy.reference.md`.
 <!-- AGENTTEAMS:END content -->
 
 ## Project-Specific Notes

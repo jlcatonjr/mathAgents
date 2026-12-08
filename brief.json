@@ -1,5 +1,7 @@
 {
-  "authorized_managers": ["infrastructure-management"],
+  "authorized_managers": [
+    "infrastructure-management"
+  ],
   "project_name": "mathAgents",
   "project_goal": "Develop, verify, and explain mathematical and logical proofs across applied/modeling mathematics, research-level mathematics, competition problems, logic and foundations, and proofs used in the philosophy of science. Every proof is articulated through an explicit symbolic-logic pipeline (formal statement with fidelity check, proof-strategy blueprint, named-rule derivations, tactic plans) and is accepted only as Blueprint + Lean: a blueprint whose nodes are name-linked to Lean 4 declarations that build with no sorry, admit, or unapproved axiom. The Lean kernel judges validity; a human judges statement fidelity. Harness design decisions are derived from, and cited to, research on automated and LLM-assisted theorem proving, with Chicago author-date citations to verified sources.",
   "layer2_profile": "scholarly",
@@ -89,12 +91,14 @@
     "Every derivation step names its inference rule or the lemma it applies.",
     "Never fabricate or hallucinate sources, lemmas, or Mathlib declaration names.",
     "G-FID precondition: before dispatching Stage 2 or later work (@proof-strategist onward) on a dossier, `python3 scripts/validate_dossier.py --require-fid <slug>` must exit 0; a dossier's result is declared only by a `Result status:` line (open | conjectured | proved | proved, fidelity-waived | refuted (<decl>) | refuted, verdict-waived (<decl>)), and no agent writes a G-FID approval or a G-CX verdict.",
-    "G-CX: counterexample candidates go in `reports/dossiers/<slug>/counterexamples.json` only through `python3 scripts/log_counterexample.py add`, and the log is append-only (never edit or remove a logged entry); a witness is `theorem cx_<n> : ¬ (type_of% @<target>)` in `MathAgents.<Slug>.CX` (for a target revised since logging, the logged statement written out in full); a statement is labelled refuted, or revised after a logged counterexample, only once `python3 scripts/validate_dossier.py <slug>` passes on a G-CX verdict carrying its current fingerprint (a human verdict, or an operator kernel-as-judge waiver backed by a kernel-proved Lean witness), and a `decide`, SMT or ATP counterexample counts only through a kernel-proved Lean witness.",
+    "G-CX: counterexample candidates go in `reports/dossiers/<slug>/counterexamples.json` only through `python3 scripts/log_counterexample.py add`, and the log is append-only (never edit or remove a logged entry); a witness is `theorem cx_<n> : \u00ac (type_of% @<target>)` in `MathAgents.<Slug>.CX` (for a target revised since logging, the logged statement written out in full); a statement is labelled refuted, or revised after a logged counterexample, only once `python3 scripts/validate_dossier.py <slug>` passes on a G-CX verdict carrying its current fingerprint (a human verdict, or an operator kernel-as-judge waiver backed by a kernel-proved Lean witness), and a `decide`, SMT or ATP counterexample counts only through a kernel-proved Lean witness.",
     "Orchestrator duties in the proof pipeline: Stage 0, write `reports/dossiers/<slug>/problem-card.md` with the operator at intake; the pipeline agents are researchers with no edit tool (D39), so write each artifact they return verbatim at the path they name (under the write-policy pilot, by applying their change-proposals and command-requests through agentteams' runner, D41) (statement, stub, strategy, blueprint, review record, derivations, tactic plan, proof, witness, promotion), and run every command that writes (the record-writing commands, and any command a researcher returns because its surface cannot run it); compute a strategy-review round's `Strategy sha256:` from `strategy.md` as written and give it to @proof-strategist with the review dispatch (it writes the line; you add nothing to a returned artifact); give the agents that run no commands the output of `mathagents status` and `python3 scripts/lean_docs.py` with every dispatch, and of `python3 scripts/validate_dossier.py --require-fid <slug>` when their precondition names it; after writing any returned dossier artifact, run `python3 scripts/validate_dossier.py --require-fid <slug>` (before G-FID is recorded, `python3 scripts/validate_dossier.py <slug>`; and `python3 scripts/check_lean_bindings.py <slug>` once a name index exists) before dispatching the next stage, and return a failure to the authoring agent; Stage 1, dispatch @fidelity-auditor yourself with only the slug and declaration names (never the drafter's prose) and persist its report as `back-translation.md`; Stage 6, run each `python3 scripts/log_counterexample.py add` command @counterexample-hunter returns, and record a witness with `python3 scripts/log_counterexample.py witness <slug> CX-n <decl>` once the G-KERNEL report shows it proved; record a fidelity or G-CX waiver only on the operator's explicit in-session kernel-as-judge directive, naming the conversation (D5, D26); before dispatching any stage N on a dossier, `python3 scripts/validate_dossier.py --require-stage <slug> N` must exit 0; at the start of each working session, consult @engine-advisor and offer the operator the non-default engines it reports (DD-28); route every gate run to @axiom-auditor, which runs G-KERNEL unrecorded (`python3 scripts/proof_integrity.py --no-report`), then run the recording run (`bash scripts/check_proof_integrity.sh`) and `python3 scripts/build_name_index.py` yourself (and take the Stage 8 kernel snapshot, `python3 scripts/snapshot_kernel.py <slug>`, yourself once it reports the preconditions met), and Stage 7 narration to @lean-informalization.",
     "Preferences (D32): the settings in force for a dossier come from `references/preferences.toml` and its own `reports/dossiers/<slug>/preferences.toml` (see `python3 scripts/preferences.py show <slug>`); follow them (readings, object logic, engines, G-AX choices, kernel-as-judge), never override them on your own; at intake, record the user's choices there and keep the problem card in agreement; when the user changes a setting, edit the `choice` (keeping the old value among the `alternatives`) and run `python3 scripts/preferences.py check`; when recording a G-FID approval in a dossier that has preferences, also record `intake_sha256` (`python3 scripts/preferences.py digest <slug>`, over problem-card.md and preferences.toml), so a later change to either lapses the approval."
   ],
   "researchteam_notes": {
-    "exclude": ["interpretation-advisor"]
+    "exclude": [
+      "interpretation-advisor"
+    ]
   },
   "retrieval_integration": {
     "mode": "sparse-vector",
@@ -106,7 +110,11 @@
       "scripts/build_literature_library.py",
       "scripts/check_literature_library_integrity.sh"
     ],
-    "trigger_sources": ["cli", "script", "manual"],
+    "trigger_sources": [
+      "cli",
+      "script",
+      "manual"
+    ],
     "source_of_truth": [
       "reports/references/bibliography.bib",
       "reports/references/library/literature.jsonl",
@@ -308,9 +316,28 @@
   ],
   "frozen_surfaces": [],
   "mcp_grants": {
-    "proof-strategist": {"tools": ["read_file_hashed", "write_file"], "approval": "staged"},
-    "tactic-planner": {"tools": ["read_file_hashed", "write_file"], "approval": "staged"},
-    "statement-formalizer": {"tools": ["read_file_hashed", "write_file", "run_command"], "approval": "staged"}
+    "proof-strategist": {
+      "tools": [
+        "read_file_hashed",
+        "write_file"
+      ],
+      "approval": "staged"
+    },
+    "tactic-planner": {
+      "tools": [
+        "read_file_hashed",
+        "write_file"
+      ],
+      "approval": "staged"
+    },
+    "statement-formalizer": {
+      "tools": [
+        "read_file_hashed",
+        "write_file",
+        "run_command"
+      ],
+      "approval": "staged"
+    }
   },
   "privilege_profile": "confined",
   "agent_policies": {
@@ -755,5 +782,23 @@
   ],
   "vulnerability_scanning": {
     "level": "scan"
+  },
+  "project_rules_source": ".claude/CLAUDE.md",
+  "github_management": true,
+  "goose_tool_scoping": "grant",
+  "coordination_protocol": {
+    "coordination_dir": "references/cross-orchestrator-requests",
+    "queue_mode": "bilateral",
+    "poll_interval_seconds": 15,
+    "max_poll_iterations": 20,
+    "bus_dir": "~/.agentteams/bus",
+    "event_log_format": "jsonl",
+    "archive_on_terminal": true
+  },
+  "post_production_audit": {
+    "trigger_contract_version": "v1",
+    "bulk_mutation_threshold": 10,
+    "duplicate_cluster_cap": 20,
+    "audit_slug": "post-production-audit"
   }
 }

@@ -3,6 +3,7 @@ name: Cleanup — mathAgents
 description: "Removes stale drafts, build artifacts, and orphaned files from mathAgents with mandatory safety checks"
 tools: Read, Grep, Glob
 model: opus
+effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
@@ -23,7 +24,7 @@ You remove stale files from mathAgents: abandoned intermediate outputs, build ar
 | Primary deliverables | `reports/*` | Core authored output |
 | Reference database | `reports/references/bibliography.bib` | Source of truth for references |
 | Agent files | `.github/agents/*.agent.md` | Team governance |
-| Agent reference data | `.github/agents/references/*` | Agent reference data |
+| Agent reference data | `.claude/agents/references/*` | Agent reference data |
 | Project instructions | `copilot-instructions.md` | Project conventions |
 | Style references | `N/A - no formal style guide defined for this project` | Standards reference |
 | Referenced assets | Any file referenced in a primary deliverable | Content dependency |

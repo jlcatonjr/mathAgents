@@ -3,6 +3,7 @@ name: DevOps Bloat — mathAgents
 description: "Advisory auditor of process cost for mathAgents: judges whether each gate — an audit, clearance, review or required artifact — earns what it costs, using a tier test, a gate-retention test and a supplied catch ledger. Returns a findings table for the operator; holds no editing tool."
 tools: Read, Grep, Glob
 model: opus
+effort: medium
 ---
 
 <!--

@@ -24,7 +24,7 @@ re-rendered on every `--update --merge`.
 <!-- AGENTTEAMS:BEGIN framework_data v=1 -->
 > ⚠️ **UNVERIFIED DATA** — no framework doc was fetched for this snapshot (every fetch was skipped or failed). Run the daily research stage online.
 
-Generated on: `2026-11-29`
+Generated on: `2026-12-07`
 Source: https://docs.anthropic.com/en/docs/claude-code/sub-agents
 Fetch status: `skipped`
 Diff summary: `matched=0 new_upstream=0 missing_upstream=4`
@@ -38,6 +38,7 @@ Diff summary: `matched=0 new_upstream=0 missing_upstream=4`
 | agents_md (AGENTS.md Cross-Tool Standard) | `skipped` | — | — | — |
 | codex (OpenAI Codex CLI) | `skipped` | — | — | ↓ developer_instructions, mcp_servers, project_doc_max_bytes, sandbox_mode |
 | grok (xAI Grok Build) | `skipped` | — | — | ↓ mcp_servers, permission, plugins |
+| antigravity (Google Antigravity) | `skipped` | — | — | ↓ commandExecutionPolicy, description, mcpServers, name, tools |
 
 Local Claude adapter constants (parsed from claude.py source):
 - strictly-required keys (_CLAUDE_REQUIRED_KEYS): description, name
