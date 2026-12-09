@@ -38,6 +38,8 @@ twin's state. Rules are evaluated in order, and the first match wins. *N* defaul
 | 8 | Patch-equivalent | not rule 6 or 7, but `git cherry` shows 0 unique patches | **Not merged** (patch IDs ignore whitespace and skip merges). Ask the operator; archive-tag only on their answer. |
 | 9 | Active | last activity within *N* days (includes empty fresh branches) | Keep. |
 | 10 | Stale-unmerged | unique work, idle for more than *N* days | **Never auto-delete.** Offer the operator three choices: merge, rebase and continue, or archive then delete. |
+| I1 | Integration | the integration branch (`dev`; checked right after rule 1) | Keep. Never delete: after a release merge it is an ancestor of the default branch, and without this rule it would classify as Merged. |
+| I2 | Integrated | not rule 6 or 7, and the tip is an ancestor of `dev` (local or on the push remote; checked before rule 8) | Keep until a release carries it to the default branch, where rule 6 then applies. |
 
 **Why squash merges need rule 7.** A squash or rebase merge rewrites the commits, so the branch tip
 is never an ancestor of the default branch. `git cherry` recognizes only a squash of a

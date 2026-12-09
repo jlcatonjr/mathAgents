@@ -789,5 +789,10 @@
   "frozen_surfaces": [],
   "vulnerability_scanning": {
     "level": "scan"
+  },
+  "pr_management": true,
+  "git_workflow": {
+    "branch_model": "integration",
+    "integration_branch": "dev"
   }
 }

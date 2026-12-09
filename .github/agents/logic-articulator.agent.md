@@ -1,27 +1,11 @@
 ---
 name: Logic Articulator — mathAgents
 description: "Stage 3: drafts explicit natural-deduction or sequent-calculus derivations for a proof's logical spine, naming the calculus, the object logic, and an inference rule or lemma at every step, returned as text for the orchestrator to write. Object-logic aware: never uses a rule the declared logic lacks."
-user-invocable: false
 tools: ['read', 'search']
-agents: ['adversarial', 'proof-strategist', 'tactic-planner', 'orchestrator']
-model: ["auto"]
-handoffs:
-  - label: Audit Derivations
-    agent: adversarial
-    prompt: "Audit these Stage 3 derivations for unnamed steps, rules the declared object logic does not admit (e.g. excluded middle in an intuitionistic or paraconsistent setting), and steps that silently add a hypothesis."
-    send: false
-  - label: Report a Strategy Gap
-    agent: proof-strategist
-    prompt: "A derivation step cannot be justified under the declared object logic or the strategy's lemmas (details below). The strategy needs revising before Stage 4."
-    send: false
-  - label: Hand to Tactic Planning
-    agent: tactic-planner
-    prompt: "Stage 3 derivations are complete (written by the orchestrator). Each step's rule or lemma is a hint for the tactic plan of its blueprint node."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Stage 3 derivations are below as text for reports/dossiers/<slug>/derivations.md: write them verbatim. Every step is named and the calculus and object logic stated."
-    send: false
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+reasoning-effort: medium
 ---
 
 # Logic Articulator — mathAgents
@@ -170,3 +154,24 @@ Incorrect (each line fails):
   step's form and citations; the grammar above states what it accepts. You run no commands: the orchestrator
   runs `python3 scripts/validate_dossier.py --require-fid <slug>` after writing your draft and returns any
   failure to you.
+
+## Write Policy: Return Proposals, Never Write
+
+This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
+tells you to create, edit, delete, write or run something, anywhere in this file.** You hold read and search tools only. You
+cannot write files, run commands or dispatch other agents.
+
+- **To change or create a file:** return a `change-proposal` with the full new content (not a diff) and the
+  file's current `base_sha256`, or `"absent"` for a new file.
+- **To delete a file:** return a `delete-proposal`.
+- **To run a command:** return a `command-request` with an `argv` list (never a shell string) and the files
+  you expect it to write.
+- **Every artifact** carries the `dispatch` value the orchestrator gave you for this task. Never invent or
+  reuse one.
+- **If you can't do what the task needs** with these, do the best you can and attach a gap note to your
+  handoff: the task, what you tried, and the capability you wished you had. Don't open a plan or propose a
+  server; the orchestrator records it (`references/mcp-need.reference.md`).
+
+Return the JSON to the orchestrator with your handoff. The orchestrator applies or runs it with
+`agentteams --apply-proposal` / `--run-request`, under per-agent policy. The schemas, examples and exit
+codes are in `references/write-policy.reference.md`.

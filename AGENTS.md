@@ -108,6 +108,9 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - `@post-production-auditor` — specialized domain agent
 - `@retrieval-integrator` — validates retrieval query, maintenance, and trigger contracts
 - `@research-analyst` — specialized domain agent
+- `@pr-manager` — specialized domain agent
+- `@pr-notifier` — specialized domain agent
+- `@devops-bloat` — specialized domain agent
 
 ### Workstream Experts
 - `@methods-review-expert` — Methods Literature Review
@@ -203,6 +206,19 @@ ordering, including where operator instructions and read content sit:
   recorded clearance *before* execution, not after.
 <!-- AGENTTEAMS:END constitutional_core -->
 
+<!-- AGENTTEAMS:BEGIN governed_workspace_term v=1 -->
+## Governed workspace
+
+A **governed workspace** is a project in which a team agents directory (`.agents/`, `.claude/agents/`,
+`.goose/recipes/`, `.codex/agents/` or `.grok/agents/`) holds `signing-governed.marker`, or in which git still
+tracks that marker there: in the index, or in the tree of HEAD, its upstream or `origin/HEAD`. Deleting the file
+therefore does not end governance until the deletion reaches those refs, and `agentteams --doctor` names the
+commit that deleted it. A nested repository, a git timeout, or git refusing a repository whose team holds a roster
+or signed decision rows counts as governed (fail closed). Every rule in this team that says "in a governed
+workspace" (the constraint-relaxing rule, the first-party toolchain group, the integration-branch merge
+authorization and `@security`'s Rule S-10 exemptions) means exactly this, and nothing looser.
+<!-- AGENTTEAMS:END governed_workspace_term -->
+
 ---
 
 <!-- AGENTTEAMS:BEGIN constitutional_rules_baseline v=1 -->
@@ -293,7 +309,7 @@ GitHub management through the `gh` and `git` CLIs is authorized for this team by
 question.
 
 - **Who does what.** `@git-operations` runs git and the `gh` writes: branches, pushes of work branches, pull
-  requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@git-operations` also owns the pull-request lifecycle. The orchestrator coordinates and
+  requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@pr-manager` owns the pull-request lifecycle and never merges; `@pr-notifier` proposes the notices. The orchestrator coordinates and
   may run read-only `gh` queries itself (`gh pr view`, `gh pr checks`, `gh run list`, `gh issue view`). Every other
   agent routes GitHub work through these roles. When the operator has activated the `github-read` / `github-write`
   MCP servers, the same split applies (`github-write` has no merge).
@@ -376,6 +392,42 @@ optional and, like any bulk move, needs `@security` clearance first.
 agentteams ships and restores this section on every `--update --merge`; a project's own rules stay where they are.
 <!-- AGENTTEAMS:END session_work_rule -->
 
+<!-- AGENTTEAMS:BEGIN antigravity_runtime v=1 -->
+## Google Antigravity Notes
+
+- Verified against Antigravity CLI (`agy`) 1.5.25. Custom agents live in `.agents/agents/<slug>.md`
+  and Agent Skills live in `.agents/skills/<slug>/SKILL.md` (shared with Codex; never delete shared
+  skills while either surface is active).
+- Never run governed sessions with `--dangerously-skip-permissions` or remote Turbo mode; use
+  `/permissions` `Deny` rules (which outrank every CLI execution mode) to protect `.agentteams/`,
+  `references/security-decisions.log.csv`, and trust roots.
+- Do not use `invoke_subagent` `branch` (worktree) mode for governed writes until worktree hook and
+  control-plane log behavior is verified for your workspace.
+- Inert hook and MCP examples are emitted to `.agents/hooks.agentteams.example.json` and
+  `.agents/mcp_config.agentteams.json`; review them before activating `.agents/hooks.json` or
+  `.agents/mcp_config.json`.
+<!-- AGENTTEAMS:END antigravity_runtime -->
+
+<!-- AGENTTEAMS:BEGIN write_policy v=1 -->
+## Write Policy: You Are the Orchestrator
+
+This team runs `write_policy: "orchestrator-only"`. In this top-level session **you are the orchestrator**, the
+only agent that writes. Every other agent is read-only and returns proposals; agents granted `agentteams_runner`
+stage their writes through it for your approval. Follow the orchestrator agent file's **Write Policy: Applying
+Proposals** section in full. In particular:
+
+- **Before every dispatch,** run `agentteams --issue-dispatch --agent <slug> --description <brief>` and put the
+  printed nonce in the task as the agent's `dispatch` value. An agent without one can't write.
+- **Returned artifacts:** apply them with `agentteams --apply-proposal FILE.json --description <brief>` or
+  `--run-request`.
+- **Staged writes:** review them with `agentteams --list-staged` and `--show-staged SID`, then decide with
+  `--apply-staged SID` or `--reject-staged SID`.
+- **At closeout:** run `agentteams --verify-proposal-ledger`.
+
+These commands queue for the operator's runner. If one says no runner is serving, ask the operator to start it.
+Reference: the team's `references/write-policy.reference.md`.
+<!-- AGENTTEAMS:END write_policy -->
+
 ---
 
 ## Style Rules
@@ -401,6 +453,18 @@ agentteams ships and restores this section on every `--update --merge`; a projec
 > Agent persona files receive an equivalent `## Project-Specific Notes` region automatically from
 > `emit`; instruction files do not, so it is declared here. Additions here may extend the
 > Constitutional Rules; they may not weaken the Constitutional Core.
+
+<!-- PROJECTED-RULES:BEGIN source=.claude/CLAUDE.md source-sha256=35edccb5911f06fb9619638d0db92d7d03bc3ead4ab0f9ec041acf5a22959fb5 copy-sha256=b03650cd4ba0e7bf48de9c2a1020b2c9e46c270f71064e217f85bf8763886556 mode=reference -->
+> **Projected from `.claude/CLAUDE.md`** (`## Project-Specific Rules`) by agentteams. Edit the rules there; this block is regenerated on `--update` and by `--sync-project-rules`. Agents missing on this provider are listed in `references/agent-surface-matrix.md`.
+
+The project's operator rules are in `.claude/CLAUDE.md`, under `## Project-Specific Rules`. They bind this session as written there: read that section before acting. This is a reference, not a copy, because a copy would exceed Codex's 32 KiB project-instructions budget.
+
+Rules:
+
+- Artifacts stay local (operator rule, 2026-10-06)
+- Private records stay local (operator decision D-0, 2026-11-13)
+- Security rows when .github/ is not writable
+<!-- PROJECTED-RULES:END -->
 
 ### Private records stay local (operator decision D-0, 2026-11-13)
 
@@ -474,3 +538,24 @@ Proposals** section in full. In particular:
 These commands queue for the operator's runner. If one says no runner is serving, ask the operator to start it.
 Reference: the team's `references/write-policy.reference.md`.
 <!-- AGENTTEAMS:END codex_write_policy -->
+
+<!-- AGENTTEAMS:BEGIN grok_runtime v=2 -->
+## Grok Build Notes
+
+- Grok Build loads this file only in a trusted folder. Review `.grok/hooks/`, `.grok/workflows/`,
+  `.grok/plugins/`, `.grok/lsp*`, `.mcp.json` and `.grok/config.toml` first, then run `grok --trust`
+  once in this repository (trust also turns on project hooks, MCP and LSP servers, and skills).
+- The team's custom agents are in `.grok/agents/`. Run one as the session agent by its file path:
+  `grok --agent .grok/agents/<slug>.md` (in the TUI, pick it with `/agents`). In Grok Build 1.0.52 the
+  name form (`grok --agent "<name>"`, `GROK_AGENT`) silently runs the default agent instead.
+- Grok Build 1.0.52 cannot spawn the team's custom agents as subagents ("Unknown subagent type"), so the
+  orchestrator cannot delegate to them: run each specialist directly, as above. If a spawn fails, never
+  retry it without a type: an untyped spawn starts a general-purpose agent that has every tool.
+- An agent whose `tools:` holds `Bash` has a full shell, which can write files whatever its other tools
+  are. An agent holding `Agent` can start an untyped, all-tool subagent.
+- Grok also loads `CLAUDE.md`, `.claude/CLAUDE.md` and `.claude/agents/`. Which body runs when a
+  `.grok/agents/` and a `.claude/agents/` agent share a `name:` is not confirmed; regenerate both teams
+  together so the two copies stay identical.
+- Keep this file tracked in git: Grok documents that gitignored instruction files are skipped
+  (behaviour on case-insensitive filesystems varies).
+<!-- AGENTTEAMS:END grok_runtime -->

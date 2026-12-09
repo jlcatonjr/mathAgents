@@ -153,3 +153,7 @@ _site/
 .codex/agents/references/memory-index.json
 .codex/agents/references/memory-index.vcache
 .codex/agents/references/delivery-receipt.json
+
+# agentteams canonical hub machine-local paths (OPSEC)
+.agentteams/canonical/team.cai.json
+.agentteams/canonical/sync-baselines/

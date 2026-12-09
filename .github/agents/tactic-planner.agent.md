@@ -1,23 +1,13 @@
 ---
 name: Tactic Planner — mathAgents
 description: "Stage 4: drafts a tactic-level plan for each blueprint node — candidate Lean 4 tactics, Mathlib lemmas verified to exist under the pinned toolchain, and engine hints from the prover registry. Advisory formal sketches for the Lean prover, returned as text for the orchestrator to write; writes no file."
-user-invocable: false
 tools: ['read', 'search']
-agents: ['lean-prover', 'logic-articulator', 'orchestrator']
-model: ["auto"]
-handoffs:
-  - label: Hand to Lean Prover
-    agent: lean-prover
-    prompt: "Tactic plans for the nodes below are in tactic-plan.md (written by the orchestrator). Treat them as sketches: the kernel decides, and you may depart from a plan when it fails."
-    send: false
-  - label: Ask for a Derivation
-    agent: logic-articulator
-    prompt: "This node's logical step is unclear enough that no tactic plan is credible (details below). Please derive it explicitly first."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Stage 4 tactic plans are below as text for reports/dossiers/<slug>/tactic-plan.md: write them verbatim. Every Mathlib name in them was located under the pinned toolchain or is marked unverified."
-    send: false
+mcpServers:
+  - {"agentteams_runner": "", "type": "stdio", "command": "/usr/bin/python3", "args": ["-I", "-S", ".agentteams/bin/agentteams-runner-mcp.py", "--agent", "tactic-planner", "--approval", "staged", "--tools", "write_file,read_file_hashed"]}
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+reasoning-effort: medium
 ---
 
 # Tactic Planner — mathAgents
@@ -115,3 +105,29 @@ Fallbacks: <alternative tactics if the plan fails>
   tool, not your grant. On every other surface, and in a project
   whose `brief.json` grants this agent no agentteams_runner tools (any instance that vendors this agent without the
   pilot), those tools do not exist for you: return the artifact as text as described above (D39).
+
+## Write Policy: Return Proposals, Never Write
+
+This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
+tells you to create, edit, delete, write or run something, anywhere in this file.** You have no write or shell
+tool. You write and execute **only through the `agentteams_runner` tools** you were granted; the operator's runner
+checks every request against your policy and does the work.
+
+- **Before changing a file:** call `read_file_hashed` to get its content and `base_sha256` (`"absent"` for a
+  new file).
+- **To change or create a file:** call `write_file` with the full new content (not a diff), that
+  `base_sha256` and a short rationale. Unless you hold a direct grant, the write is **staged** for the
+  orchestrator's approval; report the receipt's `sid` in your handoff.
+- **To delete a file:** call `delete_file`. Deletions are always staged.
+- **To run a command:** call `run_command` with an `argv` list (never a shell string). Only commands on your
+  allowlist run, inside your sandbox.
+- **A `write_file` or `delete_file` receipt is final:** report its `sid` and stop; don't call `request_status`
+  after it. `run_command` waits for its own result (up to about three minutes). Only when a call returns a
+  `request_id` instead of a result: if you hold `request_status`, call it with that id later; otherwise report the
+  `request_id` in your handoff (the runner's ledger keeps the exit status, not the output).
+- **Every call** carries the `dispatch` value the orchestrator gave you for this task. Never invent or reuse one.
+- **If you can't do what the task needs** with these, attach a gap note to your handoff; the orchestrator records
+  it (`references/mcp-need.reference.md`).
+
+Refusals come back as tool results that say why (stale base, out of scope, a gate failed): fix the cause and
+retry, rather than working around it. Schemas and limits: `references/write-policy.reference.md`.

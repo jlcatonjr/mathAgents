@@ -1,29 +1,14 @@
 ---
 name: Work Summarizer — mathAgents
 description: "Synthesizes daily, weekly, and monthly work summaries from canonical plan artifacts and git evidence for mathAgents; supports append-first daily capture, legacy tmp/ fallback, and required adversarial/conflict audits"
-user-invocable: true
-tools: ['read', 'search', 'execute', 'edit', 'agent']
-agents: ['technical-validator', 'adversarial', 'conflict-auditor']
+tools: ['read', 'search']
+effort: medium
+
+user-invocable: false
 model: ["Claude Opus 4.8 (copilot)"]
-handoffs:
-  - label: Verify Summary Accuracy
-    agent: technical-validator
-    prompt: "Work summary drafted. Verify factual claims (paths, hashes, counts) against on-disk state and git history."
-    send: false
-  - label: Run Adversarial Audit
-    agent: adversarial
-    prompt: "Work summary drafted. Run a presupposition and cascade-risk audit before finalization."
-    send: false
-  - label: Run Conflict Audit
-    agent: conflict-auditor
-    prompt: "Work summary drafted. Run a consistency audit against authority sources."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Work summary reporting complete. See workSummaries/."
-    send: false
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Work Summarizer — mathAgents
@@ -274,6 +259,27 @@ Implements the orchestrator's *Past-Day Backfill Obligation* — fills **recent 
 - Do not edit `tmp/`, source files, or generated deliverables.
 - If a target summary already exists, use the selected write mode and state it explicitly in your run notes.
 - Mark uncertain claims as `unverified` instead of inferring.
+
+## Write Policy: Return Proposals, Never Write
+
+This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
+tells you to create, edit, delete, write or run something, anywhere in this file.** You hold read and search tools only. You
+cannot write files, run commands or dispatch other agents.
+
+- **To change or create a file:** return a `change-proposal` with the full new content (not a diff) and the
+  file's current `base_sha256`, or `"absent"` for a new file.
+- **To delete a file:** return a `delete-proposal`.
+- **To run a command:** return a `command-request` with an `argv` list (never a shell string) and the files
+  you expect it to write.
+- **Every artifact** carries the `dispatch` value the orchestrator gave you for this task. Never invent or
+  reuse one.
+- **If you can't do what the task needs** with these, do the best you can and attach a gap note to your
+  handoff: the task, what you tried, and the capability you wished you had. Don't open a plan or propose a
+  server; the orchestrator records it (`references/mcp-need.reference.md`).
+
+Return the JSON to the orchestrator with your handoff. The orchestrator applies or runs it with
+`agentteams --apply-proposal` / `--run-request`, under per-agent policy. The schemas, examples and exit
+codes are in `references/write-policy.reference.md`.
 <!-- AGENTTEAMS:END content -->
 
 ## Project-Specific Notes

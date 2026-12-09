@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-08T13:48:58Z",
+  "project_name": "mathAgents",
+  "framework": "antigravity",
+  "manifest_fingerprint": "e9464dbfd2ea2cef",
+  "fingerprint_algo_version": 1,
+  "output_dir": ".agents/agents",
+  "agentteams_version": "1.4.1"
+}

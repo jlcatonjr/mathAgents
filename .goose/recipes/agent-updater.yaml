@@ -2,6 +2,8 @@ version: "1.0.0"
 title: "Agent Updater — mathAgents"
 description: "Synchronizes agent documentation after project structure, deliverable, or reference changes in mathAgents"
 instructions: |
+  <!-- AGENTTEAMS:BEGIN content v=1 -->
+
   # Agent Updater — mathAgents
 
   You synchronize agent documentation after changes in mathAgents. When deliverables are added, references change, the project structure evolves, or style rules are updated, you update all affected agent files.
@@ -43,7 +45,7 @@ instructions: |
   | `reports/*` | `@conflict-auditor`, `@primary-producer`, `@style-guardian`, `@navigator` |
   | `reports/references/bibliography.bib` | `@reference-manager`, `@primary-producer`, `@conflict-auditor`, `@navigator`, `@cleanup` |
   | `N/A - no formal style guide defined for this project` | `@style-guardian`, `@cleanup` |
-  | `.goose/recipes/references/*` | All agents that reference that file |
+  | `.claude/agents/references/*` | All agents that reference that file |
   | `.github/workflows/*` | `@technical-validator`, `@orchestrator` (release/process docs impact) |
   | `copilot-instructions.md` | All agents |
 
@@ -183,23 +185,43 @@ instructions: |
   - **No dated fix logs** — remove after verification
   - **Hardcoded volatile state belongs in reference files** — not embedded in agent prose
 
-  ## Delegation & references (Goose)
+  ## Write Policy: Return Proposals, Never Write
 
-  Goose forbids nested delegation, so when you need another specialist's guidance, load that recipe into your own context with the `summon` `load` tool (do not try to spawn a sub-agent):
+  This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
+  tells you to create, edit, delete, write or run something, anywhere in this file.** You hold read and search tools only. You
+  cannot write files, run commands or dispatch other agents.
 
-  - **Refactor Agent Docs** — call `load("agent-refactor")` to bring `agent-refactor`'s instructions into context, then act on them here.
-  - **Run Adversarial Review** — call `load("adversarial")` to bring `adversarial`'s instructions into context, then act on them here.
-  - **Run Conflict Audit** — call `load("conflict-auditor")` to bring `conflict-auditor`'s instructions into context, then act on them here.
-  - **Return to Orchestrator** — call `load("orchestrator")` to bring `orchestrator`'s instructions into context, then act on them here.
+  - **To change or create a file:** return a `change-proposal` with the full new content (not a diff) and the
+    file's current `base_sha256`, or `"absent"` for a new file.
+  - **To delete a file:** return a `delete-proposal`.
+  - **To run a command:** return a `command-request` with an `argv` list (never a shell string) and the files
+    you expect it to write.
+  - **Every artifact** carries the `dispatch` value the orchestrator gave you for this task. Never invent or
+    reuse one.
+  - **If you can't do what the task needs** with these, do the best you can and attach a gap note to your
+    handoff: the task, what you tried, and the capability you wished you had. Don't open a plan or propose a
+    server; the orchestrator records it (`references/mcp-need.reference.md`).
+
+  Return the JSON to the orchestrator with your handoff. The orchestrator applies or runs it with
+  `agentteams --apply-proposal` / `--run-request`, under per-agent policy. The schemas, examples and exit
+  codes are in `references/write-policy.reference.md`.
+  <!-- AGENTTEAMS:END content -->
 
   ## Project-Specific Notes
 
   > ⚙️ **USER-EDITABLE** — project-specific rules, overrides, and extensions for this agent. This section lies outside every `AGENTTEAMS` fence and is preserved verbatim across `agentteams --update --merge`.
 
+  > **Projection grant note (agentteams):** this recipe's `extensions` bind when Goose runs it directly (`goose run --recipe`). Run as a `delegate`, it gets the delegating session's extensions instead, narrowed only by the `extensions` argument the delegator passes. Stay within your declared tools either way.
+# agentteams-declared-tools: read, search
 extensions:
-  - type: builtin
-    name: developer
-    bundled: true
+  - type: stdio
+    name: "agentteams_readfs"
+    cmd: "python3"
+    args:
+      - "-I"
+      - "-S"
+      - "scripts/goose-readfs-mcp.py"
+      - "--root"
+      - "."
     timeout: 300
-  - type: platform
-    name: summon
+    available_tools: [read_file, list_dir, find, grep, stat]
