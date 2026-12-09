@@ -69,7 +69,7 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - Compiled output lives in `output/` and is **never edited directly**
 - Figures are generated from source files in `figures/` — source files are authoritative
 - Every deliverable must correspond to a Component Spec defined by a workstream expert
-- Work summaries are authored in `workSummaries/` from canonical `tmp/by-week/` plan artifacts, legacy `tmp/` fallbacks, and git history
+- Work summaries are authored in `workSummaries/` from canonical `plans/` plan artifacts, legacy `tmp/` fallbacks, and git history
 <!-- AGENTTEAMS:END output_conventions -->
 
 ---

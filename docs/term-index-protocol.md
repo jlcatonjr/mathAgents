@@ -189,6 +189,7 @@ error.
 | `DEFECT` | `[SRC]` | A `source` key is in no `.bib` file under the project's folder (those of a nested project included). A repository-level bibliography is not consulted | blocks |
 | `DEFECT` | `[SCOPE]` | The scope matches no document, a pattern leaves the project, holds a backslash or is too long, a list has more than 64 patterns, or a document is not a regular file or is too large | blocks |
 | `DEFECT` | `[STALE]` | No index was built, a document or the register changed since it was built, or a generated file is missing, was edited by hand, or is not one the builder writes | blocks |
+| `DEFECT` | `[SYMLINK]` | `terminology/index/` is a symbolic link rather than a directory (refused; replace it with a directory and run `term-build`) | blocks |
 | `DEFECT` | `[DISC]` | A discouraged form is used outside a quotation with no `allow` entry | blocks |
 | `DEFECT` | `[ORPHAN]` | Files exist at the generated paths (`terminology/term-index.json` or `terminology/index/`) and there is no register | blocks |
 | `DEFECT` | `[NOREG]` | The project has no register (see "Which projects need a register") | blocks |

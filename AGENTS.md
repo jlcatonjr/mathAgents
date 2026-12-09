@@ -71,7 +71,7 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - Compiled output lives in `output/` and is **never edited directly**
 - Figures are generated from source files in `figures/` — source files are authoritative
 - Every deliverable must correspond to a Component Spec defined by a workstream expert
-- Work summaries are authored in `workSummaries/` from canonical `tmp/by-week/` plan artifacts, legacy `tmp/` fallbacks, and git history
+- Work summaries are authored in `workSummaries/` from canonical `plans/` plan artifacts, legacy `tmp/` fallbacks, and git history
 <!-- AGENTTEAMS:END output_conventions -->
 
 ---
@@ -238,6 +238,19 @@ authorization and `@security`'s Rule S-10 exemptions) means exactly this, and no
 10. **Completed plans must be captured in daily work summaries** — when a plan reaches all `done` during a session, invoke `@work-summarizer` to append/update `workSummaries/daily/YYYY-MM-DD.md` before closeout
 11. **Constraint-relaxing authorizations are derived, elevated, and bounded** — An authorization is *constraint-relaxing* when its effect **grants a capability, writes a governance/trust root, explicitly relaxes a constraint, reaches across repositories, or acts in bulk** — a class **derived from the row's structured effect, never a self-declared flag** (a dangerous divergence between a declared and derived class refuses). In a governed workspace (defined under *Governed workspace* below) such an authorization: (a) must be **traceable** to a recorded ancestor and inherits any ancestor's HALT along that lineage, so a renamed scope cannot evade C-2; (b) requires the **operator's asymmetric (Ed25519) signature** — a symmetric signature is *valid-but-insufficient*, so no agent or compromised runner can mint one; (c) is refused outright when it targets a **trust root** (the signing-material store, a roster, a signing secret, the integrity manifest, or the constitution) **even when validly signed**; and (d) is bounded by a **git-tracked aggregate cap** with sunset/expiry, so relaxing exceptions cannot silently proliferate. Routine destructive actions on a single target keep the ordinary `@security` C-5 clearance; a bulk one needs the operator's signature. Ship this guardrail machinery to generated teams; **never ship a specific exception**.
 <!-- AGENTTEAMS:END constitutional_rules_baseline -->
+
+<!-- AGENTTEAMS:BEGIN governed_workspace_term v=1 -->
+## Governed workspace
+
+A **governed workspace** is a project in which a team agents directory (`.github/agents/`, `.claude/agents/`,
+`.goose/recipes/`, `.codex/agents/` or `.grok/agents/`) holds `signing-governed.marker`, or in which git still
+tracks that marker there: in the index, or in the tree of HEAD, its upstream or `origin/HEAD`. Deleting the file
+therefore does not end governance until the deletion reaches those refs, and `agentteams --doctor` names the
+commit that deleted it. A nested repository, a git timeout, or git refusing a repository whose team holds a roster
+or signed decision rows counts as governed (fail closed). Every rule in this team that says "in a governed
+workspace" (the constraint-relaxing rule, the first-party toolchain group, the integration-branch merge
+authorization and `@security`'s Rule S-10 exemptions) means exactly this, and nothing looser.
+<!-- AGENTTEAMS:END governed_workspace_term -->
 
 ## Project Constitutional Rules (extensions)
 
