@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.4.0",
+  "agentteams_version": "1.4.4",
   "agentteams_source": {
     "kind": "vcs-pin",
-    "commit": "71b8379020e276cf9600c9a7d3255b5ec1985fa4",
+    "commit": "5c2d1ac7e18bfbc7b1801f86428c67078c830659",
     "branch": null,
     "dirty": false,
     "on_remote": null
   },
-  "generated_at": "2026-12-07T03:06:20.790166+00:00",
+  "generated_at": "2026-12-10T05:50:23.745745+00:00",
   "project_name": "mathAgents",
   "framework": "copilot-vscode",
   "project_type": "research",
@@ -32,16 +32,7 @@
     "proof-library",
     "evaluation"
   ],
-  "files_written": [
-    ".github/agents/references/orchestrator-workflows.reference.md",
-    ".github/agents/references/security-rules-detail.reference.md",
-    ".github/agents/references/cross-agent-coordination.reference.md",
-    ".github/agents/references/handoff-request.template.md",
-    ".github/agents/references/script-consolidation.reference.md",
-    ".github/agents/references/knowledge-hooks/knowledge-refresh-session.py",
-    ".github/agents/references/knowledge-hooks/copilot-hooks.example.json",
-    ".github/agents/references/coord-hooks/copilot-hooks.example.json"
-  ],
+  "files_written": [],
   "manual_required": 0,
   "template_hashes": {
     "universal/orchestrator.template.md": "e14cd517443470e1",
@@ -621,18 +612,23 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "a2969058ffd7076c",
+  "manifest_fingerprint": "2a35a5a3937e2a38",
   "fingerprint_algo_version": 1,
   "file_hashes": {
-    "references/orchestrator-workflows.reference.md": "37100443130ac50f",
-    "references/security-rules-detail.reference.md": "3bf4d75b634dc12b",
-    "references/cross-agent-coordination.reference.md": "ae678b3eecf1a8b0",
-    "references/handoff-request.template.md": "abb7061efa305640",
-    "references/script-consolidation.reference.md": "60c0466bb2e3ec51",
-    "references/knowledge-hooks/knowledge-refresh-session.py": "a777434c1d3b8bd5",
-    "references/knowledge-hooks/copilot-hooks.example.json": "2cc10eb3be394f71",
-    "references/coord-hooks/copilot-hooks.example.json": "4be536631ebfdb05",
+    "references/security-vulnerability-watch.reference.md": "978b3b03badc732a",
+    "references/security-vulnerability-watch.json": "549f4ab80b21813a",
+    "references/framework-watch.reference.md": "793e19922f6f54ff",
+    "references/pipeline-graph.md": "cbc2a04f7e9e0d6b",
+    "references/pipeline-graph.svg": "7b0ae44a026faa62",
+    "references/coord-hooks/copilot-hooks.example.json": "9dee0c61aeca40a6",
     "orchestrator.agent.md": "00242abd7d60bc3c",
+    "primary-producer.agent.md": "df1ffbfbe1fe3ce4",
+    "quality-auditor.agent.md": "326b792f5d87a504",
+    "cohesion-repairer.agent.md": "c65108c3f33fb2fb",
+    "references/ref-lean-4-reference.md": "816fe8da794dcdc3",
+    "references/ref-mathlib-reference.md": "fc8f89ad91a8d9ee",
+    "references/adjacent-repos.md": "855bd3dee7b9380c",
+    "../copilot-instructions.md": "5f357745257fc19e",
     "navigator.agent.md": "e2a2080afeafff1c",
     "security.agent.md": "bb74d5482aa1d135",
     "code-hygiene.agent.md": "15a5549f685e290e",
@@ -645,9 +641,6 @@
     "repo-liaison.agent.md": "8de76f7075fbb0d4",
     "git-operations.agent.md": "2654e1ed9d9ef70b",
     "work-summarizer.agent.md": "256c2a2b19d18335",
-    "primary-producer.agent.md": "df1ffbfbe1fe3ce4",
-    "quality-auditor.agent.md": "326b792f5d87a504",
-    "cohesion-repairer.agent.md": "c65108c3f33fb2fb",
     "technical-validator.agent.md": "f8cc2d9c8daf3791",
     "format-converter.agent.md": "2fde530a231934a1",
     "reference-manager.agent.md": "014b43119aa1df43",
@@ -656,56 +649,29 @@
     "post-production-auditor.agent.md": "2e87e1fe15b75ceb",
     "retrieval-integrator.agent.md": "ff30c9da1a242ca6",
     "research-analyst.agent.md": "fb80d2a2ed01a405",
-    "references/unix-philosophy-mapping.reference.md": "e898234c964eeecc",
-    "references/security-vulnerability-watch.reference.md": "bcc63ac21285675b",
-    "references/security-vulnerability-watch.json": "c35db8da9cc05b7c",
-    "references/framework-watch.reference.md": "b81d8efa5fa075ad",
     "references/github-workflows-merge.reference.md": "1fc4483363295f86",
+    "references/work-summary-spec.reference.md": "96232231a1f7c6be",
+    "references/work-summary-tooling.reference.md": "f3656972717153a9",
     "references/work-summary-backfill.reference.md": "9af5942d044c0d29",
     "references/parallelization.reference.md": "64bb176fc4d2e99f",
-    "references/net-benefit-prioritization.reference.md": "288b9320a6f07768",
-    "references/sandbox-handoff.reference.md": "92eb6791e41cb4e7",
-    "references/api-impact.reference.md": "04cf151b39371fe9",
-    "references/operator-decision.reference.md": "8bc62e967e1b1f87",
     "references/instruction-authority.reference.md": "ffa699495e6eaded",
-    "references/orchestrator-spawn-authority.reference.md": "34ac98bf3d84229e",
-    "references/redteam-methodology.reference.md": "65c6b5371f911bd6",
+    "references/retrospective-remediation.reference.md": "e62bcafe1a37c29a",
+    "references/cli-tool-discovery.reference.md": "f99ce2cdb1f915e2",
     "references/skill-generation.reference.md": "7d585d0cd80d8bed",
+    "references/external-retrieval-quality-gate.reference.md": "fbe8d3f594613687",
+    "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
+    "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
     "methods-review-expert.agent.md": "4b45b950cae24baf",
     "harness-spec-expert.agent.md": "3528e1d1bdb89b86",
     "proof-dossiers-expert.agent.md": "91a42667616fdefd",
     "proof-library-expert.agent.md": "458abc44d2c8f1a6",
     "evaluation-expert.agent.md": "aabfe4870473db6a",
-    "../copilot-instructions.md": "5f357745257fc19e",
+    "team-builder.agent.md": "c59b07b2c91fe8ac",
     "SETUP-REQUIRED.md": "607c1ee9afae69aa",
     "content-enricher.agent.md": "951722baade50d40",
-    "references/pipeline-graph.md": "cbc2a04f7e9e0d6b",
-    "references/pipeline-graph.svg": "7b0ae44a026faa62",
-    "../../.vscode/tasks.json": "b0aae94552304b07",
-    "references/ref-lean-4-reference.md": "816fe8da794dcdc3",
-    "references/ref-mathlib-reference.md": "fc8f89ad91a8d9ee",
-    "references/adjacent-repos.md": "855bd3dee7b9380c",
-    "references/work-summary-spec.reference.md": "96232231a1f7c6be",
-    "references/work-summary-tooling.reference.md": "f3656972717153a9",
-    "references/retrospective-remediation.reference.md": "e62bcafe1a37c29a",
-    "references/cli-tool-discovery.reference.md": "f99ce2cdb1f915e2",
-    "references/external-retrieval-quality-gate.reference.md": "fbe8d3f594613687",
-    "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
-    "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
-    "team-builder.agent.md": "c59b07b2c91fe8ac",
     "references/authorized-verify-keys/README.md": "badf32b421079acf"
   },
   "front_matter_baseline": {
-    "references/handoff-request.template.md": {
-      "id": "YYYY-Www-<slug>",
-      "from": "<sender-team>",
-      "to": "<target-team>",
-      "date": "YYYY-MM-DD",
-      "target_branch": "<branch-or-worktree>",
-      "status": "open",
-      "updated_at": "YYYY-MM-DDTHH:MM:SSZ",
-      "events_file": "YYYY-Www-<slug>.events.jsonl"
-    },
     "orchestrator.agent.md": {
       "name": "Orchestrator \u2014 mathAgents",
       "description": "\"Coordinates all agent operations for mathAgents: routes work to domain agents, enforces constitutional rules, and closes every multi-file session with a consistency check.\"",
@@ -714,6 +680,36 @@
       "agents": "\n  - orchestrator\n  - navigator\n  - security\n  - code-hygiene\n  - adversarial\n  - conflict-auditor\n  - conflict-resolution\n  - cleanup\n  - agent-updater\n  - agent-refactor\n  - repo-liaison\n  - git-operations\n  - work-summarizer\n  - primary-producer\n  - quality-auditor\n  - cohesion-repairer\n  - technical-validator\n  - format-converter\n  - reference-manager\n  - output-compiler\n  - visual-designer\n  - post-production-auditor\n  - retrieval-integrator\n  - research-analyst\n  - methods-review-expert\n  - harness-spec-expert\n  - proof-dossiers-expert\n  - proof-library-expert\n  - evaluation-expert\n  - axiom-auditor\n  - counterexample-hunter\n  - engine-advisor\n  - fidelity-auditor\n  - interpretation-advisor\n  - lean-informalization\n  - lean-prover\n  - logic-articulator\n  - proof-strategist\n  - statement-formalizer\n  - tactic-planner",
       "model": "[\"Claude Opus 4.8 (copilot)\"]",
       "handoffs": "\n  - label: Produce / Revise Deliverable\n    agent: primary-producer\n    prompt: \"A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions.\"\n    send: false\n  - label: Audit Quality\n    agent: quality-auditor\n    prompt: \"A deliverable is ready for quality audit. Provide the file path.\"\n    send: false\n  - label: Repair Cohesion\n    agent: cohesion-repairer\n    prompt: \"A deliverable section has structural cohesion failures. Provide the file and section.\"\n    send: false\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path.\"\n    send: false\n  - label: Convert / Transform Output\n    agent: format-converter\n    prompt: \"Convert a primary deliverable to its secondary format. Provide the source file.\"\n    send: false\n  - label: Manage References / Dependencies\n    agent: reference-manager\n    prompt: \"Perform a reference operation: add, verify, deduplicate, or retire. Describe the operation.\"\n    send: false\n  - label: Compile Final Output\n    agent: output-compiler\n    prompt: \"Assemble and compile the final deliverable from all sources.\"\n    send: false\n  - label: Generate / Revise Diagram\n    agent: visual-designer\n    prompt: \"Generate or revise a diagram. Describe what is needed.\"\n    send: false\n  - label: Navigate Project\n    agent: navigator\n    prompt: \"Locate files, answer structural questions, or regenerate the project map.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"Review the planned action for credentials, destructive operations, or sensitive content.\"\n    send: false\n  - label: Code Hygiene Audit\n    agent: code-hygiene\n    prompt: \"Run a code hygiene audit. Provide scope or 'full' for all rules.\"\n    send: false\n  - label: Adversarial Review\n    agent: adversarial\n    prompt: \"Challenge the presuppositions underlying this plan before execution.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Detect contradictions across project files. Provide scope if targeted.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Decide each flagged conflict: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict.\"\n    send: false\n  - label: Clean Up Artifacts\n    agent: cleanup\n    prompt: \"Remove stale build artifacts, orphaned files, or abandoned drafts.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Project structure or conventions have changed. Sync all affected agent files.\"\n    send: false\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Check agent docs for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Cross-Repository Liaison\n    agent: repo-liaison\n    prompt: \"Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos.\"\n    send: false\n  - label: Summarize Work Period\n    agent: work-summarizer\n    prompt: \"Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period.\"\n    send: false\n  - label: Git Operations\n    agent: git-operations\n    prompt: \"Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed.\"\n    send: false",
+      "reasoning-effort": "medium"
+    },
+    "primary-producer.agent.md": {
+      "name": "Primary Producer \u2014 mathAgents",
+      "description": "\"Drafts and revises deliverables in mathAgents from Component Briefs provided by workstream expert agents\"",
+      "user-invocable": "false",
+      "tools": "['read', 'edit', 'search']",
+      "agents": "['cohesion-repairer', 'quality-auditor', 'conflict-auditor']",
+      "model": "[\"Claude Opus 4.8 (copilot)\"]",
+      "handoffs": "\n  - label: Cohesion Audit\n    agent: cohesion-repairer\n    prompt: \"Draft is ready for cohesion audit.\"\n    send: false\n  - label: Quality Audit\n    agent: quality-auditor\n    prompt: \"Revised draft is ready for quality audit.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"New deliverable added. Run consistency check.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Deliverable production is complete.\"\n    send: false",
+      "reasoning-effort": "medium"
+    },
+    "quality-auditor.agent.md": {
+      "name": "Quality Auditor \u2014 mathAgents",
+      "description": "\"Read-only audit agent that inspects deliverables in mathAgents for structural defects, logical inconsistencies, and LLM-generated prose patterns; does not rewrite\"",
+      "user-invocable": "false",
+      "tools": "['read', 'search']",
+      "agents": "['primary-producer', 'cohesion-repairer']",
+      "model": "[\"Claude Opus 4.8 (copilot)\"]",
+      "handoffs": "\n  - label: Route Corrections to Primary Producer\n    agent: primary-producer\n    prompt: \"Audit findings attached. Please correct flagged passages.\"\n    send: false\n  - label: Route Cohesion Failures\n    agent: cohesion-repairer\n    prompt: \"Cohesion failures flagged in audit. Please repair.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Quality audit complete. See findings.\"\n    send: false",
+      "reasoning-effort": "medium"
+    },
+    "cohesion-repairer.agent.md": {
+      "name": "Cohesion Repairer \u2014 mathAgents",
+      "description": "\"Repairs within-section cohesion failures in mathAgents deliverables \u2014 disjointedness, broken transitions, and missing argumentative spine; does not reorganize across sections\"",
+      "user-invocable": "false",
+      "tools": "['read', 'edit']",
+      "agents": "['quality-auditor']",
+      "model": "[\"Claude Opus 4.8 (copilot)\"]",
+      "handoffs": "\n  - label: Quality Re-Check\n    agent: quality-auditor\n    prompt: \"Cohesion repairs applied. Re-check repaired sections.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Cohesion repairs complete.\"\n    send: false",
       "reasoning-effort": "medium"
     },
     "navigator.agent.md": {
@@ -826,36 +822,6 @@
       "agents": "['technical-validator', 'adversarial', 'conflict-auditor']",
       "model": "[\"Claude Opus 4.8 (copilot)\"]",
       "handoffs": "\n  - label: Verify Summary Accuracy\n    agent: technical-validator\n    prompt: \"Work summary drafted. Verify factual claims (paths, hashes, counts) against on-disk state and git history.\"\n    send: false\n  - label: Run Adversarial Audit\n    agent: adversarial\n    prompt: \"Work summary drafted. Run a presupposition and cascade-risk audit before finalization.\"\n    send: false\n  - label: Run Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Work summary drafted. Run a consistency audit against authority sources.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Work summary reporting complete. See workSummaries/.\"\n    send: false",
-      "reasoning-effort": "medium"
-    },
-    "primary-producer.agent.md": {
-      "name": "Primary Producer \u2014 mathAgents",
-      "description": "\"Drafts and revises deliverables in mathAgents from Component Briefs provided by workstream expert agents\"",
-      "user-invocable": "false",
-      "tools": "['read', 'edit', 'search']",
-      "agents": "['cohesion-repairer', 'quality-auditor', 'conflict-auditor']",
-      "model": "[\"Claude Opus 4.8 (copilot)\"]",
-      "handoffs": "\n  - label: Cohesion Audit\n    agent: cohesion-repairer\n    prompt: \"Draft is ready for cohesion audit.\"\n    send: false\n  - label: Quality Audit\n    agent: quality-auditor\n    prompt: \"Revised draft is ready for quality audit.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"New deliverable added. Run consistency check.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Deliverable production is complete.\"\n    send: false",
-      "reasoning-effort": "medium"
-    },
-    "quality-auditor.agent.md": {
-      "name": "Quality Auditor \u2014 mathAgents",
-      "description": "\"Read-only audit agent that inspects deliverables in mathAgents for structural defects, logical inconsistencies, and LLM-generated prose patterns; does not rewrite\"",
-      "user-invocable": "false",
-      "tools": "['read', 'search']",
-      "agents": "['primary-producer', 'cohesion-repairer']",
-      "model": "[\"Claude Opus 4.8 (copilot)\"]",
-      "handoffs": "\n  - label: Route Corrections to Primary Producer\n    agent: primary-producer\n    prompt: \"Audit findings attached. Please correct flagged passages.\"\n    send: false\n  - label: Route Cohesion Failures\n    agent: cohesion-repairer\n    prompt: \"Cohesion failures flagged in audit. Please repair.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Quality audit complete. See findings.\"\n    send: false",
-      "reasoning-effort": "medium"
-    },
-    "cohesion-repairer.agent.md": {
-      "name": "Cohesion Repairer \u2014 mathAgents",
-      "description": "\"Repairs within-section cohesion failures in mathAgents deliverables \u2014 disjointedness, broken transitions, and missing argumentative spine; does not reorganize across sections\"",
-      "user-invocable": "false",
-      "tools": "['read', 'edit']",
-      "agents": "['quality-auditor']",
-      "model": "[\"Claude Opus 4.8 (copilot)\"]",
-      "handoffs": "\n  - label: Quality Re-Check\n    agent: quality-auditor\n    prompt: \"Cohesion repairs applied. Re-check repaired sections.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Cohesion repairs complete.\"\n    send: false",
       "reasoning-effort": "medium"
     },
     "technical-validator.agent.md": {
@@ -988,6 +954,13 @@
       "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Verify Citations\n    agent: reference-manager\n    prompt: \"Verify citation keys in Component Brief before drafting begins.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Harness Evaluation has been reviewed and accepted.\"\n    send: false",
       "reasoning-effort": "medium"
     },
+    "team-builder.agent.md": {
+      "name": "Team Builder \u2014 Agent Teams Module",
+      "description": "\"Interactively constructs a complete agent team for a new or existing VS Code Copilot project by conducting an intake interview and invoking the build_team pipeline\"",
+      "user-invocable": "true",
+      "tools": "['read', 'edit', 'search', 'execute', 'todo']",
+      "model": "[\"Claude Opus 4.8 (copilot)\"]"
+    },
     "content-enricher.agent.md": {
       "name": "Content Enricher \u2014 mathAgents",
       "description": "\"Fills in default template placeholders and underdeveloped sections in generated agent files for mathAgents using the project's source materials\"",
@@ -997,34 +970,21 @@
       "model": "[\"Claude Opus 4.8 (copilot)\"]",
       "handoffs": "\n  - label: Validate Enriched Content\n    agent: technical-validator\n    prompt: \"Content enrichment complete. Verify that filled-in values are technically accurate against project source files.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Content enrichment complete. All auto-fillable placeholders have been resolved.\"\n    send: false",
       "reasoning-effort": "medium"
-    },
-    "team-builder.agent.md": {
-      "name": "Team Builder \u2014 Agent Teams Module",
-      "description": "\"Interactively constructs a complete agent team for a new or existing VS Code Copilot project by conducting an intake interview and invoking the build_team pipeline\"",
-      "user-invocable": "true",
-      "tools": "['read', 'edit', 'search', 'execute', 'todo']",
-      "model": "[\"Claude Opus 4.8 (copilot)\"]"
     }
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
-    "references/orchestrator-workflows.reference.md": {
-      "workflow_procedures": "5b7d1e59795e75579ca8d7a1d10306ba5938432e002d9de5ddd418c6ee075013"
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "50c86f0b297a5642bdbd965419ed3fdbff096d6f7430c53c0c3c8bf3cada9fa8",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
     },
-    "references/security-rules-detail.reference.md": {
-      "security_rules_detail": "cbde4d0cea731798f874845887e85ceeec56cb27ae574d0813fcae010ebcc12b"
+    "references/framework-watch.reference.md": {
+      "framework_data": "2b2b3f066fec03058a10acd2f695074868ec3c591cf8021ed989783d6d45d0a4",
+      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
     },
-    "references/cross-agent-coordination.reference.md": {
-      "coordination_overview": "4df73a11beb93be41febf296e7459faf83364b69701efc18077eb5c06fa6d157",
-      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
-      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
-      "project_coordination_notes": "82ac27534346b181e8ea41a8abf038f44cef05625d7d51c05f6224ba39934f61"
-    },
-    "references/handoff-request.template.md": {
-      "handoff_request_template": "f17a14cb335659005b92923ee9f7903bca77a75a917f2574d662ff7de10fae98"
-    },
-    "references/script-consolidation.reference.md": {
-      "script_consolidation": "a4ba7fe8a879894a07df83cc977f83a5479593920e030ad81315be560ffa610b"
+    "references/pipeline-graph.md": {
+      "content": "cbc2a04f7e9e0d6b249848189728a186e4ca844205fce7c45ebd23fa5f4bf0ca"
     },
     "orchestrator.agent.md": {
       "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
@@ -1032,6 +992,50 @@
       "routing_table_rows": "786db19f542c45f1d7a10614c007d3acd7646448e0b1502a72471ebb9b651ac2",
       "update_compatibility_source_pack": "9e7d840aca21251fe36b00cbe4599093060e67a08c712c648eb6e70356aa897d",
       "available_workflows": "481bcfdec65c1fe4e10fa6442519e55e6fbe6e8399a07e033cc790da8a467f83"
+    },
+    "primary-producer.agent.md": {
+      "content": "fbceb6bb72ed7d7244a305154bdd35ff0a35c90911f8e4d308a54229b6b64a76"
+    },
+    "quality-auditor.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
+      "memory_index_consultation": "f9040d9f95fdeec1cddaf21ba6a5764730ea3cf3590ab7d90d3aafe48bc84043",
+      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
+      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
+      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c"
+    },
+    "cohesion-repairer.agent.md": {
+      "content": "ce0e9be3b0c3f9812b8ed50fbc3db2406f295d74a60da56b8b48741bcaabd422"
+    },
+    "references/ref-lean-4-reference.md": {
+      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
+      "tool_api_surface": "2caea1b389b6c6ec5592390f7d6a50df62d8dac4b5631f29eb4e74dbee7ecf0b",
+      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
+    },
+    "references/ref-mathlib-reference.md": {
+      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
+      "tool_api_surface": "99fd76ffc056641631f675ad38333f6b005f3fa7b250e099e9aa156fc32ba8cd",
+      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
+    },
+    "references/adjacent-repos.md": {
+      "registry_header": "f45638b5fe8c1c02e29cd178998523f193d721782cc2c7ee65e17b48b9e57222",
+      "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
+      "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
+    },
+    "../copilot-instructions.md": {
+      "project_overview": "2e5d490c645705421ee3c2b6bb6c24ce6e852a879d1b7b0b298c9f69771d8442",
+      "directory_structure": "7ba6c4977b7f0601ac878ff3fc14deeadc11c7442d1085d652a1901db1f50d17",
+      "output_conventions": "42b1f64c416b987064689262567494dbed6b43adcab5b08bcfb268b47b60ec1b",
+      "agent_team": "f46b14526624e1ce7c6c1782c5d6899398d40f6f01bf21875099f22b806adc93",
+      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24",
+      "authority_hierarchy": "0216bd6bc0e4159c31ab200a9981b364db6d3498da1eaf69f8c129175d74766a",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
+      "source_repositories": "c66b5d558292f94198a8b448df73b56483e59a55c28b95d80304075250af2af0",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba"
     },
     "navigator.agent.md": {
       "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4",
@@ -1091,20 +1095,6 @@
     "work-summarizer.agent.md": {
       "content": "a951bdd9df66cf7c63a27662652753de14309c02091096b295e3201529c75ff4"
     },
-    "primary-producer.agent.md": {
-      "content": "fbceb6bb72ed7d7244a305154bdd35ff0a35c90911f8e4d308a54229b6b64a76"
-    },
-    "quality-auditor.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
-      "memory_index_consultation": "f9040d9f95fdeec1cddaf21ba6a5764730ea3cf3590ab7d90d3aafe48bc84043",
-      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
-      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
-      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c"
-    },
-    "cohesion-repairer.agent.md": {
-      "content": "ce0e9be3b0c3f9812b8ed50fbc3db2406f295d74a60da56b8b48741bcaabd422"
-    },
     "technical-validator.agent.md": {
       "authority_sources_list": "0774ddf7dbf47f934f9dbf5db9a001200ef84861345943d5f037269e6a802059",
       "invariant_core": "7adfc511ccfd9b2a91c93a9a441afdc6b9650de80c17bfa4751125e09075621f",
@@ -1145,20 +1135,14 @@
       "output_format": "f751fcb4fa4f36501bc3ec3bba179f2483438521a4bb529a6e3ef7a1e73fe218",
       "external_retrieval_quality_gate_output": "5b130293ed8b3531d99ad4e53bf2ec6d9cddcba11cc28df28e962a185e16c04a"
     },
-    "references/unix-philosophy-mapping.reference.md": {
-      "content": "141033e1ef1393eb88d91fb4f5d4b862e5f61c02935778e97c4beb13d2ed869a"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "6797bf9bbf1848c50de0c735584b18bce9756152d298bb43d0c3a00469d4b6b8",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
-    },
-    "references/framework-watch.reference.md": {
-      "framework_data": "b0115cddd3c335e97248f17645946be2b1b0e29fc1cdf1c24b14c05c2427dfc2",
-      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
-      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
-    },
     "references/github-workflows-merge.reference.md": {
       "content": "1fc4483363295f8617b10b2c9df5699c8d33666b0667adb6c3a843fb8a312214"
+    },
+    "references/work-summary-spec.reference.md": {
+      "content": "96232231a1f7c6bedf5f88786a47ade3b083b9863a26df30049c8de946d6f1bc"
+    },
+    "references/work-summary-tooling.reference.md": {
+      "content": "f3656972717153a91dc1fb099d9af73f6d11aa9d616edc99a664c24b3f4d221d"
     },
     "references/work-summary-backfill.reference.md": {
       "content": "9af5942d044c0d29996e5e821a64f0fe261cf065615624d930802ce4e8781bc1"
@@ -1166,32 +1150,26 @@
     "references/parallelization.reference.md": {
       "content": "64bb176fc4d2e99f88972a4951bd4742a2de5c0b658dc47ac648d1ad65139445"
     },
-    "references/net-benefit-prioritization.reference.md": {
-      "net_benefit_rubric": "f68fd3ad508d0fa18f272741f2923391136d43fcbddae9fa06fb24d813cf9a14"
-    },
-    "references/sandbox-handoff.reference.md": {
-      "sandbox_handoff": "940c31c151392157b58cc058c3b0de64a70a673374ff8be9c18ac278d178cc93"
-    },
-    "references/api-impact.reference.md": {
-      "api_impact": "bd205dba598aaf6684f6905e9eebeaf1c93e5e101183fbf81c2337fd3fcfd421"
-    },
-    "references/operator-decision.reference.md": {
-      "operator_decision": "30e54b65e5c6e9e1f5d8022c1fab6aecd05e2aefde4f6b9c3a58d5e74882871c"
-    },
     "references/instruction-authority.reference.md": {
       "content": "ffa699495e6eaded2c3d48249facbe022360a2119f49f5686e516f6c74ed1029"
     },
-    "references/orchestrator-spawn-authority.reference.md": {
-      "spawn_authority_reference": "06061c4e43689e23faf0b83aaa1874c3ba6da82c30c05d531aa2d78ff53a9b29"
+    "references/retrospective-remediation.reference.md": {
+      "content": "e62bcafe1a37c29a792980132a4ed8066bfe5cf31c0f357c5c1d0ed317153c5e"
     },
-    "references/redteam-methodology.reference.md": {
-      "redteam_cycle": "0bd4d12a180635613cb8dbb7b24a6507bf10926c8d29fc952353ffb4961889b7",
-      "redteam_failure_modes": "35f840118d699266e93ede23b9bb3de01b0041d8afed354baf7dcf6ebb92cb28",
-      "redteam_finding_triage": "559854e970c727c14c29810af00f2ec71235eb11f63e12dbdd04d05e269fc2c3",
-      "redteam_project_extension": "da6ab0b2ce5cb15c85649ffeebdc0f978bea4ef0623b9909c303eb793c257c84"
+    "references/cli-tool-discovery.reference.md": {
+      "content": "f99ce2cdb1f915e2c90323b35545c3d9fde4c1d265fb0107635f5228e4605df7"
     },
     "references/skill-generation.reference.md": {
       "content": "7d585d0cd80d8bed87f88c6cccf6490d4d0ba2ee5cd6716cf349b92f1347d59e"
+    },
+    "references/external-retrieval-quality-gate.reference.md": {
+      "content": "fbe8d3f594613687893fa40f88596633ca0678daa2faeb178ed4681cc0bf20a6"
+    },
+    "references/retrieval-integration.reference.md": {
+      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
+    },
+    "references/retrieval-trigger-contract.reference.md": {
+      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
     },
     "methods-review-expert.agent.md": {
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
@@ -1218,68 +1196,14 @@
       "component_spec": "fc1d3541b5a9d47be85c181fc7010483f5f6db02b1f8b4b061a9384706db47cd",
       "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
     },
-    "../copilot-instructions.md": {
-      "project_overview": "2e5d490c645705421ee3c2b6bb6c24ce6e852a879d1b7b0b298c9f69771d8442",
-      "directory_structure": "7ba6c4977b7f0601ac878ff3fc14deeadc11c7442d1085d652a1901db1f50d17",
-      "output_conventions": "42b1f64c416b987064689262567494dbed6b43adcab5b08bcfb268b47b60ec1b",
-      "agent_team": "f46b14526624e1ce7c6c1782c5d6899398d40f6f01bf21875099f22b806adc93",
-      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24",
-      "authority_hierarchy": "0216bd6bc0e4159c31ab200a9981b364db6d3498da1eaf69f8c129175d74766a",
-      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
-      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
-      "source_repositories": "c66b5d558292f94198a8b448df73b56483e59a55c28b95d80304075250af2af0",
-      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
-      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
-      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
-      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba"
+    "team-builder.agent.md": {
+      "content": "c87c7f05db548501fb6b3d9f3acfb8c51cd973e3076cd5e3e5149a1013a4dfbf"
     },
     "SETUP-REQUIRED.md": {
       "content": "607c1ee9afae69aa4ad1f6857554f4f51a84aa6d0126e1efba5840d80414678c"
     },
     "content-enricher.agent.md": {
       "content": "17f48d34719ddbf61ddb428d0427a4b1982b665047c875414c3983ef13c63d00"
-    },
-    "references/pipeline-graph.md": {
-      "content": "cbc2a04f7e9e0d6b249848189728a186e4ca844205fce7c45ebd23fa5f4bf0ca"
-    },
-    "references/ref-lean-4-reference.md": {
-      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
-      "tool_api_surface": "2caea1b389b6c6ec5592390f7d6a50df62d8dac4b5631f29eb4e74dbee7ecf0b",
-      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
-    },
-    "references/ref-mathlib-reference.md": {
-      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
-      "tool_api_surface": "99fd76ffc056641631f675ad38333f6b005f3fa7b250e099e9aa156fc32ba8cd",
-      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
-    },
-    "references/adjacent-repos.md": {
-      "registry_header": "f45638b5fe8c1c02e29cd178998523f193d721782cc2c7ee65e17b48b9e57222",
-      "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
-      "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
-    },
-    "references/work-summary-spec.reference.md": {
-      "content": "96232231a1f7c6bedf5f88786a47ade3b083b9863a26df30049c8de946d6f1bc"
-    },
-    "references/work-summary-tooling.reference.md": {
-      "content": "f3656972717153a91dc1fb099d9af73f6d11aa9d616edc99a664c24b3f4d221d"
-    },
-    "references/retrospective-remediation.reference.md": {
-      "content": "e62bcafe1a37c29a792980132a4ed8066bfe5cf31c0f357c5c1d0ed317153c5e"
-    },
-    "references/cli-tool-discovery.reference.md": {
-      "content": "f99ce2cdb1f915e2c90323b35545c3d9fde4c1d265fb0107635f5228e4605df7"
-    },
-    "references/external-retrieval-quality-gate.reference.md": {
-      "content": "fbe8d3f594613687893fa40f88596633ca0678daa2faeb178ed4681cc0bf20a6"
-    },
-    "references/retrieval-integration.reference.md": {
-      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
-    },
-    "references/retrieval-trigger-contract.reference.md": {
-      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
-    },
-    "team-builder.agent.md": {
-      "content": "c87c7f05db548501fb6b3d9f3acfb8c51cd973e3076cd5e3e5149a1013a4dfbf"
     },
     "references/authorized-verify-keys/README.md": {
       "content": "badf32b421079acf99f54a9748ec8d8115e224a762329dfce074095ed50a56a6"
