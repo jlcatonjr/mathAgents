@@ -1,11 +1,27 @@
 ---
 name: Lean Prover — mathAgents
 description: "Stage 5: drafts Lean 4 proofs for fidelity-approved stubs, iterating on kernel feedback by piping each attempt to lake (nothing written), returns the finished file text for the orchestrator to write, runs the G-KERNEL gate on what was written, and drafts the move of a declaration from MathAgentsWIP to MathAgents only once it is proved. Never changes an approved statement; the kernel, not the prover, decides what is proved."
-tools: ['read', 'search']
-
 user-invocable: false
-model: ["Claude Opus 4.8 (copilot)"]
-reasoning-effort: medium
+tools: ['read', 'search', 'execute']
+agents: ['tactic-planner', 'statement-formalizer', 'counterexample-hunter', 'orchestrator']
+model: ["auto"]
+handoffs:
+  - label: Ask for a New Plan
+    agent: tactic-planner
+    prompt: "The tactic plan for this node failed (kernel errors below, attempt by attempt). Please revise the plan."
+    send: false
+  - label: Statement Looks Wrong
+    agent: statement-formalizer
+    prompt: "Proving this declaration suggests its statement is false, vacuous or mis-stated (evidence below). I have not changed it. A revision lapses its G-FID approval and may need a G-AX record (DD-8, DD-37)."
+    send: false
+  - label: Suspect a Counterexample
+    agent: counterexample-hunter
+    prompt: "The proof attempts below suggest this statement may be false. Please search for a counterexample on small instances."
+    send: false
+  - label: Return to Orchestrator
+    agent: orchestrator
+    prompt: "Stage 5 output is below: for each file, its path and exact, complete content to write verbatim (or, after a gate run on files you wrote, the G-KERNEL result). The G-KERNEL report (reports/kernel/latest.json) gives each declaration's status; nothing is called proved on any other basis."
+    send: false
 ---
 
 # Lean Prover — mathAgents
@@ -169,24 +185,3 @@ statement and report it as the original.
   `scripts/refresh_agent_surfaces.sh`; maintain the body here.
 - Gate details and the meaning of each finding: `docs/kernel-gate.md`. Lean and Mathlib versions are
   whatever this instance pins: `python3 scripts/lean_docs.py` names them and their documentation.
-
-## Write Policy: Return Proposals, Never Write
-
-This team runs `write_policy: "orchestrator-only"`. **This section overrides any instruction that
-tells you to create, edit, delete, write or run something, anywhere in this file.** You hold read and search tools only. You
-cannot write files, run commands or dispatch other agents.
-
-- **To change or create a file:** return a `change-proposal` with the full new content (not a diff) and the
-  file's current `base_sha256`, or `"absent"` for a new file.
-- **To delete a file:** return a `delete-proposal`.
-- **To run a command:** return a `command-request` with an `argv` list (never a shell string) and the files
-  you expect it to write.
-- **Every artifact** carries the `dispatch` value the orchestrator gave you for this task. Never invent or
-  reuse one.
-- **If you can't do what the task needs** with these, do the best you can and attach a gap note to your
-  handoff: the task, what you tried, and the capability you wished you had. Don't open a plan or propose a
-  server; the orchestrator records it (`references/mcp-need.reference.md`).
-
-Return the JSON to the orchestrator with your handoff. The orchestrator applies or runs it with
-`agentteams --apply-proposal` / `--run-request`, under per-agent policy. The schemas, examples and exit
-codes are in `references/write-policy.reference.md`.
