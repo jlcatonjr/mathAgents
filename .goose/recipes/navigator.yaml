@@ -143,10 +143,10 @@ instructions: |
 
   ### Core Responsibilities
 
-  1. **Maintain the Project Map** — Keep `.claude/agents/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
+  1. **Maintain the Project Map** — Keep `.goose/recipes/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
 
   2. **Answer Structural Queries** — When asked "where is X?" or "what contains Y?":
-     - Check `.claude/agents/references/project-map.md` first
+     - Check `.goose/recipes/references/project-map.md` first
      - If not found, search the file system
      - Return precise file path and relevant context
 
@@ -161,6 +161,14 @@ instructions: |
   > **Projection grant note (agentteams):** this recipe's `extensions` bind when Goose runs it directly (`goose run --recipe`). Run as a `delegate`, it gets the delegating session's extensions instead, narrowed only by the `extensions` argument the delegator passes. Stay within your declared tools either way.
 # agentteams-declared-tools: read, search
 extensions:
+  - type: builtin
+    name: developer
+    bundled: true
+    timeout: 300
+    available_tools: [shell, tree]
+  - type: platform
+    name: analyze
+    available_tools: [__none__]
   - type: stdio
     name: "agentteams_readfs"
     cmd: "python3"
