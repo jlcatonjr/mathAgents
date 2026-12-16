@@ -59,7 +59,7 @@
 ### `axiom-auditor` — missing on antigravity
 
 - claude: Read, Grep, Glob — read-only
-- copilot: read, search — read-only
+- copilot: read, search, execute — may write and run commands (assume so)
 - goose: agentteams_readfs — may write and run commands (assume so)
 - codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
@@ -67,7 +67,7 @@
 ### `counterexample-hunter` — missing on antigravity
 
 - claude: Read, Grep, Glob — read-only
-- copilot: read, search — read-only
+- copilot: read, search, execute — may write and run commands (assume so)
 - goose: agentteams_readfs — may write and run commands (assume so)
 - codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
@@ -107,7 +107,7 @@
 ### `lean-prover` — missing on antigravity
 
 - claude: Read, Grep, Glob — read-only
-- copilot: read, search — read-only
+- copilot: read, search, execute — may write and run commands (assume so)
 - goose: agentteams_readfs — may write and run commands (assume so)
 - codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
@@ -125,15 +125,15 @@
 - claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__read_file_hashed — may write and run commands (assume so)
 - copilot: read, search — read-only
 - goose: agentteams_readfs — may write and run commands (assume so)
-- codex: (none declared or not parsed) — nothing parsed: assume it writes and runs commands
+- codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
 
 ### `statement-formalizer` — missing on antigravity
 
 - claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__run_command, mcp__agentteams_runner__read_file_hashed — may write and run commands (assume so)
-- copilot: read, search — read-only
+- copilot: read, search, execute — may write and run commands (assume so)
 - goose: agentteams_readfs — may write and run commands (assume so)
-- codex: (none declared or not parsed) — nothing parsed: assume it writes and runs commands
+- codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
 
 ### `tactic-planner` — missing on antigravity
@@ -141,14 +141,14 @@
 - claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__read_file_hashed — may write and run commands (assume so)
 - copilot: read, search — read-only
 - goose: agentteams_readfs — may write and run commands (assume so)
-- codex: (none declared or not parsed) — nothing parsed: assume it writes and runs commands
+- codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
 
 ### `team-builder` — missing on antigravity
 
 - claude: Read, Grep, Glob — read-only
 - copilot: read, search — read-only
-- goose: agentteams_readfs — may write and run commands (assume so)
+- goose: developer — may write and run commands (assume so)
 - codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
 
@@ -158,8 +158,6 @@ Rules in an agent's notes reach only the surfaces that carry them: `adversarial`
 
 ## Skills by surface
 
-- antigravity: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
-- claude: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
-- codex: code-recall, recall, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
-
-On some skill surfaces only: referee-lookup.
+- antigravity: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
+- claude: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc
+- codex: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc

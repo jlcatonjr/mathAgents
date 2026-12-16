@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-15T23:27:28Z",
+  "project_name": "mathAgents",
+  "framework": "grok",
+  "manifest_fingerprint": "f3e3913d177ee3b3",
+  "fingerprint_algo_version": 2,
+  "output_dir": ".grok/agents",
+  "agentteams_version": "1.6.0"
+}
