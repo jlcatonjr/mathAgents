@@ -1,129 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 974" width="1280" height="974" font-family="monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3032 1378" width="3032" height="1378" font-family="monospace">
   <title>mathAgents — Handoff Backbone</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10" fill="#8a8a8a"/>
     </marker>
   </defs>
-  <path d="M220,55 L296,55 C332,55 332,487 368,487" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M220,55 L296,55 C332,55 332,525 368,525 L480,525 C516,525 516,573 552,573 L744,573 C780,573 780,525 816,525 L856,525" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M220,55 L296,55 C332,55 332,449 368,449 L480,449 C516,449 516,411 552,411 L556,411" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M552,507 C516,507 516,487 480,487" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <path d="M744,507 C780,507 780,525 816,525 L856,525" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M480,487 C516,487 516,545 552,545 L744,545 C780,545 780,525 816,525 L856,525" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M480,487 C516,487 516,411 552,411 L556,411" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M480,487 C516,487 516,459 552,459 L580,459" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,31 1088,31 L1120,31" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,79 1088,79 L1108,79" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,127 1088,127 L1112,127" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,175 1088,175 L1136,175" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,223 1088,223 L1116,223" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,271 1088,271 L1096,271" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,319 1088,319 L1100,319" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,367 1088,367" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,415 1088,415 L1100,415" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,463 1088,463 L1108,463" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,511 1088,511 L1128,511" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,559 1088,559 L1104,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,607 1088,607 L1100,607" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,655 1088,655 L1104,655" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,703 1088,703 L1096,703" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,751 1088,751 L1116,751" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,799 1088,799 L1132,799" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,847 1088,847" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,895 1088,895 L1104,895" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M976,525 L1016,525 C1052,525 1052,943 1088,943 L1104,943" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M740,411 L744,411 C780,411 780,487 816,487 L1016,487 C1052,487 1052,31 1088,31 L1120,31" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M740,411 L744,411 C780,411 780,449 816,449" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M740,411 L744,411 C780,411 780,525 816,525 L856,525" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="1120" y="16" width="112" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="36" font-size="13" text-anchor="middle" fill="#000000">Adversarial</text>
-  <rect x="1108" y="64" width="136" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="84" font-size="13" text-anchor="middle" fill="#000000">Agent Refactor</text>
-  <rect x="1112" y="112" width="128" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="132" font-size="13" text-anchor="middle" fill="#000000">Agent Updater</text>
-  <rect x="92" y="40" width="128" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="60" font-size="13" text-anchor="middle" fill="#000000">Axiom Auditor</text>
-  <rect x="1136" y="160" width="80" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="180" font-size="13" text-anchor="middle" fill="#000000">Cleanup</text>
-  <rect x="1116" y="208" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="228" font-size="13" text-anchor="middle" fill="#000000">Code Hygiene</text>
-  <rect x="1096" y="256" width="160" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="276" font-size="13" text-anchor="middle" fill="#000000">Cohesion Repairer</text>
-  <rect x="1100" y="304" width="152" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="324" font-size="13" text-anchor="middle" fill="#000000">Conflict Auditor</text>
-  <rect x="1088" y="352" width="176" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="372" font-size="13" text-anchor="middle" fill="#000000">Conflict Resolution</text>
-  <rect x="80" y="88" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="156" y="108" font-size="13" text-anchor="middle" fill="#000000">Content Enricher</text>
-  <rect x="552" y="492" width="192" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="648" y="512" font-size="13" text-anchor="middle" fill="#000000">Counterexample Hunter</text>
-  <rect x="96" y="136" width="120" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="156" font-size="13" text-anchor="middle" fill="#000000">DevOps Bloat</text>
-  <rect x="88" y="184" width="136" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="204" font-size="13" text-anchor="middle" fill="#000000">Engine Advisor</text>
-  <rect x="44" y="232" width="224" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
-  <text x="156" y="252" font-size="13" text-anchor="middle" fill="#000000">Harness Evaluation Expert</text>
-  <rect x="80" y="280" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="300" font-size="13" text-anchor="middle" fill="#000000">Fidelity Auditor</text>
-  <rect x="1100" y="400" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="420" font-size="13" text-anchor="middle" fill="#000000">Format Converter</text>
-  <rect x="1108" y="448" width="136" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="468" font-size="13" text-anchor="middle" fill="#000000">Git Operations</text>
-  <rect x="32" y="328" width="248" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
-  <text x="156" y="348" font-size="13" text-anchor="middle" fill="#000000">Harness Specification Expert</text>
-  <rect x="816" y="434" width="200" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="916" y="454" font-size="13" text-anchor="middle" fill="#000000">Interpretation Advisor</text>
-  <rect x="64" y="376" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="396" font-size="13" text-anchor="middle" fill="#000000">Lean Informalization</text>
-  <rect x="368" y="472" width="112" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="424" y="492" font-size="13" text-anchor="middle" fill="#000000">Lean Prover</text>
-  <rect x="76" y="424" width="160" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="444" font-size="13" text-anchor="middle" fill="#000000">Logic Articulator</text>
-  <rect x="16" y="472" width="280" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
-  <text x="156" y="492" font-size="13" text-anchor="middle" fill="#000000">Methods Literature Review Expert</text>
-  <rect x="1128" y="496" width="96" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="516" font-size="13" text-anchor="middle" fill="#000000">Navigator</text>
-  <rect x="856" y="510" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="916" y="530" font-size="13" text-anchor="middle" fill="#000000">Orchestrator</text>
-  <rect x="1104" y="544" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="564" font-size="13" text-anchor="middle" fill="#000000">Output Compiler</text>
-  <rect x="52" y="520" width="208" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="540" font-size="13" text-anchor="middle" fill="#000000">Post-Production Auditor</text>
-  <rect x="104" y="568" width="104" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="588" font-size="13" text-anchor="middle" fill="#000000">PR Manager</text>
-  <rect x="100" y="616" width="112" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="636" font-size="13" text-anchor="middle" fill="#000000">PR Notifier</text>
-  <rect x="1100" y="592" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="612" font-size="13" text-anchor="middle" fill="#000000">Primary Producer</text>
-  <rect x="60" y="664" width="192" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
-  <text x="156" y="684" font-size="13" text-anchor="middle" fill="#000000">Proof Dossiers Expert</text>
-  <rect x="64" y="712" width="184" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
-  <text x="156" y="732" font-size="13" text-anchor="middle" fill="#000000">Proof Library Expert</text>
-  <rect x="80" y="760" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="780" font-size="13" text-anchor="middle" fill="#000000">Proof Strategist</text>
-  <rect x="1104" y="640" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="660" font-size="13" text-anchor="middle" fill="#000000">Quality Auditor</text>
-  <rect x="1096" y="688" width="160" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="708" font-size="13" text-anchor="middle" fill="#000000">Reference Manager</text>
-  <rect x="1116" y="736" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="756" font-size="13" text-anchor="middle" fill="#000000">Repo Liaison</text>
-  <rect x="80" y="808" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="828" font-size="13" text-anchor="middle" fill="#000000">Research Analyst</text>
-  <rect x="64" y="856" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="156" y="876" font-size="13" text-anchor="middle" fill="#000000">Retrieval Integrator</text>
-  <rect x="1132" y="784" width="88" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="1176" y="804" font-size="13" text-anchor="middle" fill="#000000">Security</text>
-  <rect x="556" y="396" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="648" y="416" font-size="13" text-anchor="middle" fill="#000000">Statement Formalizer</text>
-  <rect x="580" y="444" width="136" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
-  <text x="648" y="464" font-size="13" text-anchor="middle" fill="#000000">Tactic Planner</text>
-  <rect x="96" y="904" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
-  <text x="156" y="924" font-size="13" text-anchor="middle" fill="#000000">Team Builder</text>
-  <rect x="1088" y="832" width="176" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="852" font-size="13" text-anchor="middle" fill="#000000">Technical Validator</text>
-  <rect x="1104" y="880" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="900" font-size="13" text-anchor="middle" fill="#000000">Visual Designer</text>
-  <rect x="1104" y="928" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
-  <text x="1176" y="948" font-size="13" text-anchor="middle" fill="#000000">Work Summarizer</text>
+  <path d="M972,559 L1016,559 C1052,559 1052,563 1088,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M972,559 L1016,559 C1052,559 1052,357 1088,357 L1240,357 C1276,357 1276,189 1312,189 L1440,189 C1476,189 1476,245 1512,245 L1648,245 C1684,245 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1512,283 C1476,283 1476,349 1440,349 L1312,349 C1276,349 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M1648,283 C1684,283 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1312,255 C1276,255 1276,385 1240,385 L1088,385 C1052,385 1052,559 1016,559 L972,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M1440,255 C1476,255 1476,283 1512,283" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1312,255 C1276,255 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1440,255 C1476,255 1476,349 1512,349 L1648,349 C1684,349 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M220,377 L296,377 C332,377 332,413 368,413" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220,377 L296,377 C332,377 332,95 368,95 L480,95 C516,95 516,29 552,29 L744,29 C780,29 780,137 816,137 L1016,137 C1052,137 1052,161 1088,161 L1240,161 C1276,161 1276,49 1312,49 L1440,49 C1476,49 1476,105 1512,105 L1648,105 C1684,105 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220,377 L296,377 C332,377 332,347 368,347 L480,347 C516,347 516,499 552,499 L556,499" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2192,489 L2144,489 C2108,489 2108,303 2072,303 L1912,303 C1876,303 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1932,369 L1912,369 C1876,369 1876,371 1840,371 L1720,371 C1684,371 1684,283 1648,283" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2052,369 L2072,369 C2108,369 2108,489 2144,489 L2192,489" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1932,369 L1912,369 C1876,369 1876,315 1840,315 L1720,315 C1684,315 1684,49 1648,49 L1512,49 C1476,49 1476,217 1440,217 L1312,217 C1276,217 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M1932,369 L1912,369 C1876,369 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2052,369 L2072,369 C2108,369 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1912,625 C1876,625 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2072,625 C2108,625 2108,611 2144,611 L2320,611 C2356,611 2356,469 2392,469" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1240,563 C1276,563 1276,377 1312,377 L1440,377 C1476,377 1476,321 1512,321 L1648,321 C1684,321 1684,343 1720,343 L1840,343 C1876,343 1876,143 1912,143 L2072,143 C2108,143 2108,337 2144,337" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1240,563 C1276,563 1276,461 1312,461 L1440,461 C1476,461 1476,517 1512,517 L1648,517 C1684,517 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1240,563 C1276,563 1276,489 1312,489 L1440,489 C1476,489 1476,461 1512,461 L1648,461 C1684,461 1684,427 1720,427 L1840,427 C1876,427 1876,171 1912,171 L2072,171 C2108,171 2108,299 2144,299 L2320,299 C2356,299 2356,507 2392,507 L2536,507 C2572,507 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2144,337 C2108,337 2108,115 2072,115 L1912,115 C1876,115 1876,287 1840,287 L1720,287 C1684,287 1684,77 1648,77 L1512,77 C1476,77 1476,255 1440,255" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2144,337 C2108,337 2108,227 2072,227 L1912,227 C1876,227 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M232,281 L296,281 C332,281 332,67 368,67 L480,67 C516,67 516,57 552,57 L744,57 C780,57 780,165 816,165 L1016,165 C1052,165 1052,189 1088,189 L1240,189 C1276,189 1276,105 1312,105 L1440,105 C1476,105 1476,133 1512,133 L1648,133 C1684,133 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M232,281 L296,281 C332,281 332,123 368,123 L480,123 C516,123 516,85 552,85 L744,85 C780,85 780,193 816,193 L1016,193 C1052,193 1052,217 1088,217 L1240,217 C1276,217 1276,77 1312,77 L1440,77 C1476,77 1476,21 1512,21 L1648,21 C1684,21 1684,259 1720,259 L1840,259 C1876,259 1876,87 1912,87 L2072,87 C2108,87 2108,243 2144,243 L2320,243 C2356,243 2356,431 2392,431 L2536,431 C2572,431 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M552,263 C516,263 516,413 480,413" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M744,263 C780,263 780,277 816,277 L1016,277 C1052,277 1052,273 1088,273 L1240,273 C1276,273 1276,133 1312,133 L1440,133 C1476,133 1476,161 1512,161 L1648,161 C1684,161 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M216,329 L296,329 C332,329 332,179 368,179 L480,179 C516,179 516,169 552,169 L744,169 C780,169 780,361 816,361 L1016,361 C1052,361 1052,563 1088,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M216,329 L296,329 C332,329 332,151 368,151 L480,151 C516,151 516,113 552,113 L744,113 C780,113 780,221 816,221 L1016,221 C1052,221 1052,245 1088,245 L1240,245 C1276,245 1276,161 1312,161 L1440,161 C1476,161 1476,217 1512,217 L1648,217 C1684,217 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M216,329 L296,329 C332,329 332,207 368,207 L480,207 C516,207 516,141 552,141 L744,141 C780,141 780,249 816,249 L1016,249 C1052,249 1052,301 1088,301 L1240,301 C1276,301 1276,293 1312,293 L1440,293 C1476,293 1476,377 1512,377 L1648,377 C1684,377 1684,483 1720,483 L1840,483 C1876,483 1876,719 1912,719 L2072,719 C2108,719 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M268,425 L296,425 C332,425 332,291 368,291 L480,291 C516,291 516,329 552,329 L744,329 C780,329 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M268,425 L296,425 C332,425 332,235 368,235 L480,235 C516,235 516,197 552,197 L744,197 C780,197 780,305 816,305 L1016,305 C1052,305 1052,329 1088,329 L1240,329 C1276,329 1276,321 1312,321 L1440,321 C1476,321 1476,405 1512,405 L1648,405 C1684,405 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M268,425 L296,425 C332,425 332,263 368,263 L480,263 C516,263 516,225 552,225 L744,225 C780,225 780,333 816,333 L1016,333 C1052,333 1052,413 1088,413 L1240,413 C1276,413 1276,405 1312,405 L1440,405 C1476,405 1476,433 1512,433 L1648,433 C1684,433 1684,455 1720,455 L1840,455 C1876,455 1876,199 1912,199 L2072,199 C2108,199 2108,271 2144,271 L2320,271 C2356,271 2356,347 2392,347 L2536,347 C2572,347 2572,455 2608,455 L2784,455 C2820,455 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M268,425 L296,425 C332,425 332,319 368,319 L480,319 C516,319 516,301 552,301 L744,301 C780,301 780,389 816,389 L1016,389 C1052,389 1052,469 1088,469 L1240,469 C1276,469 1276,517 1312,517 L1440,517 C1476,517 1476,545 1512,545 L1648,545 C1684,545 1684,511 1720,511 L1840,511 C1876,511 1876,407 1912,407 L2072,407 C2108,407 2108,375 2144,375 L2320,375 L2392,375 L2536,375 C2572,375 2572,483 2608,483 L2784,483 C2820,483 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2156,441 L2144,441 C2108,441 2108,331 2072,331 L1912,331 C1876,331 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2308,441 L2320,441 C2356,441 2356,573 2392,573" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2308,441 L2320,441 C2356,441 2356,469 2392,469" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1924,473 L1912,473 C1876,473 1876,399 1840,399 L1720,399 C1684,399 1684,189 1648,189 L1512,189 C1476,189 1476,255 1440,255" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2060,473 L2072,473 C2108,473 2108,337 2144,337" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1924,473 L1912,473 C1876,473 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2060,473 L2072,473 C2108,473 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M280,473 L296,473 C332,473 332,375 368,375 L480,375 C516,375 516,461 552,461 L744,461 C780,461 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M280,473 L296,473 C332,473 332,451 368,451 L480,451 C516,451 516,433 552,433 L744,433 C780,433 780,417 816,417 L1016,417 C1052,417 1052,441 1088,441 L1240,441 C1276,441 1276,433 1312,433 L1440,433 C1476,433 1476,489 1512,489 L1648,489 C1684,489 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M280,473 L296,473 C332,473 332,479 368,479 L480,479 C516,479 516,537 552,537 L744,537 C780,537 780,473 816,473 L1016,473 C1052,473 1052,525 1088,525 L1240,525 C1276,525 1276,573 1312,573 L1440,573 C1476,573 1476,657 1512,657 L1648,657 C1684,657 1684,587 1720,587 L1840,587 C1876,587 1876,559 1912,559 L2072,559 C2108,559 2108,527 2144,527 L2320,527 C2356,527 2356,403 2392,403 L2536,403 C2572,403 2572,511 2608,511 L2784,511 C2820,511 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M280,473 L296,473 C332,473 332,535 368,535 L480,535 C516,535 516,621 552,621 L744,621 C780,621 780,625 816,625 L1016,625 C1052,625 1052,629 1088,629 L1240,629 C1276,629 1276,657 1312,657 L1440,657 C1476,657 1476,713 1512,713 L1648,713 C1684,713 1684,643 1720,643 L1840,643 C1876,643 1876,775 1912,775 L2072,775 C2108,775 2108,695 2144,695 L2320,695 C2356,695 2356,611 2392,611 L2536,611 C2572,611 2572,595 2608,595 L2784,595 C2820,595 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,413 C516,413 516,357 552,357 L744,357 C780,357 780,445 816,445 L1016,445 C1052,445 1052,497 1088,497 L1240,497 C1276,497 1276,545 1312,545 L1440,545 C1476,545 1476,573 1512,573 L1648,573 C1684,573 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,413 C516,413 516,499 552,499 L556,499" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,413 C516,413 516,395 552,395 L580,395" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M296,521 C332,521 332,507 368,507 L480,507 C516,507 516,565 552,565 L744,565 C780,565 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M296,521 C332,521 332,647 368,647 L480,647 C516,647 516,705 552,705 L744,705 C780,705 780,653 816,653 L1016,653 C1052,653 1052,601 1088,601 L1240,601 L1312,601 L1440,601 L1512,601 L1648,601 C1684,601 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M296,521 C332,521 332,675 368,675 L480,675 C516,675 516,761 552,761 L744,761 C780,761 780,709 816,709 L1016,709 C1052,709 1052,657 1088,657 L1240,657 C1276,657 1276,713 1312,713 L1440,713 C1476,713 1476,825 1512,825 L1648,825 C1684,825 1684,699 1720,699 L1840,699 C1876,699 1876,879 1912,879 L2072,879 C2108,879 2108,779 2144,779 L2320,779 C2356,779 2356,667 2392,667 L2536,667 C2572,667 2572,651 2608,651 L2784,651 C2820,651 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M296,521 C332,521 332,703 368,703 L480,703 C516,703 516,817 552,817 L744,817 C780,817 780,737 816,737 L1016,737 C1052,737 1052,713 1088,713 L1240,713 C1276,713 1276,769 1312,769 L1440,769 C1476,769 1476,853 1512,853 L1648,853 C1684,853 1684,727 1720,727 L1840,727 C1876,727 1876,907 1912,907 L2072,907 C2108,907 2108,807 2144,807 L2320,807 C2356,807 2356,723 2392,723 L2536,723 C2572,723 2572,707 2608,707 L2784,707 C2820,707 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1944,521 L1912,521 C1876,521 1876,549 1840,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,435 1912,435 L2072,435 C2108,435 2108,555 2144,555 L2320,555 C2356,555 2356,573 2392,573" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,663 1912,663 L2072,663 C2108,663 2108,639 2144,639 L2320,639 C2356,639 2356,535 2392,535 L2536,535 C2572,535 2572,567 2608,567 L2784,567 C2820,567 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,587 1912,587 L2072,587 C2108,587 2108,583 2144,583 L2320,583 C2356,583 2356,469 2392,469" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,747 1912,747 L2072,747 C2108,747 2108,751 2144,751 L2320,751 C2356,751 2356,695 2392,695 L2536,695 C2572,695 2572,679 2608,679 L2784,679 C2820,679 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,813 1912,813 L1932,813" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,851 1912,851 L2072,851 C2108,851 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,691 1912,691 L2072,691 C2108,691 2108,723 2144,723 L2320,723 C2356,723 2356,751 2392,751 L2536,751 C2572,751 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,265 1912,265 L1920,265" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1840,549 C1876,549 1876,973 1912,973 L1920,973" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M2536,573 C2572,573 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M260,569 L296,569 C332,569 332,563 368,563 L480,563 C516,563 516,593 552,593 L744,593 C780,593 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M260,569 L296,569 C332,569 332,591 368,591 L480,591 C516,591 516,649 552,649 L744,649 C780,649 780,597 816,597 L1016,597 C1052,597 1052,563 1088,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M260,569 L296,569 C332,569 332,759 368,759 L480,759 C516,759 516,873 552,873 L744,873 C780,873 780,765 816,765 L1016,765 C1052,765 1052,685 1088,685 L1240,685 C1276,685 1276,629 1312,629 L1440,629 L1512,629 L1648,629 C1684,629 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M260,569 L296,569 C332,569 332,787 368,787 L480,787 C516,787 516,901 552,901 L744,901 C780,901 780,821 816,821 L1016,821 C1052,821 1052,825 1088,825 L1240,825 C1276,825 1276,937 1312,937 L1440,937 C1476,937 1476,1021 1512,1021 L1648,1021 C1684,1021 1684,755 1720,755 L1840,755 C1876,755 1876,935 1912,935 L2072,935 C2108,935 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M260,569 L296,569 C332,569 332,843 368,843 L480,843 C516,843 516,929 552,929 L744,929 C780,929 780,849 816,849 L1016,849 C1052,849 1052,881 1088,881 L1240,881 C1276,881 1276,1021 1312,1021 L1440,1021 C1476,1021 1476,1105 1512,1105 L1648,1105 C1684,1105 1684,867 1720,867 L1840,867 C1876,867 1876,1067 1912,1067 L2072,1067 C2108,1067 2108,911 2144,911 L2320,911 C2356,911 2356,835 2392,835 L2536,835 C2572,835 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M208,617 L296,617 C332,617 332,871 368,871 L480,871 C516,871 516,957 552,957 L744,957 C780,957 780,905 816,905 L1016,905 C1052,905 1052,909 1088,909 L1240,909 C1276,909 1276,965 1312,965 L1440,965 C1476,965 1476,909 1512,909 L1648,909 C1684,909 1684,615 1720,615 L1840,615 C1876,615 1876,473 1912,473 L1924,473" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M208,617 L296,617 C332,617 332,927 368,927 L480,927 C516,927 516,985 552,985 L744,985 C780,985 780,877 816,877 L1016,877 C1052,877 1052,741 1088,741 L1240,741 L1312,741 L1440,741 C1476,741 1476,685 1512,685 L1648,685 C1684,685 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M208,617 L296,617 C332,617 332,993 368,993" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M208,617 L296,617 C332,617 332,955 368,955 L480,955 C516,955 516,1041 552,1041 L744,1041 C780,1041 780,933 816,933 L1016,933 C1052,933 1052,937 1088,937 L1240,937 C1276,937 1276,1105 1312,1105 L1440,1105 C1476,1105 1476,1133 1512,1133 L1648,1133 C1684,1133 1684,839 1720,839 L1840,839 C1876,839 1876,1011 1912,1011 L2072,1011 C2108,1011 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,993 C516,993 516,1069 552,1069 L744,1069 C780,1069 780,989 816,989 L1016,989 C1052,989 1052,993 1088,993 L1240,993 C1276,993 1276,1161 1312,1161 L1440,1161 C1476,1161 1476,1189 1512,1189 L1648,1189 C1684,1189 1684,923 1720,923 L1840,923 C1876,923 1876,1095 1912,1095 L2072,1095 C2108,1095 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2860,665 L2856,665 C2820,665 2820,623 2784,623 L2608,623 C2572,623 2572,639 2536,639 L2392,639 C2356,639 2356,667 2320,667 L2144,667 C2108,667 2108,625 2072,625" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2860,665 L2856,665 C2820,665 2820,735 2784,735 L2608,735 C2572,735 2572,779 2536,779 L2392,779 C2356,779 2356,939 2320,939 L2144,939 C2108,939 2108,1039 2072,1039 L1912,1039 C1876,1039 1876,783 1840,783 L1720,783 C1684,783 1684,965 1648,965 L1512,965 C1476,965 1476,797 1440,797 L1312,797 C1276,797 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2860,665 L2856,665 C2820,665 2820,539 2784,539 L2608,539 C2572,539 2572,469 2536,469" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M252,665 L296,665 C332,665 332,619 368,619 L480,619 C516,619 516,677 552,677 L744,677 C780,677 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M252,665 L296,665 C332,665 332,1031 368,1031 L480,1031 C516,1031 516,1097 552,1097 L744,1097 C780,1097 780,961 816,961 L1016,961 C1052,961 1052,853 1088,853 L1240,853 L1312,853 L1440,853 C1476,853 1476,797 1512,797 L1648,797 C1684,797 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M252,665 L296,665 C332,665 332,1059 368,1059 L480,1059 C516,1059 516,1125 552,1125 L744,1125 C780,1125 780,1017 816,1017 L1016,1017 C1052,1017 1052,1049 1088,1049 L1240,1049 C1276,1049 1276,1189 1312,1189 L1440,1189 C1476,1189 1476,1217 1512,1217 L1648,1217 C1684,1217 1684,979 1720,979 L1840,979 C1876,979 1876,1123 1912,1123 L2072,1123 C2108,1123 2108,967 2144,967 L2320,967 C2356,967 2356,863 2392,863 L2536,863 C2572,863 2572,763 2608,763 L2784,763 C2820,763 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M252,665 L296,665 C332,665 332,1115 368,1115 L480,1115 C516,1115 516,1153 552,1153 L744,1153 C780,1153 780,1073 816,1073 L1016,1073 C1052,1073 1052,1077 1088,1077 L1240,1077 C1276,1077 1276,1217 1312,1217 L1440,1217 C1476,1217 1476,1245 1512,1245 L1648,1245 C1684,1245 1684,1007 1720,1007 L1840,1007 C1876,1007 1876,1151 1912,1151 L2072,1151 C2108,1151 2108,995 2144,995 L2320,995 C2356,995 2356,891 2392,891 L2536,891 C2572,891 2572,791 2608,791 L2784,791 C2820,791 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,713 L296,713 C332,713 332,731 368,731 L480,731 C516,731 516,733 552,733 L744,733 C780,733 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,713 L296,713 C332,713 332,1143 368,1143 L480,1143 C516,1143 516,1181 552,1181 L744,1181 C780,1181 780,1045 816,1045 L1016,1045 C1052,1045 1052,965 1088,965 L1240,965 C1276,965 1276,993 1312,993 L1440,993 C1476,993 1476,881 1512,881 L1648,881 C1684,881 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,713 L296,713 C332,713 332,1171 368,1171 L480,1171 C516,1171 516,1209 552,1209 L744,1209 C780,1209 780,1101 816,1101 L1016,1101 C1052,1101 1052,1105 1088,1105 L1240,1105 C1276,1105 1276,1245 1312,1245 L1440,1245 C1476,1245 1476,1273 1512,1273 L1648,1273 C1684,1273 1684,1035 1720,1035 L1840,1035 C1876,1035 1876,1207 1912,1207 L2072,1207 C2108,1207 2108,1051 2144,1051 L2320,1051 C2356,1051 2356,947 2392,947 L2536,947 C2572,947 2572,867 2608,867 L2784,867 C2820,867 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,713 L296,713 C332,713 332,1199 368,1199 L480,1199 C516,1199 516,1237 552,1237 L744,1237 C780,1237 780,1157 816,1157 L1016,1157 C1052,1157 1052,1161 1088,1161 L1240,1161 C1276,1161 1276,1273 1312,1273 L1440,1273 C1476,1273 1476,1301 1512,1301 L1648,1301 C1684,1301 1684,1063 1720,1063 L1840,1063 C1876,1063 1876,1263 1912,1263 L2072,1263 C2108,1263 2108,1135 2144,1135 L2320,1135 C2356,1135 2356,1031 2392,1031 L2536,1031 C2572,1031 2572,923 2608,923 L2784,923 C2820,923 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2856,713 C2820,713 2820,895 2784,895 L2608,895 C2572,895 2572,1003 2536,1003 L2392,1003 C2356,1003 2356,1079 2320,1079 L2144,1079 C2108,1079 2108,1179 2072,1179 L1912,1179 C1876,1179 1876,951 1840,951 L1720,951 C1684,951 1684,1077 1648,1077 L1512,1077 C1476,1077 1476,909 1440,909 L1312,909 C1276,909 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M1932,813 L1912,813 C1876,813 1876,671 1840,671 L1720,671 C1684,671 1684,741 1648,741 L1512,741 C1476,741 1476,685 1440,685 L1312,685 C1276,685 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2052,813 L2072,813 C2108,813 2108,845 2144,845 L2188,845" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M232,761 L296,761 C332,761 332,815 368,815 L480,815 C516,815 516,789 552,789 L744,789 C780,789 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M232,761 L296,761 C332,761 332,1227 368,1227 L480,1227 C516,1227 516,1265 552,1265 L744,1265 C780,1265 780,1129 816,1129 L1016,1129 C1052,1129 1052,1021 1088,1021 L1240,1021 C1276,1021 1276,1049 1312,1049 L1440,1049 C1476,1049 1476,937 1512,937 L1648,937 C1684,937 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M232,761 L296,761 C332,761 332,1255 368,1255 L480,1255 C516,1255 516,1293 552,1293 L744,1293 C780,1293 780,1185 816,1185 L1016,1185 C1052,1185 1052,1189 1088,1189 L1240,1189 C1276,1189 1276,1301 1312,1301 L1440,1301 C1476,1301 1476,1329 1512,1329 L1648,1329 C1684,1329 1684,1091 1720,1091 L1840,1091 C1876,1091 1876,1235 1912,1235 L2072,1235 C2108,1235 2108,1023 2144,1023 L2320,1023 C2356,1023 2356,919 2392,919 L2536,919 C2572,919 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,809 L296,809 C332,809 332,899 368,899 L480,899 C516,899 516,845 552,845 L744,845 C780,845 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,809 L296,809 C332,809 332,1087 368,1087 L480,1087 C516,1087 516,1013 552,1013 L744,1013 C780,1013 780,793 816,793 L1016,793 C1052,793 1052,563 1088,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,809 L296,809 C332,809 332,1283 368,1283 L480,1283 C516,1283 516,1321 552,1321 L744,1321 C780,1321 780,1213 816,1213 L1016,1213 C1052,1213 1052,1133 1088,1133 L1240,1133 L1312,1133 L1440,1133 C1476,1133 1476,993 1512,993 L1648,993 C1684,993 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M248,809 L296,809 C332,809 332,1311 368,1311 L480,1311 C516,1311 516,1349 552,1349 L744,1349 C780,1349 780,1241 816,1241 L1016,1241 C1052,1241 1052,1217 1088,1217 L1240,1217 C1276,1217 1276,1329 1312,1329 L1440,1329 C1476,1329 1476,1357 1512,1357 L1648,1357 C1684,1357 1684,1119 1720,1119 L1840,1119 C1876,1119 1876,1291 1912,1291 L2072,1291 C2108,1291 2108,1107 2144,1107 L2320,1107 C2356,1107 2356,975 2392,975 L2536,975 C2572,975 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M740,499 L744,499 C780,499 780,559 816,559 L860,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M740,499 L744,499 C780,499 780,511 816,511" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M740,499 L744,499 C780,499 780,681 816,681 L1016,681 C1052,681 1052,769 1088,769 L1240,769 C1276,769 1276,825 1312,825 L1440,825 C1476,825 1476,769 1512,769 L1648,769 C1684,769 1684,549 1720,549" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2784,829 C2820,829 2820,665 2856,665 L2860,665" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2784,829 C2820,829 2820,713 2856,713" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2064,265 L2072,265 C2108,265 2108,441 2144,441 L2156,441" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M2064,265 L2072,265 C2108,265 2108,403 2144,403 L2320,403 C2356,403 2356,469 2392,469" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1920,973 L1912,973 C1876,973 1876,895 1840,895 L1720,895 C1684,895 1684,1161 1648,1161 L1512,1161 C1476,1161 1476,1077 1440,1077 L1312,1077 C1276,1077 1276,797 1240,797 L1088,797 C1052,797 1052,559 1016,559 L972,559" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M1920,973 L1912,973 C1876,973 1876,811 1840,811 L1720,811 C1684,811 1684,1049 1648,1049 L1512,1049 C1476,1049 1476,881 1440,881 L1312,881 C1276,881 1276,563 1240,563" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M2064,973 L2072,973 C2108,973 2108,883 2144,883 L2320,883 C2356,883 2356,807 2392,807 L2536,807 C2572,807 2572,829 2608,829" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="860" y="544" width="112" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="916" y="564" font-size="13" text-anchor="middle" fill="#000000">Adversarial</text>
+  <rect x="1512" y="268" width="136" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1580" y="288" font-size="13" text-anchor="middle" fill="#000000">Agent Refactor</text>
+  <rect x="1312" y="240" width="128" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1376" y="260" font-size="13" text-anchor="middle" fill="#000000">Agent Updater</text>
+  <rect x="92" y="362" width="128" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="382" font-size="13" text-anchor="middle" fill="#000000">Axiom Auditor</text>
+  <rect x="2192" y="474" width="80" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="2232" y="494" font-size="13" text-anchor="middle" fill="#000000">Cleanup</text>
+  <rect x="1932" y="354" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1992" y="374" font-size="13" text-anchor="middle" fill="#000000">Code Hygiene</text>
+  <rect x="1912" y="610" width="160" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="1992" y="630" font-size="13" text-anchor="middle" fill="#000000">Cohesion Repairer</text>
+  <rect x="1088" y="548" width="152" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1164" y="568" font-size="13" text-anchor="middle" fill="#000000">Conflict Auditor</text>
+  <rect x="2144" y="322" width="176" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="2232" y="342" font-size="13" text-anchor="middle" fill="#000000">Conflict Resolution</text>
+  <rect x="80" y="266" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="156" y="286" font-size="13" text-anchor="middle" fill="#000000">Content Enricher</text>
+  <rect x="552" y="248" width="192" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="648" y="268" font-size="13" text-anchor="middle" fill="#000000">Counterexample Hunter</text>
+  <rect x="96" y="314" width="120" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="334" font-size="13" text-anchor="middle" fill="#000000">DevOps Bloat</text>
+  <rect x="88" y="842" width="136" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="862" font-size="13" text-anchor="middle" fill="#000000">Engine Advisor</text>
+  <rect x="44" y="410" width="224" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
+  <text x="156" y="430" font-size="13" text-anchor="middle" fill="#000000">Harness Evaluation Expert</text>
+  <rect x="80" y="890" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="910" font-size="13" text-anchor="middle" fill="#000000">Fidelity Auditor</text>
+  <rect x="2156" y="426" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2232" y="446" font-size="13" text-anchor="middle" fill="#000000">Format Converter</text>
+  <rect x="1924" y="458" width="136" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1992" y="478" font-size="13" text-anchor="middle" fill="#000000">Git Operations</text>
+  <rect x="32" y="458" width="248" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
+  <text x="156" y="478" font-size="13" text-anchor="middle" fill="#000000">Harness Specification Expert</text>
+  <rect x="816" y="496" width="200" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="916" y="516" font-size="13" text-anchor="middle" fill="#000000">Interpretation Advisor</text>
+  <rect x="64" y="938" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="958" font-size="13" text-anchor="middle" fill="#000000">Lean Informalization</text>
+  <rect x="368" y="398" width="112" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="424" y="418" font-size="13" text-anchor="middle" fill="#000000">Lean Prover</text>
+  <rect x="76" y="986" width="160" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="1006" font-size="13" text-anchor="middle" fill="#000000">Logic Articulator</text>
+  <rect x="16" y="506" width="280" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
+  <text x="156" y="526" font-size="13" text-anchor="middle" fill="#000000">Methods Literature Review Expert</text>
+  <rect x="1944" y="506" width="96" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1992" y="526" font-size="13" text-anchor="middle" fill="#000000">Navigator</text>
+  <rect x="1720" y="534" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1780" y="554" font-size="13" text-anchor="middle" fill="#000000">Orchestrator</text>
+  <rect x="2392" y="558" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2464" y="578" font-size="13" text-anchor="middle" fill="#000000">Output Compiler</text>
+  <rect x="52" y="554" width="208" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="574" font-size="13" text-anchor="middle" fill="#000000">Post-Production Auditor</text>
+  <rect x="104" y="602" width="104" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="622" font-size="13" text-anchor="middle" fill="#000000">PR Manager</text>
+  <rect x="368" y="978" width="112" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="424" y="998" font-size="13" text-anchor="middle" fill="#000000">PR Notifier</text>
+  <rect x="2860" y="650" width="152" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2936" y="670" font-size="13" text-anchor="middle" fill="#000000">Primary Producer</text>
+  <rect x="60" y="650" width="192" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
+  <text x="156" y="670" font-size="13" text-anchor="middle" fill="#000000">Proof Dossiers Expert</text>
+  <rect x="64" y="698" width="184" height="30" rx="6" fill="#fff8e8" stroke="#ccaa44" stroke-width="1.5"/>
+  <text x="156" y="718" font-size="13" text-anchor="middle" fill="#000000">Proof Library Expert</text>
+  <rect x="80" y="1034" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="1054" font-size="13" text-anchor="middle" fill="#000000">Proof Strategist</text>
+  <rect x="2392" y="454" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2464" y="474" font-size="13" text-anchor="middle" fill="#000000">Quality Auditor</text>
+  <rect x="2856" y="698" width="160" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2936" y="718" font-size="13" text-anchor="middle" fill="#000000">Reference Manager</text>
+  <rect x="1932" y="798" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="1992" y="818" font-size="13" text-anchor="middle" fill="#000000">Repo Liaison</text>
+  <rect x="80" y="746" width="152" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="766" font-size="13" text-anchor="middle" fill="#000000">Research Analyst</text>
+  <rect x="64" y="794" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="156" y="814" font-size="13" text-anchor="middle" fill="#000000">Retrieval Integrator</text>
+  <rect x="2188" y="830" width="88" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="2232" y="850" font-size="13" text-anchor="middle" fill="#000000">Security</text>
+  <rect x="556" y="484" width="184" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="648" y="504" font-size="13" text-anchor="middle" fill="#000000">Statement Formalizer</text>
+  <rect x="580" y="380" width="136" height="30" rx="6" fill="#f5f5f5" stroke="#999999" stroke-width="1.5"/>
+  <text x="648" y="400" font-size="13" text-anchor="middle" fill="#000000">Tactic Planner</text>
+  <rect x="96" y="1082" width="120" height="30" rx="6" fill="#e8e8ff" stroke="#6666cc" stroke-width="1.5"/>
+  <text x="156" y="1102" font-size="13" text-anchor="middle" fill="#000000">Team Builder</text>
+  <rect x="2608" y="814" width="176" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="2696" y="834" font-size="13" text-anchor="middle" fill="#000000">Technical Validator</text>
+  <rect x="1920" y="250" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="1992" y="270" font-size="13" text-anchor="middle" fill="#000000">Visual Designer</text>
+  <rect x="1920" y="958" width="144" height="30" rx="6" fill="#e8ffe8" stroke="#66aa66" stroke-width="1.5"/>
+  <text x="1992" y="978" font-size="13" text-anchor="middle" fill="#000000">Work Summarizer</text>
 </svg>

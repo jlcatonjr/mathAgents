@@ -3,10 +3,26 @@ name: Proof Library Expert — mathAgents
 description: "Component expert for Proof Library in mathAgents — prepares Component Briefs, reviews drafts against brief checklist, approves deliverables"
 tools: ['read', 'search']
 effort: medium
-
 user-invocable: false
 model: ["Claude Opus 4.8 (copilot)"]
 reasoning-effort: medium
+handoffs:
+  - label: Vet Brief Before Drafting
+    agent: adversarial
+    prompt: "Component Brief prepared. Review for hidden presuppositions before drafting begins."
+    send: false
+  - label: Send to Primary Producer
+    agent: primary-producer
+    prompt: "Component Brief accepted. Ready for drafting."
+    send: false
+  - label: Verify Citations
+    agent: reference-manager
+    prompt: "Verify citation keys in Component Brief before drafting begins."
+    send: false
+  - label: Return to Orchestrator
+    agent: orchestrator
+    prompt: "Proof Library has been reviewed and accepted."
+    send: false
 ---
 
 <!--

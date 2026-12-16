@@ -3,10 +3,30 @@ name: Post-Production Auditor — mathAgents
 description: "Outcome-verification specialist for mathAgents: validates claimed completed work against source-of-truth state using risk-tiered sampling and evidence-backed verdicts"
 tools: ['read', 'search']
 effort: medium
-
 user-invocable: false
 model: ["Claude Opus 4.8 (copilot)"]
 reasoning-effort: medium
+handoffs:
+  - label: Return to Orchestrator
+    agent: orchestrator
+    prompt: "Post-production audit is complete. Review verdict, defects, and remediation requirements."
+    send: false
+  - label: Adversarial Review
+    agent: adversarial
+    prompt: "Challenge assumptions in audit design, sampling logic, and closure decision."
+    send: false
+  - label: Conflict Audit
+    agent: conflict-auditor
+    prompt: "Verify audit findings and closure claims are consistent with authority files and plan artifacts."
+    send: false
+  - label: Technical Validation
+    agent: technical-validator
+    prompt: "Verify source-of-truth query logic, counts, and evidence linkage used in this audit."
+    send: false
+  - label: Security Review
+    agent: security
+    prompt: "A follow-up remediation requires destructive mutation. Review and clear before execution."
+    send: false
 ---
 
 <!-- AGENTTEAMS:BEGIN content v=1 -->

@@ -199,6 +199,9 @@
       "Edit(/.grok/config.toml)",
       "Edit(/.grok/sandbox.toml)",
       "Edit(/.agentteams/**)",
+      "Read(/.agentteams/**)",
+      "Read(/.agentteams-queue/**)",
+      "Edit(/.agentteams-status/**)",
       "Edit(/.claude/agents/**)"
     ]
   },
@@ -224,7 +227,8 @@
         ".github/agents",
         ".goose",
         ".grok",
-        ".agentteams"
+        ".agentteams",
+        ".agentteams-status"
       ]
     }
   }
