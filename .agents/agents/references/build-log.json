@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.6.0",
+  "agentteams_version": "1.6.1",
   "agentteams_source": {
     "kind": "vcs-pin",
-    "commit": "877353694c66f0ad77cd94f71c10b0532012e02b",
+    "commit": "d1d0d79c83139232e701316877b1ee180cf97a69",
     "branch": null,
     "dirty": false,
     "on_remote": null
   },
-  "generated_at": "2026-12-15T23:26:48.016124+00:00",
+  "generated_at": "2026-12-16T10:27:18.467368+00:00",
   "project_name": "mathAgents",
   "framework": "antigravity",
   "project_type": "research",
@@ -35,10 +35,7 @@
     "proof-library",
     "evaluation"
   ],
-  "files_written": [
-    ".agents/rules/agentteams-antigravity-runtime.md",
-    ".agents/rules/agentteams-orchestrator-bridge.md"
-  ],
+  "files_written": [],
   "manual_required": 0,
   "template_hashes": {
     "universal/orchestrator.template.md": "e14cd517443470e1",
@@ -105,8 +102,8 @@
     "universal/skill-generation.reference.template.md": "aeeeae14ffef45ff",
     "universal/external-retrieval-quality-gate.reference.template.md": "3922b0a2e99e75a3",
     "universal/devops-bloat.reference.template.md": "0379b328e4e737f0",
-    "universal/retrieval-integration.reference.template.md": "71cbf701c97a6e22",
-    "universal/retrieval-trigger-contract.reference.template.md": "b5934b1f48552945",
+    "universal/retrieval-integration.reference.template.md": "dcc52c50f20039fc",
+    "universal/retrieval-trigger-contract.reference.template.md": "34a8d42d21c79a63",
     "workstream-expert.template.md": "19e099ff5eaf447b",
     "copilot-instructions.template.md": "93b59ee6cc85d63d",
     "domain/content-enricher.template.md": "5395c3a1e385d1c5",
@@ -649,23 +646,18 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "0d4e16e7a17596be",
+  "manifest_fingerprint": "0dc51cfa3d64b62e",
   "fingerprint_algo_version": 2,
   "file_hashes": {
-    "../rules/agentteams-antigravity-runtime.md": "1a1ba122c060e443",
-    "../rules/agentteams-orchestrator-bridge.md": "971275b8fa211ec7",
-    "references/security-vulnerability-watch.reference.md": "b15a5b26fffbae62",
-    "references/security-vulnerability-watch.json": "fe115a957d9b4af5",
-    "references/framework-watch.reference.md": "ff81ade107f60173",
-    "references/cross-agent-coordination.reference.md": "857785444c68e601",
-    "references/sandbox-handoff.reference.md": "e26e773d49a8c447",
-    "agent-updater.md": "a3975276e3f6c8eb",
-    "../hooks.agentteams.example.json": "955fc3376b42c32e",
-    "../mcp_config.agentteams.json": "ab64749db46af6c3",
+    "references/security-vulnerability-watch.json": "6f703c8857e540e0",
+    "references/framework-watch.reference.md": "2172d0cc260903d2",
     "../skills/tool-lean-4/SKILL.md": "fd8886ab95d67ed2",
     "../skills/tool-mathlib/SKILL.md": "56f4835c4f7f93b5",
     "../skills/tool-pandoc/SKILL.md": "ee738a290d2c238d",
     "../skills/tool-leanblueprint/SKILL.md": "f98348a9f0eeb42a",
+    "references/security-vulnerability-watch.reference.md": "b15a5b26fffbae62",
+    "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
+    "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
     "references/runtime-handoffs.json": "81fb632f845d339b",
     "orchestrator.md": "3c48c14282bf8fd8",
     "navigator.md": "60a4de748e85c459",
@@ -675,6 +667,7 @@
     "conflict-auditor.md": "5eb733db6ea76a5b",
     "conflict-resolution.md": "99adb18d1384e4d5",
     "cleanup.md": "1e55e3c7a37ee423",
+    "agent-updater.md": "a3975276e3f6c8eb",
     "agent-refactor.md": "c0503ef57cc2ed13",
     "repo-liaison.md": "7530c5e24a07161e",
     "git-operations.md": "9721d331ec71c61e",
@@ -700,8 +693,6 @@
     "references/cli-tool-discovery.reference.md": "f99ce2cdb1f915e2",
     "references/skill-generation.reference.md": "7d585d0cd80d8bed",
     "references/external-retrieval-quality-gate.reference.md": "fbe8d3f594613687",
-    "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
-    "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
     "methods-review-expert.md": "68f09caf9bbbeb88",
     "harness-spec-expert.md": "52047c79c08f9f21",
     "proof-dossiers-expert.md": "9532ea41f9d24e3b",
@@ -709,22 +700,11 @@
     "evaluation-expert.md": "80c40dd87dda63bc",
     "SETUP-REQUIRED.md": "607c1ee9afae69aa",
     "content-enricher.md": "652eb3021ccffdcd",
+    "../rules/agentteams-antigravity-runtime.md": "1a1ba122c060e443",
+    "../rules/agentteams-orchestrator-bridge.md": "971275b8fa211ec7",
     "references/pipeline-graph.md": "662997c4f9bf7a4e"
   },
   "front_matter_baseline": {
-    "../rules/agentteams-antigravity-runtime.md": {
-      "trigger": "always_on"
-    },
-    "../rules/agentteams-orchestrator-bridge.md": {
-      "trigger": "always_on"
-    },
-    "agent-updater.md": {
-      "name": "agent-updater",
-      "description": "\"Agent Updater \u2014 mathAgents (agent-updater)\"",
-      "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - run_command\n  - invoke_subagent",
-      "subagent": "true",
-      "commandExecutionPolicy": "sandbox"
-    },
     "orchestrator.md": {
       "name": "orchestrator",
       "description": "\"Orchestrator \u2014 mathAgents (orchestrator)\"",
@@ -778,6 +758,13 @@
       "name": "cleanup",
       "description": "\"Cleanup \u2014 mathAgents (cleanup)\"",
       "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - run_command",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "agent-updater.md": {
+      "name": "agent-updater",
+      "description": "\"Agent Updater \u2014 mathAgents (agent-updater)\"",
+      "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - run_command\n  - invoke_subagent",
       "subagent": "true",
       "commandExecutionPolicy": "sandbox"
     },
@@ -927,36 +914,20 @@
       "tools": "\n  - read_file\n  - edit_file\n  - write_file",
       "subagent": "true",
       "commandExecutionPolicy": "off"
+    },
+    "../rules/agentteams-antigravity-runtime.md": {
+      "trigger": "always_on"
+    },
+    "../rules/agentteams-orchestrator-bridge.md": {
+      "trigger": "always_on"
     }
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
-    "../rules/agentteams-antigravity-runtime.md": {
-      "content": "7b52ad5e08a7ffc4d4c3521a52ce492c54eb9e2095368e4d92727e3387574b20"
-    },
-    "../rules/agentteams-orchestrator-bridge.md": {
-      "content": "eb90378f3da827798d9f21615c63475db242be23c4c69763522149f9382106e6"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "10e922beaf5c82993d972e42310655bc98069c7f77a62c02a3ca7afddcf3405f",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
-    },
     "references/framework-watch.reference.md": {
-      "framework_data": "68b507e2873dfde0580754690e9dd8874330b1fc20efc210cff6e2e5d2435f6e",
+      "framework_data": "939e420358344ca9f5065d9643d60f29d2c6a2f431c3cf1a372db5e56c7b1753",
       "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
       "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
-    },
-    "references/cross-agent-coordination.reference.md": {
-      "coordination_overview": "5d19025f2b482320dc619f69f1b0e4bc0d275c9c6e8dc9bc8bd1cbb3e4332af3",
-      "bilateral_handoff_protocol": "3bc74b2d6bf3893bad1b5f673faa1401bb3ecafd410de50a097fbc8ccfbe7ebb",
-      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
-      "project_coordination_notes": "82ac27534346b181e8ea41a8abf038f44cef05625d7d51c05f6224ba39934f61"
-    },
-    "references/sandbox-handoff.reference.md": {
-      "sandbox_handoff": "42c6a2a9a27b03618d95a69fc3b9653b0befabbf6f0e450ac5cd94a4b9013f2a"
-    },
-    "agent-updater.md": {
-      "content": "d57a5aaccb619dc540290dbb708b85dec39e98b4f0f227fd481cfa438d6785f6"
     },
     "../skills/tool-lean-4/SKILL.md": {
       "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
@@ -977,6 +948,16 @@
       "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
       "tool_api_surface": "44b73d2d399e9f6bc175adcef05f9fb474affd72d6ae3dd1b0797058ff54545a",
       "output_interpretation": "c753df411c4c7bea1926314ff8f845c9e7d3d2defe490730f801183ef24c4670"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "10e922beaf5c82993d972e42310655bc98069c7f77a62c02a3ca7afddcf3405f",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/retrieval-integration.reference.md": {
+      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
+    },
+    "references/retrieval-trigger-contract.reference.md": {
+      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
     },
     "orchestrator.md": {
       "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
@@ -1024,6 +1005,9 @@
     },
     "cleanup.md": {
       "content": "92ed2274adccbe3325d77e8c1023b957e06484cac90f2c51f30cd541563423e3"
+    },
+    "agent-updater.md": {
+      "content": "d57a5aaccb619dc540290dbb708b85dec39e98b4f0f227fd481cfa438d6785f6"
     },
     "agent-refactor.md": {
       "content": "2d7a745d594e13c0d1015a14d6102a5bb7e0c3ddbd7961f1e3a78d209989b109"
@@ -1124,12 +1108,6 @@
     "references/external-retrieval-quality-gate.reference.md": {
       "content": "fbe8d3f594613687893fa40f88596633ca0678daa2faeb178ed4681cc0bf20a6"
     },
-    "references/retrieval-integration.reference.md": {
-      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
-    },
-    "references/retrieval-trigger-contract.reference.md": {
-      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
-    },
     "methods-review-expert.md": {
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
       "component_spec": "fb49724ab331f8d581e5536c718f80bb8b0d361e369671d43152466a9de24a51",
@@ -1160,6 +1138,12 @@
     },
     "content-enricher.md": {
       "content": "39dff941c10ea22f9d5518063cf40971b460ce423a19c5f05fe7b8b76cd1b15f"
+    },
+    "../rules/agentteams-antigravity-runtime.md": {
+      "content": "7b52ad5e08a7ffc4d4c3521a52ce492c54eb9e2095368e4d92727e3387574b20"
+    },
+    "../rules/agentteams-orchestrator-bridge.md": {
+      "content": "eb90378f3da827798d9f21615c63475db242be23c4c69763522149f9382106e6"
     },
     "references/pipeline-graph.md": {
       "content": "662997c4f9bf7a4e1a79b65e5112ecd50195bddc143a5957d0137f975cbce0f3"

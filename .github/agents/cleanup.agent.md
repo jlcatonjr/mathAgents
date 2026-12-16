@@ -3,10 +3,14 @@ name: Cleanup — mathAgents
 description: "Removes stale drafts, build artifacts, and orphaned files from mathAgents with mandatory safety checks"
 tools: ['read', 'search']
 effort: medium
-
 user-invocable: false
 model: ["Claude Opus 4.8 (copilot)"]
 reasoning-effort: medium
+handoffs:
+  - label: Return to Orchestrator
+    agent: orchestrator
+    prompt: "Cleanup is complete. Review the removal report."
+    send: false
 ---
 
 <!-- AGENTTEAMS:BEGIN content v=1 -->
