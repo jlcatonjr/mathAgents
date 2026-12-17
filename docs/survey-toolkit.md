@@ -10,17 +10,17 @@ fixed was changed.
 From here a change to a shape, rule or command is a new version of this contract, not an edit. The survey
 tools of steps A to D (part 1) and F are implemented, first released in researchteam 1.4.0; steps E, G and H
 are not yet (status note of 2026-12-11; no rule is changed by it). Step G's offline parts `survey-enumerate` (rounds
-recorded by hand and `--closed-list`), `survey-packets` and `survey-quotecheck` are implemented, not yet in a release;
+recorded by hand and `--closed-list`), `survey-packets` and `survey-quotecheck` are implemented, first released in 1.5.0;
 the query-plan runner, held by operator ruling on 2026-12-12, was released from that hold the same day by the ruling
-"build both in parallel" after its design note merged, and is implemented as `survey-queryplan`, not yet in a release;
+"build both in parallel" after its design note merged, and is implemented as `survey-queryplan`, first released in 1.5.0;
 the fetcher, `survey-fetch`, which writes fetch receipts, is implemented as
-`docs/design/survey-fetch-receipts.design-note.md` was ruled on 2026-12-12, not yet in a release (13.10) (status note
+`docs/design/survey-fetch-receipts.design-note.md` was ruled on 2026-12-12, first released in 1.5.0 (13.10) (status note
 of 2026-12-12; operator rulings: "Offline parts now; fetch as a design note", the runner held, then "build both in
 parallel"; no rule is changed by it). The bibliography explorer's contract 1.1
 (section 10, step 2) is implemented since 2026-11-20. The contract ships in researchteam 1.3.0 (operator ruling, 2026-11-19); the tools are
 planned for the minor release after it (operator ruling, 2026-11-23).
 
-**Version 2: text of 2026-12-11; the survey tools implement 13.1 to 13.4, 13.6, 13.8, 13.10 and 13.13 (13.13 not yet in a release); 13.5's refusal is unchanged (status note; no rule changed).** Section 13 records version 2 (operator rulings,
+**Version 2: text of 2026-12-11; the survey tools implement 13.1 to 13.4, 13.6, 13.8, 13.10 (first released in 1.5.0) and 13.13 (in 1.6.0); 13.5's refusal is unchanged (status note; no rule changed).** Section 13 records version 2 (operator rulings,
 2026-12-11) as changes against the numbered sections of version 1. Sections 1 to 12 are version 1's text and
 still govern every study whose `schema_version` is `"1"` or `"0"`. Every point of section 13 is ruled
 (2026-12-11); none is marked "PROPOSED" any longer.
@@ -603,7 +603,8 @@ a reader has a **provenance record**:
 - A JSON output carries it as its top-level `provenance` field. Any other output (a CSV, a report) has it
   in a file beside it, named as the output with `.provenance.json` added, written in the same run.
 - `inputs` lists the files the tool actually read, the specification among them, each as it was read. A
-  plug-in file is listed under `plugins` only.
+  plug-in file is listed under `plugins` only. (No rule is changed, but the blind inputs of `survey-sweep` depart from
+  this: section 7's status note.)
 - The record holds no hash of the output it describes: a record inside a file cannot hash that file.
 - An output whose record is missing, or whose `inputs` or `plugins` no longer match the files, is treated
   by the next stage as not built, and the stage refuses. Running the earlier stage again writes a new
@@ -983,6 +984,9 @@ Bridge commands, each taking a project:
 | `survey-enumerate` | records an enumeration round; reports the stopping rule (needs S0) |
 | `survey-queryplan` | runs an enumeration's query plan over the corpus and records the round (needs S0 to cover and clear the plan); `--verify` re-runs and compares |
 | `survey-packets` | builds blind coding packets for passes A and B (needs S5) |
+| `survey-basis` | counts each evidence-attribute outcome's counted rows by basis and its reported rows by reporter, with each reporter's share of all counted rows; writes nothing unless `--out` |
+| `survey-review <items file>` | writes an HTML page of the items file's items, with their options and the evidence and bibliography records they point to; records no ruling |
+| `survey-sweep` | a blind second reading of chosen evidence rows: `--prepare` writes the blind inputs and, in another folder, the key; `--record` writes one reader's readings to a file of their own; `--compare` sets them beside the final codes; writes no row file |
 | `survey-agreement` | reports agreement between passes A and B |
 | `survey-finalize` | writes final codes, fail-closed (4.2) |
 | `survey-rollup` | rolls final codes up to the author |
@@ -998,8 +1002,32 @@ day. It requires gate S0 to be declared, to cover the query plan and to be `CLEA
 (stricter than other gated stages: a `build-only` S0 and a legacy study's undeclared S0 are refused too), and it
 reads the plan's bytes once, checks them against S0's cleared manifest and parses those bytes. Its matching runs in
 a child process under a wall-clock limit held by a separate launcher module, one of the two exemptions the clock test names (the other is `survey_fetch.py`, 13.10)
-(rule 1.5 is otherwise unchanged); a killed run writes nothing. No rule is changed by these notes beyond 4.4's
-status note and 5.4's amendment.)
+(rule 1.5 is otherwise unchanged); a killed run writes nothing. Status, 2026-12-16: `survey-basis` is written to the
+design note `docs/design/survey-basis-tally.design-note.md` and the operator's S10b ruling (every recommended
+option): it tallies evidence-attribute outcomes only, runs the evidence checks first, states a share as of all
+counted rows of the outcome, has no default threshold (`--max-share` is optional) and exits 0 on a warning; no
+sign-off wrapper is shipped. Status, 2026-12-16: `survey-review` is written to the design note
+`docs/design/survey-review-page.design-note.md` and the same ruling: the items file is named on the command line and
+is not a `study.json` field; the evidence checks run first; an unresolved pointer is refused; the page is a working
+aid with a provenance record (4.6), not the S8 page, and gates nothing. Each `evidence_match` pattern is a Python
+regular expression, run in a child process under a 30-second limit (not ruled; the tool's choice) held by the same
+launcher module as the query-plan runner's, so the clock test names no new exemption; a pattern that passes the limit
+is refused and nothing is written. All the patterns of one page may run for 300 seconds together (not ruled; the
+tool's choice). The page keeps choices in the browser's `localStorage` until they are exported; some browsers share
+it among pages opened from disk, so another local page may be able to read them. Status, 2026-12-16: `survey-sweep` is written to the design note
+`docs/design/survey-reread-sweep.design-note.md` and the same ruling: a sweep file named on the command line declares
+the classes and confidence levels; a second reading is kept in a file of its own and is never a codes row (4.2); the
+final codes go only into the key, worked out as `survey-finalize` works them out. An input's provenance record leaves
+out the codes files (ruled) and the adjudications and selection files (the tool's choice, accepted by the operator on 2026-12-16 with PR #381). This is a
+departure from 4.6's "the files the tool actually read"; the key's record holds the full list. The input's record shows
+a reader no code, coder, adjudication, `note` or `downgraded_from`, but the evidence file's hash in it covers the last
+two columns. `--record` and `--compare` apply 4.6 to the files they read: one whose record no longer matches is
+refused, and in a draft study reported, so each result file is kept, under its own name. Not ruled, the tool's choices: `--prepare` refuses until every unit has its
+final codes, prints no row-check finding and, when it succeeds, does not say where the key is; an author study is
+refused; a reader's name is 1 to 64 of `a-z`, `0-9`, `-` and `_`, starting with a letter or digit (the ruling says
+free text); the output folders must exist; `--compare` prints the counts by class and does not put them in the CSV,
+whose cells hold the readers' text as given, so a spreadsheet may run one that begins with `=`. No rule is changed by
+these notes beyond 4.4's status note and 5.4's amendment.)
 
 **CI.** `survey-validate` fails the build on any error. Gate state is *reported* and never fails a pull
 request: an unsigned gate is the normal state while work is being prepared. A malformed manifest or
@@ -1044,6 +1072,10 @@ The explorer displays people, evidence and sources; the toolkit produces them. T
 - **Passages:** the passage list of 4.7 is what explorer contract 1.2 reads as `passages.csv` to show, under
   each piece of evidence, the passages behind it and why any was not counted. Its columns are fixed here;
   the projection writes it as 9.1, rule 11 says.
+- **Passage attributes and the codebook:** explorer contract 1.3 (2026-12-15) reads two more optional inputs,
+  `passage_attributes.csv` (each passage's `unit.passage_attributes` values, 4.3) and `codebook.json` (each
+  outcome's levels and rules from `study.json`), for its Passages and Codebook views. The projection writes them
+  as 9.2 says. Neither changes a survey output.
 
 The projection is toolkit code: it is written in researchteam with the row tools (section 10, step 5),
 not in each project.
@@ -1118,6 +1150,28 @@ the explorer would reject (an empty value; neither `source_id` nor `citation`). 
 is not current, a registry person with no `author_kind` (`explorer-person-kind`), and an established code
 with no evidence (`explorer-code-evidence`).
 
+### 9.2 Explorer contract 1.3 (operator rulings, 2026-12-15)
+
+The operator ruled the explorer's passage browser and codebook display on 2026-12-15
+(`docs/design/survey-explorer-contract-1.3.design-note.md`, section "Rulings"). `survey-explorer` writes the two
+inputs they read, from files the study already has; no survey output changes, so no survey contract version
+follows.
+
+12. **`passage_attributes.csv` (ruling D1).** `passage_id, key, value`: for each passage of `passages.csv`, in its
+    order and once, one row per key of `unit.passage_attributes` in declared order, the value its cell in the
+    attribution file (4.3). Not ruled; the tool's choice: it is written only beside `passages.csv` (so only with
+    `attribution_map`, rule 10) and only when the project's `explorer.json` declares `vocab.passage_attributes`,
+    which must then be the study's `LevelSet` list exactly, with `key` named `id`
+    (`explorer-passage-attribute-vocab`), so the explorer shows the study's own labels and levels. When it is not
+    written, a `passage_attributes.csv` or its record in the output folder is refused as stale
+    (`explorer-passages-stale`), as in rule 10.
+13. **`codebook.json` (ruling D3).** Every outcome of `study.json` in declared order, with `key`, `label`, `scale`,
+    `levels`, `missing` (`NE` when not declared), `rollup`, and `na_codes`, `merges` and `present_code` where
+    declared. An outcome that names a `codebook` file carries `codebook_file`: its repository-relative path and
+    the SHA-256 of its bytes. The file's text is never copied. It is written in every run, and each record lists
+    the codebook files read. Not ruled; the tool's choice: a codebook file behind a symbolic link, or one that
+    cannot be read, is refused (`explorer-codebook-file`).
+
 ## 10. Delivery and order of work
 
 The toolkit is part of the scholarly profile and reaches a derived repository through
@@ -1185,8 +1239,8 @@ Still open:
 2. **An author study's frame.** Version 1 fixes the frame of a passage or work study only (4.7).
    Taken into version 2 (operator ruling, 2026-12-15; 13.13). It stays open for a version 1 study.
 3. **Explorer contract 1.2.** Settled on 2026-12-12: explorer contract 1.2 reads the passage list as
-   `passages.csv` (9.1, rules 7 to 11). What remains open here is only what 9.1 marks "not ruled; the
-   tool's choice". The passage registry (13.6) stays a separate output and is not an explorer input.
+   `passages.csv` (9.1, rules 7 to 11). What remains open here is only what 9.1 and 9.2 mark "not ruled;
+   the tool's choice". The passage registry (13.6) stays a separate output and is not an explorer input.
 4. **A counted unit with no final code.** The frame writes an empty cell for it, as for "not applicable"
    (4.7). Whether that should stop the build, or be reported apart, is open: a study coded in rounds
    builds frames while some units are not yet coded.
@@ -1257,7 +1311,7 @@ S6 signing and must be taken before any study with another missing value uses th
 
 ## 13. Version 2
 
-**Status: text of 2026-12-11. The survey tools implement 13.1 to 13.4, 13.6, 13.8 and 13.10, not yet in a release; 13.5's
+**Status: text of 2026-12-11. The survey tools implement 13.1 to 13.4, 13.6, 13.8 and 13.10, first released in 1.5.0, and 13.13, in 1.6.0; 13.5's
 refusal is unchanged (status note; no rule changed).** Operator rulings of 2026-12-11 (recorded in
 `plans/2026-W50/orthodoxllm-survey-toolkit-completion.plan.md`, fourth and fifth progress entries, and in
 `docs/design/survey-explorer-contract-1.2.design-note.md`, section "Rulings", C7). Each change below is a

@@ -8,7 +8,7 @@
     "dirty": false,
     "on_remote": null
   },
-  "generated_at": "2026-12-16T10:27:56.891650+00:00",
+  "generated_at": "2026-12-17T00:24:39.594579+00:00",
   "project_name": "mathAgents",
   "framework": "grok",
   "project_type": "research",
@@ -653,20 +653,20 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "3344b0c04c3ba911",
+  "manifest_fingerprint": "9a320278d5ede309",
   "fingerprint_algo_version": 2,
   "file_hashes": {
-    "references/security-vulnerability-watch.json": "14cc1daa90a09c4c",
-    "references/framework-watch.reference.md": "2172d0cc260903d2",
+    "references/security-vulnerability-watch.reference.md": "4e7f06ba928c4978",
+    "references/security-vulnerability-watch.json": "be057f7325301a84",
+    "references/framework-watch.reference.md": "6ef338d9049d40c5",
+    "security.md": "3cc6bd847b272330",
     "../skills/tool-lean-4/SKILL.md": "fd8886ab95d67ed2",
     "../skills/tool-mathlib/SKILL.md": "56f4835c4f7f93b5",
-    "references/security-vulnerability-watch.reference.md": "8d9f4ad5d718f703",
     "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
     "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
     "references/runtime-handoffs.json": "78f14fa3a7a6fd18",
     "orchestrator.md": "009b5a2168309988",
     "navigator.md": "c00f0fc99ccba351",
-    "security.md": "211f672a2b1d3423",
     "code-hygiene.md": "7ac5a6875cd6ab37",
     "adversarial.md": "1c0a039e45f8d385",
     "conflict-auditor.md": "589c6f2c167943bc",
@@ -714,6 +714,13 @@
     "references/pipeline-graph.md": "662997c4f9bf7a4e"
   },
   "front_matter_baseline": {
+    "security.md": {
+      "name": "Security \u2014 mathAgents",
+      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
+      "tools": "Read, Grep, Glob",
+      "injectDefaultTools": "false",
+      "mcpInheritance": "none"
+    },
     "../skills/tool-lean-4/SKILL.md": {
       "name": "tool-lean-4",
       "description": "\"Lean 4 operational reference in mathAgents \u2014 configuration, API surface, invocation, and verification. Consult when working with Lean 4.\""
@@ -732,13 +739,6 @@
     "navigator.md": {
       "name": "Navigator \u2014 mathAgents",
       "description": "\"Repository structure navigation, project map maintenance, file location lookups, and dependency queries for mathAgents\"",
-      "injectDefaultTools": "false",
-      "mcpInheritance": "none"
-    },
-    "security.md": {
-      "name": "Security \u2014 mathAgents",
-      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
-      "tools": "Read, Grep, Glob",
       "injectDefaultTools": "false",
       "mcpInheritance": "none"
     },
@@ -937,10 +937,21 @@
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "090521d0422ad60a2ed7a475a0ab2b8cb98bb5fdd5414d8ed085a1ae1285e6e3",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
     "references/framework-watch.reference.md": {
-      "framework_data": "939e420358344ca9f5065d9643d60f29d2c6a2f431c3cf1a372db5e56c7b1753",
+      "framework_data": "0d9c9af9a02f00e5c90b5552e5f3b57bdfa9a71c5379d4d874dd2b795e96a591",
       "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
       "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "security.md": {
+      "security_authority": "65c01769e1409ffda7d241cba6c2e26a321191c0418ddd4a6e64b49457fa6d63",
+      "security_rules_invariant": "1f39c47d50c1b3642d9eb4a3d56ae013004173edacc0615d230004070cc5cfd1",
+      "threat_intelligence": "d3b317ce2618aad10d7cd66a388fa3f4bc60133886a78c7780a21dfbfcaaafe0",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
+      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87"
     },
     "../skills/tool-lean-4/SKILL.md": {
       "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
@@ -951,10 +962,6 @@
       "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
       "tool_api_surface": "99fd76ffc056641631f675ad38333f6b005f3fa7b250e099e9aa156fc32ba8cd",
       "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "10e922beaf5c82993d972e42310655bc98069c7f77a62c02a3ca7afddcf3405f",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
     },
     "references/retrieval-integration.reference.md": {
       "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
@@ -973,13 +980,6 @@
       "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
       "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41",
       "invariant_core": "ff342e13aa602ff4ba6cf4e26ff775261aa4f0f493265299651b6170e7281829"
-    },
-    "security.md": {
-      "security_authority": "65c01769e1409ffda7d241cba6c2e26a321191c0418ddd4a6e64b49457fa6d63",
-      "security_rules_invariant": "4ac1317c88cd70210157512a8ed9ca284e5c8f360dffc864c54322aaa87838e5",
-      "threat_intelligence": "d3b317ce2618aad10d7cd66a388fa3f4bc60133886a78c7780a21dfbfcaaafe0",
-      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
-      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87"
     },
     "conflict-auditor.md": {
       "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
@@ -1315,7 +1315,7 @@
     },
     ".grok/agents/security.md": {
       "security_authority": "65c01769e1409ffda7d241cba6c2e26a321191c0418ddd4a6e64b49457fa6d63",
-      "security_rules_invariant": "4ac1317c88cd70210157512a8ed9ca284e5c8f360dffc864c54322aaa87838e5",
+      "security_rules_invariant": "1f39c47d50c1b3642d9eb4a3d56ae013004173edacc0615d230004070cc5cfd1",
       "threat_intelligence": "d3b317ce2618aad10d7cd66a388fa3f4bc60133886a78c7780a21dfbfcaaafe0",
       "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
       "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83",

@@ -16,16 +16,16 @@ touching your research content.
 
 ```bash
 # base CLI only — layer-2 file sync, no agent regeneration
-pip install "researchteam @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.0"
+pip install "researchteam @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
 
 # recommended — pulls agentteams in, enabling the layer-1 (agent-team) pass
-pip install "researchteam[update] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.0"
+pip install "researchteam[update] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
 
 # adds agentteams' research extra (web search, curated-source rating, claim verification)
-pip install "researchteam[research] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.0"
+pip install "researchteam[research] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
 ```
 
-These install the signed `v1.6.0` tag, the newest stable release (the 1.6 line, which pins agentteams `v1.6.0`).
+These install the signed `v1.6.2` tag, the newest stable release (the 1.6 line, which pins agentteams `v1.6.1`).
 A repository on an older line installs that line's newest tag instead (`v1.2.N`, `v1.1.N` or `v1.0.N`). For a verified install (a separate checkout of the tag, its
 signature checked with repository config neutralised), see researchteam `docs/CONTRIBUTING.md`, "Using researchteam".
 
@@ -72,6 +72,8 @@ researchteam never edits `settings.json`). `researchteam doctor` reports both.
 
 **User-owned, never overwritten:** `brief.json`, `Projects/`, `references/`.
 
+**Locally customised managed files are kept by default.** For default layer-2 managed files (as well as `above-notes` files), when the local copy matches neither upstream at the repository's pinned `researchteam` commit nor any final release up to the target version (or that cannot be verified), `researchteam update --yes` and `--dry-run` leave the local file unchanged instead of overwriting it. Run interactively (`researchteam update` without `--yes`) to review the diff and approve replacement, pass `--accept-upstream <path>` to take upstream's copy under `--yes`, or list the path in `brief.json` `"layer2_keep"` to keep it permanently. A file that matches an earlier release is updated even when `toolchain.lock` names another version; `update` prints the release. Every default file that `update` replaces is first saved under `tmp/researchteam-backups/`, one that matched the pinned commit included; the first copy of a run is kept. The pinned `scripts/term-index-core/` set is the exception: it is applied as one unit, without a backup. To hold a file at an earlier release, list it in `layer2_keep`.
+
 **Layer-2-only repositories.** A repository whose agent files are maintained by hand has no
 agentteams descriptor (`brief.json` / `.github/agents/_build-description.json`). It can declare
 `layer1 = off` in `.researchteam`. `update` (including the derived autosync) then syncs layer 2
@@ -110,7 +112,8 @@ Before, `init` copied them in once and nothing updated them after that.
   after it belong to the repo. When the upstream part changes, `update` saves the previous file
   under the gitignored `tmp/researchteam-backups/` and prints the diff, even in unattended runs.
   It does so only while the local part still matches upstream's at the pinned researchteam
-  commit. A repo that customised it keeps its version, even under `--yes`, until it runs
+  commit or at a final release up to the target version. A repo that customised it keeps its
+  version, even under `--yes`, until it runs
   `researchteam update --accept-upstream <path>`.
 
 Rules that researchteam itself writes into an agent's Notes now reach every derived repo. Until
@@ -149,10 +152,12 @@ For example, a bridge-generated `.claude` advisor stub has none, so it is skippe
   agent on every surface and leaves its files byte-identical, with no duplicate folding and no
   backup. It does this in two cases:
   - *Customised.* The agent's `.github` file uses the `above-notes` strategy (today, the advisor),
-    and its part above Notes differs from upstream's at the pinned researchteam commit. This is
-    the same test that keeps a customised advisor. A file that cannot be checked (a failed fetch,
-    an unsafe pinned ref) is skipped too. `update` prints
+    and its part above Notes differs from upstream's at the pinned researchteam commit and at
+    every final release up to the target version. This is
+    the same test that keeps a customised advisor. `update` prints
     `[notes] <agent>: customised locally (...); researchteam notes block not synced (left unchanged)`.
+    A file that cannot be checked (a failed fetch, an unsafe pinned ref) is skipped too, with
+    `not verified as un-customised (...)` in that message.
     After `--accept-upstream <path>`, the file is upstream's again, so it gets the block.
   - *Excluded.* `brief.json` lists the agent:
 
@@ -176,6 +181,10 @@ For example, a bridge-generated `.claude` advisor stub has none, so it is skippe
   synced. Switching an already-scaffolded instance to
   `generic` stops those files being re-synced; any copies placed at `init` remain on disk and can be
   removed by hand.
+- **`layer2_keep`** (optional array of repo-relative file paths, e.g. `["scripts/sign_security_decision.py"]`).
+  Managed files listed here are never fetched or written by `researchteam update` (including the
+  byte-exact `scripts/term-index-core/` set and `researchteam:notes` syncing for kept agents), even
+  with `--accept-upstream`. Malformed values fail closed (`update` refuses to run; `doctor` fails).
 - **`methodology_coverage`** (optional object). Tells `scripts/check_methodology_coverage.sh` (and
   `scripts/check_historical_context.sh`, which reads the same maps) where
   interpretation maps live. `units_dir` is the directory whose subdirectories are the units

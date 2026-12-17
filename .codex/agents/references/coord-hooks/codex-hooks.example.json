@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -m agentteams.coord hook-check --team mathagents --workspace .",
+            "command": "python3 -m agentteams.coord hook-check --team mathagents --dir references/cross-orchestrator-requests --workspace .",
             "timeout": 10
           }
         ]
