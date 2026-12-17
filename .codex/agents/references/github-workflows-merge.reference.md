@@ -22,6 +22,9 @@ This reference defines safe GitHub interaction and merge procedures for mathAgen
 | Squash merge | Keep linear and compact history | Low/Medium (context compression) | CI green, PR description captures scope |
 | Rebase merge | Keep linear history and individual commits | Medium/High (history rewrite complexity) | CI green, no policy conflict with branch/rulesets |
 | Fast-forward (local) | Branch is directly ahead with no divergence | Low | Verify no hidden divergence (`git fetch`, compare refs) |
+| Merge into `dev` (local, `--no-ff`) | Integration model: every feature branch | Low (no cloud CI runs) | The local gate in `references/integration-branch.reference.md` passed |
+| Release PR (`dev` → default branch) | Integration model: shipping a batch | Medium (large batch) | CI green on the release PR; **merge commit only**, never squash or rebase |
+| Contributor PR into `dev` | Integration model: a pull request based on `dev` | Low | `agentteams --merge-pr <N>` when the signed integration-branch merge authorization verifies and its conditions hold (checks green, `@security` PASS for the head, merge commit); otherwise the gate's prompt |
 
 ## Careful Merge Protocol
 

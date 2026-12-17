@@ -125,6 +125,25 @@ Commands:
                 inside the study's folder, as packet-<hash>.jsonl with a provenance record: the units
                 that pass has not coded and their evidence, never another pass, note, adjudication,
                 rollup or agreement figure, and never a person-level row.
+  survey-basis <project> [--max-share <fraction>] [--out <file>]
+                Count each evidence-attribute outcome's counted rows by basis, and its reported rows by
+                reporter, with each reporter's share of all counted rows of the outcome; the evidence
+                checks run first and refuse on any finding. With --max-share (0 to 1), a share above it
+                prints WARN: dominant reporter (exit 0); without it no share is judged. --out writes the
+                tally as JSON, with its provenance, to a file inside the study's folder.
+  survey-review <project> <items file> --out <file.html>
+                Write one self-contained HTML page of the items in a JSON items file, with their options
+                and the evidence rows and bibliography entries they point to, and a provenance record
+                beside it. A pointer that resolves to nothing is refused. Choices stay in the browser
+                and can be exported as JSON: proposals, never rulings. All files lie in the study's folder.
+  survey-sweep <project> --prepare <selection file> --input-dir <dir> --key-dir <dir> [--parts N]
+  survey-sweep <project> --record <result file> --sweep <sweep file> --input-file <file> --reader <name>
+               --readings-dir <dir>
+  survey-sweep <project> --compare --key-file <file> --readings-dir <dir> --report-file <file.csv>
+                A blind second reading of chosen evidence rows. --prepare writes hash-named input files with no
+                code, coder or note, and a key with the final codes in a separate folder; --record checks one
+                reader's results and writes them to a new file, never over another; --compare writes the final
+                codes and the readings side by side. No evidence, codes or adjudications file is written.
   survey-quotecheck <project>
                 Re-find each quotation of the evidence file at its locus in the local text store, or in
                 the context of its fetch receipt already in the repository; say per quotation whether
@@ -476,6 +495,18 @@ case "$cmd" in
   survey-packets)
     shift
     command_survey survey_packets.py "$@"
+    ;;
+  survey-basis)
+    shift
+    command_survey survey_basis.py "$@"
+    ;;
+  survey-review)
+    shift
+    command_survey survey_review.py "$@"
+    ;;
+  survey-sweep)
+    shift
+    command_survey survey_sweep.py "$@"
     ;;
   survey-quotecheck)
     shift
