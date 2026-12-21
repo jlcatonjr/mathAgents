@@ -19,7 +19,9 @@ Commands:
   validate      Run repository validator (if available), then each executable
                 in scripts/validate.d/ (repo-owned local checks, in name order),
                 then the term-index core check and the term-index check when
-                scripts/check_term_index.py is present
+                scripts/check_term_index.py is present, then survey-validate and,
+                when it passes, survey-status on each study that survey_validate in
+                .researchteam lists
   open-claude-dir Print path to Claude support folder
   plan-path     Print current ISO-week plan directory path
   methodology-check [project]
@@ -61,6 +63,12 @@ Commands:
   term-core-check
                 Check the pinned agentteams term-index core (scripts/term-index-core/) against its
                 manifest, offline. term-build, term-check and term-query run this check themselves.
+  survey-new <project> --unit passage|work|author --ledger <folder>
+                Start a study: write a draft Projects/<project>/study.json that survey-validate passes as
+                written, and the folders it names. <folder> is an existing sign-off ledger, as a path from
+                the repository's root; it is checked and nothing in it is written. Refuses, writing
+                nothing, when the study exists, the ledger or files already there have errors, or another study
+                has the same id. Replace every REPLACE in the draft, and review its other values.
   survey-validate <project>
                 Check a position survey's specification (Projects/<project>/study.json), its
                 ledger folder and its gates' manifest files. Writes nothing. See docs/survey-toolkit.md.
@@ -120,22 +128,30 @@ Commands:
                 plan in every study version. --verify re-runs the plan and compares it with the
                 recorded rounds; writes nothing. --strict (with --verify) also fails when S0 is not
                 checked or a round is not re-run, as CI runs it. Refuses, writing nothing, a run with no candidates.
-  survey-packets <project> --pass A|B --out <dir>
+  survey-packets <project> (--pass A|B | --adjudicate [--with-missing]) --out <dir> [--parts N]
                 Build a blind coding packet for one pass (needs gate S5) into <dir>, an existing folder
                 inside the study's folder, as packet-<hash>.jsonl with a provenance record: the units
                 that pass has not coded and their evidence, never another pass, note, adjudication,
-                rollup or agreement figure, and never a person-level row.
+                rollup or agreement figure, and never a person-level row. --parts splits the units
+                over N packets. --adjudicate builds the adjudicator's packet instead
+                (adjudication-<hash>.jsonl): the outcomes on which the passes disagree and that have
+                no adjudication, with both passes' rows but not the coder field; --with-missing adds those
+                only one pass has coded, for when the other pass is finished. It shows codes: keep it in
+                a folder no coder can read (a folder with coding packets is refused).
   survey-basis <project> [--max-share <fraction>] [--out <file>]
                 Count each evidence-attribute outcome's counted rows by basis, and its reported rows by
                 reporter, with each reporter's share of all counted rows of the outcome; the evidence
                 checks run first and refuse on any finding. With --max-share (0 to 1), a share above it
                 prints WARN: dominant reporter (exit 0); without it no share is judged. --out writes the
                 tally as JSON, with its provenance, to a file inside the study's folder.
-  survey-review <project> <items file> --out <file.html>
+  survey-review <project> <items file> --out <file.html> [--with-errors]
                 Write one self-contained HTML page of the items in a JSON items file, with their options
                 and the evidence rows and bibliography entries they point to, and a provenance record
                 beside it. A pointer that resolves to nothing is refused. Choices stay in the browser
                 and can be exported as JSON: proposals, never rulings. All files lie in the study's folder.
+                A study whose rows fail their checks is refused; --with-errors writes the page marked
+                unfinished instead, with the open errors at the top. Messages may quote codes: keep that
+                page from anyone who codes blind.
   survey-sweep <project> --prepare <selection file> --input-dir <dir> --key-dir <dir> [--parts N]
   survey-sweep <project> --record <result file> --sweep <sweep file> --input-file <file> --reader <name>
                --readings-dir <dir>
@@ -237,6 +253,22 @@ run_term_index_check() {
   fi
 }
 
+# The survey studies .researchteam lists in survey_validate (opt-in; docs/survey-toolkit.md, section 7).
+run_survey_check() {
+  if [[ -d scripts/survey && ! -L scripts/survey && -f scripts/survey/survey_ci.py ]]; then
+    echo "Running scripts/survey/survey_ci.py ..."
+    if ! python3 -B -I scripts/survey/survey_ci.py; then
+      echo "Survey check failed: run survey-validate on each study named above." >&2
+      exit 1
+    fi
+  elif [[ -L .researchteam && ! -e .researchteam ]] \
+      || { [[ -e .researchteam ]] && grep -Eiq '^[^#=]*survey[^#=]*=' .researchteam; }; then
+    echo "Survey check cannot run: .researchteam has a survey setting or is a broken link, but scripts/survey/survey_ci.py is missing." >&2
+    echo "Upgrade researchteam, then run researchteam update." >&2
+    exit 1
+  fi
+}
+
 command_validate() {
   if [[ -x "scripts/validate_agentteams_update.sh" ]]; then
     echo "Running scripts/validate_agentteams_update.sh ..."
@@ -245,6 +277,7 @@ command_validate() {
     VALIDATION_SKIP_SCOPE=1 bash scripts/validate_agentteams_update.sh
     run_local_validators
     run_term_index_check
+    run_survey_check
     echo "Validation completed."
   else
     echo "Validator not found at scripts/validate_agentteams_update.sh"
@@ -503,6 +536,10 @@ case "$cmd" in
   survey-review)
     shift
     command_survey survey_review.py "$@"
+    ;;
+  survey-new)
+    shift
+    command_survey survey_new.py "$@"
     ;;
   survey-sweep)
     shift

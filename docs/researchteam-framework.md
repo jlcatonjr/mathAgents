@@ -16,17 +16,17 @@ touching your research content.
 
 ```bash
 # base CLI only — layer-2 file sync, no agent regeneration
-pip install "researchteam @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
+pip install "researchteam @ git+https://github.com/jlcatonjr/researchteam.git@v1.7.2"
 
 # recommended — pulls agentteams in, enabling the layer-1 (agent-team) pass
-pip install "researchteam[update] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
+pip install "researchteam[update] @ git+https://github.com/jlcatonjr/researchteam.git@v1.7.2"
 
 # adds agentteams' research extra (web search, curated-source rating, claim verification)
-pip install "researchteam[research] @ git+https://github.com/jlcatonjr/researchteam.git@v1.6.2"
+pip install "researchteam[research] @ git+https://github.com/jlcatonjr/researchteam.git@v1.7.2"
 ```
 
-These install the signed `v1.6.2` tag, the newest stable release (the 1.6 line, which pins agentteams `v1.6.1`).
-A repository on an older line installs that line's newest tag instead (`v1.2.N`, `v1.1.N` or `v1.0.N`). For a verified install (a separate checkout of the tag, its
+These install the signed `v1.7.2` tag, the newest stable release (the 1.7 line, which pins agentteams `v1.7.2`).
+A repository on an older line installs that line's newest tag instead (`v1.6.N` down to `v1.0.N`). For a verified install (a separate checkout of the tag, its
 signature checked with repository config neutralised), see researchteam `docs/CONTRIBUTING.md`, "Using researchteam".
 
 `agentteams` is not on PyPI and is never installed standalone — routing it through the `[update]`
@@ -72,7 +72,7 @@ researchteam never edits `settings.json`). `researchteam doctor` reports both.
 
 **User-owned, never overwritten:** `brief.json`, `Projects/`, `references/`.
 
-**Locally customised managed files are kept by default.** For default layer-2 managed files (as well as `above-notes` files), when the local copy matches neither upstream at the repository's pinned `researchteam` commit nor any final release up to the target version (or that cannot be verified), `researchteam update --yes` and `--dry-run` leave the local file unchanged instead of overwriting it. Run interactively (`researchteam update` without `--yes`) to review the diff and approve replacement, pass `--accept-upstream <path>` to take upstream's copy under `--yes`, or list the path in `brief.json` `"layer2_keep"` to keep it permanently. A file that matches an earlier release is updated even when `toolchain.lock` names another version; `update` prints the release. Every default file that `update` replaces is first saved under `tmp/researchteam-backups/`, one that matched the pinned commit included; the first copy of a run is kept. The pinned `scripts/term-index-core/` set is the exception: it is applied as one unit, without a backup. To hold a file at an earlier release, list it in `layer2_keep`.
+**Locally customised managed files are kept by default.** For default layer-2 managed files (as well as `above-notes` files), when the local copy matches neither upstream at the repository's pinned `researchteam` commit nor any final release up to the target version (or that cannot be verified), `researchteam update --yes` and `--dry-run` leave the local file unchanged instead of overwriting it. Run interactively (`researchteam update` without `--yes`) to review the diff and approve replacement, pass `--accept-upstream <path>` to take upstream's copy under `--yes`, or list the path in `brief.json` `"layer2_keep"` to keep it permanently. A file that matches an earlier release is updated even when `toolchain.lock` names another version; `update` prints the release. Every default file that `update` replaces is first saved under `tmp/researchteam-backups/`, one that matched the pinned commit included; the first copy of a run is kept. The pinned `scripts/term-index-core/` set is the exception: it is applied as one unit, without that comparison, and its replaced files are saved as well. An agent or skill file is kept under `--yes`, also with `--accept-upstream`, when upstream's front matter may grant more than the local copy's: any change counts except a descriptive key (such as `description`) or a name taken off `tools`, `agents`, `allowed-tools` or `handoffs`. Review it interactively. The body of the file is not checked. To hold a file at an earlier release, list it in `layer2_keep`.
 
 **Layer-2-only repositories.** A repository whose agent files are maintained by hand has no
 agentteams descriptor (`brief.json` / `.github/agents/_build-description.json`). It can declare
@@ -84,6 +84,10 @@ error that names both ways out: describe the project in `brief.json`, or add `la
 every research project (`docs/term-index-protocol.md`). Accepted values are `true`/`yes`/`on`/`1` and
 `false`/`no`/`off`/`0`. `scripts/check_term_index.py` reads it. Upstream sets it; a derived repository
 decides for itself.
+
+**Survey studies.** `survey_validate = first-study, second-study` in `.researchteam` makes the bridge's `validate` run
+`survey-validate` and, when that passes, `survey-status` on each listed project (`docs/survey-toolkit.md`, section 7). An error fails it; an unsigned gate does
+not. Without the line no study is checked.
 
 **Project identity — generated, not synced:** `README.md` and the title + *Project Purpose* header
 of `CLAUDE.md` are generated from `brief.json` and are **not** part of layer-2 sync. `update` will
@@ -184,7 +188,15 @@ For example, a bridge-generated `.claude` advisor stub has none, so it is skippe
 - **`layer2_keep`** (optional array of repo-relative file paths, e.g. `["scripts/sign_security_decision.py"]`).
   Managed files listed here are never fetched or written by `researchteam update` (including the
   byte-exact `scripts/term-index-core/` set and `researchteam:notes` syncing for kept agents), even
-  with `--accept-upstream`. Malformed values fail closed (`update` refuses to run; `doctor` fails).
+  with `--accept-upstream`. An entry naming the `.claude` or `.goose` copy of such an agent stops the Notes
+  sync into that copy only. Malformed values fail closed (`update` refuses to run; `doctor` fails).
+  A kept file also misses upstream's security fixes, so `update` and `doctor` **warn** when the list holds
+  a security-relevant file: agent files and skills, `CLAUDE.md`, `.gitignore`, the hook examples, the
+  `scripts/term-index-core/` set, and the scripts that check signatures, pins or hashes, install the toolchain,
+  act as gates, reach the network, write signed bytes or an HTML page, or check or run a user's pattern, with the
+  checks they import
+  (`SECURITY_RELEVANT_FILES` and `SECURITY_RELEVANT_PREFIXES` in `researchteam/_manifest.py`). The warning
+  blocks nothing. Have such an entry reviewed like a security change.
 - **`methodology_coverage`** (optional object). Tells `scripts/check_methodology_coverage.sh` (and
   `scripts/check_historical_context.sh`, which reads the same maps) where
   interpretation maps live. `units_dir` is the directory whose subdirectories are the units
