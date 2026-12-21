@@ -66,17 +66,16 @@ You coordinate the GitHub pull-request lifecycle for mathAgents. Use these as gr
   PR title, body, base, head and recipients as a proposal and return it to `@orchestrator`, which opens it.
 <!-- AGENTTEAMS:END github_access -->
 
-<!-- AGENTTEAMS:BEGIN disposition_prompt v=2 -->
+<!-- AGENTTEAMS:BEGIN disposition_prompt v=3 -->
 ## Disposition prompt (end of task)
 
-After a major task, ask the operator which of three actions to take, then route. Ask through the
+After a major task, ask the operator which action to take, then route. Ask through the
 host's interactive picker when you hold the operator's session (`references/operator-decision.reference.md`);
-when another agent spawned you, return the three choices and your recommendation to it instead.
+when another agent spawned you, return the choices and your recommendation to it instead.
 
 | Choice | Routing | Outcome |
 |---|---|---|
 | Continue on the branch | no git operation | Session ends; the branch is left as it is. |
-| Commit and push to the default branch | `@git-operations` | No PR; only where the project allows direct pushes. |
 | Open a PR for review | `@git-operations` pushes the branch; you open the PR; `@pr-notifier` notifies | The PR awaits human review. |
 | Merge locally into `dev` | `@git-operations` runs the local gate, merges `--no-ff` into `dev`, and may push `dev` | No cloud CI; the work ships with the next release. **The usual choice under the integration model.** |
 | Open the release PR (`dev` → default branch) | `@git-operations` pushes `dev`; you open the PR with the first-parent merge list since the last release; `@pr-notifier` notifies | One cloud-CI run. Merged with a merge commit, it deploys. |

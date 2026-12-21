@@ -39,7 +39,8 @@ order of work; 11 open points; 12 what the freeze changed; 13 version 2. Bucket 
 1. **The specification is the single source.** Every level, cut, tier, rule and file a stage uses is
    named in the study's `study.json`. No tool carries a topic constant.
 2. **Fail closed.** A tool that finds a violation exits non-zero and writes nothing. A stage whose
-   blocking gate is not cleared refuses to run (section 6).
+   blocking gate is not cleared refuses to run (section 6). (Operator ruling, 2026-12-16: as an
+   exception, `survey-review --with-errors` may write a page marked unfinished and exit 0. No tool reads that page.)
 3. **Nothing is inferred.** No tool matches names to link identities, guesses whether a statement is in
    a person's own words, or fills a missing code. A tool may list *candidates*; a link, a basis and a
    code are always written by a named agent or person and are checked, not derived.
@@ -976,6 +977,7 @@ Bridge commands, each taking a project:
 
 | Command | Does |
 |---|---|
+| `survey-new --unit <kind> --ledger <folder>` | starts a study: writes a draft `study.json` that validates as written, and the folders it names; never overwrites, and writes nothing in the ledger folder |
 | `survey-validate` | checks the specification, every row file present and the ledger's folder (6.2); writes nothing |
 | `survey-status` | prints each gate's manifest hash, state, `enforce` and `mode`. It exits 0 whatever the states are, and non-zero only when a specification, manifest or ledger is malformed; refusing is a stage's job |
 | `survey-manifest <gate>` | writes the gate's manifest and prints what the operator signs |
@@ -983,9 +985,9 @@ Bridge commands, each taking a project:
 | `survey-rows` | checks a batch of evidence rows and merges it into the evidence file, renewing the registry's record or refusing where it could not (4.1, 4.4) |
 | `survey-enumerate` | records an enumeration round; reports the stopping rule (needs S0) |
 | `survey-queryplan` | runs an enumeration's query plan over the corpus and records the round (needs S0 to cover and clear the plan); `--verify` re-runs and compares |
-| `survey-packets` | builds blind coding packets for passes A and B (needs S5) |
+| `survey-packets` | builds blind coding packets for passes A and B, or with `--adjudicate` the adjudicator's packet; `--parts` splits a packet (needs S5) |
 | `survey-basis` | counts each evidence-attribute outcome's counted rows by basis and its reported rows by reporter, with each reporter's share of all counted rows; writes nothing unless `--out` |
-| `survey-review <items file>` | writes an HTML page of the items file's items, with their options and the evidence and bibliography records they point to; records no ruling |
+| `survey-review <items file>` | writes an HTML page of the items file's items, with their options and the evidence and bibliography records they point to; records no ruling; `--with-errors` shows a study's open errors on an unfinished page |
 | `survey-sweep` | a blind second reading of chosen evidence rows: `--prepare` writes the blind inputs and, in another folder, the key; `--record` writes one reader's readings to a file of their own; `--compare` sets them beside the final codes; writes no row file |
 | `survey-agreement` | reports agreement between passes A and B |
 | `survey-finalize` | writes final codes, fail-closed (4.2) |
@@ -1014,7 +1016,10 @@ regular expression, run in a child process under a 30-second limit (not ruled; t
 launcher module as the query-plan runner's, so the clock test names no new exemption; a pattern that passes the limit
 is refused and nothing is written. All the patterns of one page may run for 300 seconds together (not ruled; the
 tool's choice). The page keeps choices in the browser's `localStorage` until they are exported; some browsers share
-it among pages opened from disk, so another local page may be able to read them. Status, 2026-12-16: `survey-sweep` is written to the design note
+it among pages opened from disk, so another local page may be able to read them. `--with-errors` (design note
+`docs/design/survey-review-open-errors.design-note.md`; ruled 2026-12-16) writes the page although row checks fail,
+marked unfinished, with the count of each rule and its first 20 errors; rows that cannot be read or told apart still
+refuse. Its error messages may quote codes, so it must be kept from anyone who codes blind. Not ruled, the tool's choice: the provenance record does not say that a page is unfinished. Status, 2026-12-16: `survey-sweep` is written to the design note
 `docs/design/survey-reread-sweep.design-note.md` and the same ruling: a sweep file named on the command line declares
 the classes and confidence levels; a second reading is kept in a file of its own and is never a codes row (4.2); the
 final codes go only into the key, worked out as `survey-finalize` works them out. An input's provenance record leaves
@@ -1026,17 +1031,37 @@ refused, and in a draft study reported, so each result file is kept, under its o
 final codes, prints no row-check finding and, when it succeeds, does not say where the key is; an author study is
 refused; a reader's name is 1 to 64 of `a-z`, `0-9`, `-` and `_`, starting with a letter or digit (the ruling says
 free text); the output folders must exist; `--compare` prints the counts by class and does not put them in the CSV,
-whose cells hold the readers' text as given, so a spreadsheet may run one that begins with `=`. No rule is changed by
-these notes beyond 4.4's status note and 5.4's amendment.)
+whose cells hold the readers' text as given, so a spreadsheet may run one that begins with `=`. Status, 2026-12-16: `survey-new` is
+written to section 6 of the design note `docs/design/survey-agents-and-template.design-note.md`: it needs an existing
+ledger folder without errors. Not ruled, the tool's choices: the study id is the project's name as a slug, refused
+when another study in the repository has it; gates S0, S5 and S6 are declared, all `blocking`, and S8 is left to the
+author; the stopping rule is `closed-list` in an author study and `exhaustive-corpus` otherwise; a ledger folder the
+command would write into is refused. Status, 2026-12-16: `survey-packets` takes `--parts` and `--adjudicate`, as
+section 3.3 of the same design note says; 13.9 lists the choices they make. No rule is changed by
+these notes beyond 4.4's status note, 5.4's amendment and rule 1.2's exception for `survey-review --with-errors`.)
 
 **CI.** `survey-validate` fails the build on any error. Gate state is *reported* and never fails a pull
 request: an unsigned gate is the normal state while work is being prepared. A malformed manifest or
 ledger does fail.
 
+Status, 2026-12-16 (operator ruling; section 5 of the design note above): the bridge's `validate` runs
+`survey-validate` and, when that passes, `survey-status` on each project that `.researchteam` lists, and fails as this
+section says:
+
+```
+survey_validate = first-study, second-study
+```
+
+The setting is opt-in. Without it nothing is checked, and the output says so and names the studies it finds. The
+specification is `Projects/<project>/study.json`. It does not run `survey-quotecheck`. A study whose evidence is in a
+plug-in format always fails `survey-validate`, so it cannot be listed yet.
+
 ## 8. Agents
 
 Seven roles, each with a declared tool grant. They are rendered into a derived repository by
-`agentteams` from the project brief; none is written by hand.
+`agentteams` from the project brief; none is written by hand. (Amended by operator ruling,
+2026-12-16, replacing that sentence: researchteam ships the agent files as managed files;
+`docs/design/survey-agents-and-template.design-note.md`, Q1. None is shipped yet.)
 
 | Agent | Writes | Never |
 |---|---|---|
@@ -1576,6 +1601,18 @@ None is an operator ruling; each is listed so that it can be ruled.
 - `survey-packets`: `--out` must name a folder that already exists.
 - `survey-packets`: a pass with nothing left to code writes nothing and exits 0.
 - `survey-packets`: an author study is refused.
+- `survey-packets --parts`: the units are split in order into slices whose sizes differ by at most one; more parts than
+  units is refused.
+- `survey-packets --adjudicate`: needs gate S5, like a coding packet. It shows each pass's code, basis, reporter,
+  evidence ids, level and note, and says which pass is which, without the `coder` field (a note is free text and may
+  name one). It leaves out a unit and outcome that already has an adjudication.
+- `survey-packets --adjudicate`: a unit and outcome that only one pass has coded is counted and left out unless
+  `--with-missing` is given, since the other pass may still be to come. One that neither has coded is counted only.
+- `survey-packets --adjudicate`: rows a shown pass cites that are not the unit's own are added as `cited_evidence`,
+  person-level rows included; 4.1 keeps those out of a coding packet, and an adjudicator could not check the code
+  without them.
+- An adjudicator's packet shows codes, so it must be kept where no coder can read it. The command says so, and refuses
+  to put it in a folder that holds a coding packet, or the reverse.
 - `survey-quotecheck`: a row in a counted tier with no receipt to read fails the run (`quote-not-found`, exit 1) in
   a `draft` or `active` study (fail closed).
 - `survey-quotecheck`: a receipt re-finds a quotation only when its `found` is `true` and the quotation occurs in
@@ -1593,8 +1630,13 @@ ruled; the tool's choice.
 
 - It is its own command, `survey-queryplan`, not a flag of `survey-enumerate`.
 - Two caps the note names without a value: a locus over 1 MiB of UTF-8 is refused, and a run that reads more than
-  1 GiB of text and works files in all is refused. A plan file and a works file are read under 16 MiB each.
-- The wall-clock limit is 3600 seconds by default, `--time-limit <seconds>` (1 to 604800) to change it. The child is
+  4 GiB of text and works files in all is refused (1 GiB until 2026-12-16), and `survey-validate` notes a larger
+  store without failing when the study has a JSON query plan, so that the author learns it before gate S0 is signed;
+  it counts every works file, so it may overstate what a run reads. A plan file and a works file are read under
+  16 MiB each.
+- The wall-clock limit is 3600 seconds by default, `--time-limit <seconds>` (1 to 604800) to change it; a
+  store of several GiB may need more. It covers the matching child only, not the hashing of the
+  same files that `survey-queryplan` does afterwards or that `survey-enumerate` does. The child is
   started as `python -I -B` with an empty environment.
 - A pattern's subset is read strictly where the note's table is open: a top-level `|` is refused (write a group);
   `{m}`, `{,n}` and `{m,}` are refused (write `{m,m}`, `{0,n}`); a group's alternative may be empty; inside a class
