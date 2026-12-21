@@ -206,19 +206,6 @@ ordering, including where operator instructions and read content sit:
   recorded clearance *before* execution, not after.
 <!-- AGENTTEAMS:END constitutional_core -->
 
-<!-- AGENTTEAMS:BEGIN governed_workspace_term v=1 -->
-## Governed workspace
-
-A **governed workspace** is a project in which a team agents directory (`.agents/`, `.claude/agents/`,
-`.goose/recipes/`, `.codex/agents/` or `.grok/agents/`) holds `signing-governed.marker`, or in which git still
-tracks that marker there: in the index, or in the tree of HEAD, its upstream or `origin/HEAD`. Deleting the file
-therefore does not end governance until the deletion reaches those refs, and `agentteams --doctor` names the
-commit that deleted it. A nested repository, a git timeout, or git refusing a repository whose team holds a roster
-or signed decision rows counts as governed (fail closed). Every rule in this team that says "in a governed
-workspace" (the constraint-relaxing rule, the first-party toolchain group, the integration-branch merge
-authorization and `@security`'s Rule S-10 exemptions) means exactly this, and nothing looser.
-<!-- AGENTTEAMS:END governed_workspace_term -->
-
 ---
 
 <!-- AGENTTEAMS:BEGIN constitutional_rules_baseline v=1 -->

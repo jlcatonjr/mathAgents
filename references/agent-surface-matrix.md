@@ -148,7 +148,7 @@
 
 - claude: Read, Grep, Glob — read-only
 - copilot: read, search — read-only
-- goose: developer, analyze, agentteams_readfs — may write and run commands (assume so)
+- goose: agentteams_readfs — may write and run commands (assume so)
 - codex: sandbox_mode=read-only — no file writes (read-only sandbox); may still run commands
 - grok: Read, Grep, Glob — read-only
 
