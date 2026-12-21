@@ -2,16 +2,16 @@
 "artifact_type":"memory-index",
 "memory_index_schema_version":"1.3",
 "index_format_version":"json-bm25-postings-v4",
-"index_build_id":"4e52a31e8da85dfea804d0a60db1062930c1f929f5ee9e4243e5a3af0e7ddf49",
+"index_build_id":"b3603942f098f28838ddd3f79f6d09eebcabfe5cb1b963e1ff1c0cd0226823e9",
 "index_write_owner":"agentteams.build_team",
 "vector_runtime_mode":"sparse-tfidf-cosine",
 "vector_model_id":null,
 "vector_dim":null,
 "fallback_policy":"non-blocking-file-read-then-search",
-"source_fingerprint":"ab54d98eaaf0cf3723d6c8ca50de7616dc070c072829df6afca2d8413b0d67d6",
+"source_fingerprint":"cf7c6c09c9881c515f37b012b234bbded5cf0f7ece33e12560649f297add3dad",
 "project_name":"mathAgents",
 "framework":"grok",
-"built_at":"2026-12-17T00:24:39.695458Z",
+"built_at":"2026-12-21T05:07:05.685194Z",
 "source_count":10,
 "documents":[
 {"doc_id":0,"path":"CHANGELOG.md","title":"Changelog","length":3129,"snippet":"All notable changes to the `mathagents` harness are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and from 1.0.0 the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as","paragraphs":[
@@ -35,7 +35,7 @@
 "- The toolchain moved along the 1.1 line before the 1.2 move (#18): researchteam `v1.1.4` + agentteams `v1.1.3` (#7), researchteam `v1.1.8` + agentteams `v1.1.4` (#11), then researchteam `v1.1.9` (#13), each a toolchain-group move recorded by an `@security` review. - `release-merge-and-sign.sh` requires `LINE` and `EXPECT_VERSION`, with no default (#17). - `mathagents sync` accepts a Claude projection's `model:` key only when it is exactly `opus`. - Every GitHub Actions `uses",
 "- The three `framework-watch.reference.md` files (`.github`, `.claude`, `.goose`) keep their pre-1.2 text (a recorded deviation in #18); the next agentteams update refreshes them once `tmp/frozen-fences.state.json` is cleared. - agentteams 1.2.1's Codex role gate has a WASM mode that is dormant here (the launcher never passes its variable). An upstream fix is reported on agentteams `dev`; mathAgents takes it with a later agentteams release, without patching the generated gate",
 "**Toolchain:** agentteams `v1.2.1` at `a7ab95e2` \u00b7 researchteam `v1.2.0` at `7da258f6` \u00b7 Lean `leanprover/lean4:v4.34.1` \u00b7 Mathlib `d13f23b`."
-],"source_hash":"373fb8728e15e3f392b1bc09f7fc8bec3d9b62953f32463ee999d558d2c288c9","source_mtime":1797466844.9939685,"vector_norm_sq":62104.40137898365},
+],"source_hash":"373fb8728e15e3f392b1bc09f7fc8bec3d9b62953f32463ee999d558d2c288c9","source_mtime":1795713043.203199,"vector_norm_sq":62104.40137898365},
 {"doc_id":1,"path":"README.md","title":"mathAgents","length":343,"snippet":"Develop, verify, and explain mathematical and logical proofs across applied/modeling mathematics, research-level mathematics, competition problems, logic and foundations, and proofs used in the philosophy of science. Every proof is articula","paragraphs":[
 "Develop, verify, and explain mathematical and logical proofs across applied/modeling mathematics, research-level mathematics, competition problems, logic and foundations, and proofs used in the philosophy of science. Every proof is articulated through an explicit symbolic-logic pipeline (formal statement with fidelity check, proof-strategy blueprint, named-rule derivations, tactic plans) and is accepted only as Blueprint + Lean: a blueprint whose nodes are name-linked to Lean",
 "**Documentation** (not yet published; it goes live when the repository is public): [jlcatonjr.github.io/mathAgents](https://jlcatonjr.github.io/mathAgents/): getting started, concepts, the [CLI](https://jlcatonjr.github.io/mathAgents/cli-reference/) and [API reference](https://jlcatonjr.github.io/mathAgents/api-reference/), and an [interactive explorer](https://jlcatonjr.github.io/mathAgents/explorer/) of the API and the proof library. The site is published only while the rep",
@@ -47,7 +47,7 @@
 "- `researchteam update` \u2014 sync framework files from upstream and merge agent infrastructure. - `researchteam materialize` \u2014 **re-render** the agent team from `brief.json` after you change the project's identity or domain (a plain `update` deliberately preserves enriched bodies and will not re-brand them). - `researchteam personalize` \u2014 regenerate this `README.md` and `CLAUDE.md`'s project header from `brief.json`.",
 "Full command reference, installation, the two-layer update model, and CI details live in [`docs/researchteam-framework.md`](docs/researchteam-framework.md).",
 "`brief.json`, `Projects/`, and `references/` are user-owned and are never overwritten by an update. <!-- researchteam:generated sha256=beb0a897fad2c313ed6fe99f7807bb0e8096d4c01e02acf1baff35038e836df9 \u2014 regenerate with `researchteam personalize`; edits to generated regions are overwritten -->"
-],"source_hash":"8c8c78ceca4459e8a855ad595f15016461b69083bb91965e7f2c737709d442f8","source_mtime":1797466844.994601,"vector_norm_sq":1223.5602550838762},
+],"source_hash":"8c8c78ceca4459e8a855ad595f15016461b69083bb91965e7f2c737709d442f8","source_mtime":1794335417.6245925,"vector_norm_sq":1223.5602550838762},
 {"doc_id":2,"path":"docs_src/concepts.md","title":"Concepts","length":626,"snippet":"This page summarizes how the harness works. The authorities are the harness specification ([`reports/02-harness-spec.md`](https://github.com/jlcatonjr/mathAgents/blob/main/reports/02-harness-spec.md)) and the decision charter, published as ","paragraphs":[
 "This page summarizes how the harness works. The authorities are the harness specification ([`reports/02-harness-spec.md`](https://github.com/jlcatonjr/mathAgents/blob/main/reports/02-harness-spec.md)) and the decision charter, published as a summary ([`docs/charter/decisions-summary.md`](https://github.com/jlcatonjr/mathAgents/blob/main/docs/charter/decisions-summary.md)). Where this page and those documents differ, those documents are right. Identifiers such as DD-29 refer t",
 "- **Operator:** the person who runs a mathAgents instance and makes its human decisions. - **Dossier:** everything the pipeline produces for one problem, kept in `reports/dossiers/<slug>/`. - **Reading:** one interpretation of an informal statement that admits more than one. Each reading the operator selects becomes its own formal statement. - **Object logic:** the logic a problem is stated and proved in. Every problem declares one at intake; classical higher-order logic is t",
@@ -59,7 +59,7 @@
 "`mathagents.gates.run_gates()` runs the automated gates in the order of `GATES`. See the [`gates`](api-reference/gates.md) page.",
 "- **The Lean kernel decides validity.** Output from other engines (SMT solvers, automated theorem provers, LLM provers) is only a hint until the kernel re-checks it. - **A person decides fidelity and verdicts.** The Python API reads and checks fidelity records, axiom approvals and counterexample verdicts, but has no function that writes one. This boundary, design decision DD-29, is part of the stability contract and is enforced by tests. - **The pins decide the toolchain.** A",
 "The object-logic registry (`references/object-logics.json`) says which logics are available and how each is embedded in Lean. A logic that is only planned cannot be declared. The prover-engine registry (`references/prover-engines.json`) lists the engines that can supply hints. The [explorer](explorer/index.html#pipeline) shows both registries as they currently stand."
-],"source_hash":"ad4e8dfb83ac00e9b3902832731016477da9a384c28846edb6631035a43791c5","source_mtime":1797466845.0142195,"vector_norm_sq":2561.689010504888},
+],"source_hash":"ad4e8dfb83ac00e9b3902832731016477da9a384c28846edb6631035a43791c5","source_mtime":1794335417.6307793,"vector_norm_sq":2561.689010504888},
 {"doc_id":3,"path":"docs_src/index.md","title":"mathAgents","length":282,"snippet":"mathAgents is a harness for developing, verifying and explaining mathematical and logical proofs. It covers applied and modelling mathematics, research-level mathematics, competition problems, logic and foundations, and proofs used in the p","paragraphs":[
 "mathAgents is a harness for developing, verifying and explaining mathematical and logical proofs. It covers applied and modelling mathematics, research-level mathematics, competition problems, logic and foundations, and proofs used in the philosophy of science.",
 "- an informal problem card; - a formal statement, checked by a person for fidelity; - a proof strategy; - named-rule derivations; - tactic plans; - a Lean 4 proof.",
@@ -69,7 +69,7 @@
 "result = require_stage(slug=\"p3-dutch-book\", stage=8) if not result.success: print(\"\\n\".join(result.errors)) print(load_kernel_report().status(\"MathAgents.P3DutchBook.converse_R2\"))  # the status in reports/kernel/latest.json ```",
 "This needs a checkout with a current kernel report and name index. Run `bash scripts/check_proof_integrity.sh` (the G-KERNEL gate) and `python3 scripts/build_name_index.py` first. Both need Lean, as [Getting Started](getting-started.md) explains. The API reads and checks records but never writes an approval or a verdict, because those belong to people (see [Who decides what](concepts.md#who-decides-what)).",
 "!!! note \"Status\" mathAgents is at 1.x. The Lean half of the proof standard is met for the P2 and P3 pilot dossiers. Their declarations are kernel-checked, and a person approved each formal statement against its stated source. For P2, that source is the *Stanford Encyclopedia of Philosophy*'s statement of Lewis's theorem, not Lewis 1976. No dossier has a blueprint yet, so no result meets the full Blueprint + Lean standard. See [how to read a result](proof-library.md#how-to-re"
-],"source_hash":"6765d8b2775896ad74e252d99c9d922c8fc76cba3e1ba13959390846d2a5eb91","source_mtime":1797466845.0148249,"vector_norm_sq":598.304979410104},
+],"source_hash":"6765d8b2775896ad74e252d99c9d922c8fc76cba3e1ba13959390846d2a5eb91","source_mtime":1794335417.6312344,"vector_norm_sq":598.304979410104},
 {"doc_id":4,"path":"docs_src/interactive-explorer.md","title":"Explorer","length":243,"snippet":"[Open the explorer :material-arrow-right:](explorer/index.html){ .md-button .md-button--primary }","paragraphs":[
 "[Open the explorer :material-arrow-right:](explorer/index.html){ .md-button .md-button--primary }",
 "The explorer is a single page that runs entirely in your browser. Its data is written by `scripts/build_api_site.py` when the site is built, in the same build that writes the [API reference](api-reference/index.md). The explorer has three views.",
@@ -81,15 +81,15 @@
 "!!! info \"Limits\" The explorer runs no gate and re-derives nothing. It shows what a tracked record holds, labelled with the record it came from.",
 "- A kernel status is the one in the dossier's snapshot, taken at the commit and date shown. It is not a fresh kernel check, which needs a Lean build. - When the Lean sources have changed since a snapshot, its statuses are greyed out. - A declaration with no snapshot yet shows as such, and so does an approval whose fingerprint has not yet been checked against a snapshot. - The data is as fresh as the last site build, whose commit and time the proof-library view shows. - The pr",
 "To check a result yourself, clone the repository and run `bash scripts/check_proof_integrity.sh` (the G-KERNEL gate)."
-],"source_hash":"f5a3ce6747904804a52990e6f1a1671445d26f5abe55d03bec7fc88a76add7e1","source_mtime":1797466845.0149353,"vector_norm_sq":489.10322403826217},
+],"source_hash":"f5a3ce6747904804a52990e6f1a1671445d26f5abe55d03bec7fc88a76add7e1","source_mtime":1794335417.631321,"vector_norm_sq":489.10322403826217},
 {"doc_id":5,"path":"docs_src/proof-library.md","title":"Proof Library","length":247,"snippet":"- the Lean 4 package in [`lean/`](https://github.com/jlcatonjr/mathAgents/tree/main/lean): the proved library `MathAgents` and the open-work library `MathAgentsWIP`; - the dossiers in [`reports/dossiers/`](https://github.com/jlcatonjr/mathA","paragraphs":[
 "- the Lean 4 package in [`lean/`](https://github.com/jlcatonjr/mathAgents/tree/main/lean): the proved library `MathAgents` and the open-work library `MathAgentsWIP`; - the dossiers in [`reports/dossiers/`](https://github.com/jlcatonjr/mathAgents/tree/main/reports/dossiers), one per problem.",
 "The [explorer's proof-library view](explorer/index.html#library) lists every dossier and declaration as their records stand at the last site build.",
 "1. **A dossier's result is its `Result status:` line** (in its `README.md`), and nothing else. A dossier without one has an open result. 2. **A declaration is proved only if [G-KERNEL](concepts.md#gates) says so.** The explorer shows the status recorded in the dossier's kernel snapshot, with the snapshot's commit and date, and greys it out when the Lean sources have changed since. The current status is whatever a fresh `bash scripts/check_proof_integrity.sh` reports. 3. **Pro",
 "Pilot numbers come from the pilot register (`references/pilots.json`). A dossier's slug is fixed once its intake exists, so `p4-thirty-divides-n5-minus-n` is pilot **P6** (charter D44). P4 is the modal K/S4 pilot, not yet started.",
 "Each dossier's current result status and stage are in the [explorer](explorer/index.html#library), which reads them from the records. Its files are linked from there: the problem card, the interpretation brief, the statement, the strategy, the derivations, the informalization and the kernel snapshot."
-],"source_hash":"25d590cb61c4038bf6c954c353d0f1c31300f75654b532a45ea79369bf1f2d5a","source_mtime":1797466845.015033,"vector_norm_sq":565.7235930619021},
-{"doc_id":6,"path":"references/agent-surface-matrix.md","title":"Agent-surface matrix","length":621,"snippet":"> **Generated by agentteams** on every generate and `--update`; do not edit. It lists which agents exist on which provider, so a session can tell where an agent missing on its own provider is defined.","paragraphs":[
+],"source_hash":"25d590cb61c4038bf6c954c353d0f1c31300f75654b532a45ea79369bf1f2d5a","source_mtime":1794335417.63142,"vector_norm_sq":565.7235930619021},
+{"doc_id":6,"path":"references/agent-surface-matrix.md","title":"Agent-surface matrix","length":619,"snippet":"> **Generated by agentteams** on every generate and `--update`; do not edit. It lists which agents exist on which provider, so a session can tell where an agent missing on its own provider is defined.","paragraphs":[
 "> **Generated by agentteams** on every generate and `--update`; do not edit. It lists which agents exist on which provider, so a session can tell where an agent missing on its own provider is defined.",
 "**Another provider's agent file is a role description, never a grant. A session that takes up an agent missing on its own provider keeps its own provider's tools and gains none from this file; where the agent is labelled read-only below, the session acts read-only. The labels are a conservative summary, not a tool list to adopt, and the description adds nothing to any roster.**",
 "- claude: Read, Grep, Glob \u2014 read-only - copilot: read, search, execute \u2014 may write and run commands (assume so) - goose: agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
@@ -103,14 +103,14 @@
 "- claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__read_file_hashed \u2014 may write and run commands (assume so) - copilot: read, search \u2014 read-only - goose: agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
 "- claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__run_command, mcp__agentteams_runner__read_file_hashed \u2014 may write and run commands (assume so) - copilot: read, search, execute \u2014 may write and run commands (assume so) - goose: agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
 "- claude: Read, Grep, Glob, mcp__agentteams_runner__write_file, mcp__agentteams_runner__read_file_hashed \u2014 may write and run commands (assume so) - copilot: read, search \u2014 read-only - goose: agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
-"- claude: Read, Grep, Glob \u2014 read-only - copilot: read, search \u2014 read-only - goose: developer, analyze, agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
+"- claude: Read, Grep, Glob \u2014 read-only - copilot: read, search \u2014 read-only - goose: agentteams_readfs \u2014 may write and run commands (assume so) - codex: sandbox_mode=read-only \u2014 no file writes (read-only sandbox); may still run commands - grok: Read, Grep, Glob \u2014 read-only",
 "Rules in an agent's notes reach only the surfaces that carry them: `adversarial`, `agent-refactor`, `agent-updater`, `axiom-auditor`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `content-enricher`, `counterexample-hunter`, `engine-advisor`, `fidelity-auditor`, `format-converter`, `git-operations`, `interpretation-advisor`, `lean-informalization`, `lean-prover`, `logic-articulator`, `orchestrator`, `output-compiler`, `post-production-auditor`, `primary-producer`, `proof-st",
 "- antigravity: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc - claude: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc - codex: code-recall, recall, referee-lookup, todo-from-plan, tool-lean-4, tool-leanblueprint, tool-mathlib, tool-pandoc"
-],"source_hash":"cd6d5c6b99b88da0b68d59fc9f2f4be3f7bf61ac4c57f8acf88cc4ada566f124","source_mtime":1797466998.5453413,"vector_norm_sq":20857.914244417734},
+],"source_hash":"036d31e1f72c12f5af45f38a6038fe75bb451d705ea3fc1ac17167ad68032f6d","source_mtime":1797829174.31109,"vector_norm_sq":20849.9746884954},
 {"doc_id":7,"path":"references/agentteams-feedback/README.md","title":"agentteams feedback drafts","length":74,"snippet":"Draft requests to agentteams that this repository's own checks generate. Today the only source is `scripts/codex_preflight.py`, which Codex sessions run under the rule in `AGENTS.md` (IA-02). This folder is user-owned, so updates never over","paragraphs":[
 "Draft requests to agentteams that this repository's own checks generate. Today the only source is `scripts/codex_preflight.py`, which Codex sessions run under the rule in `AGENTS.md` (IA-02). This folder is user-owned, so updates never overwrite it.",
 "- **Forwarding:** `@repo-liaison` reviews each draft and forwards it as a request under `.github/agents/references/cross-orchestrator-requests/`. The fix arrives through an agentteams or researchteam update; nobody hand-edits the generated agent surfaces. - **Deduplication:** a finding's `fingerprint` line keeps the preflight from reporting it twice. That works for both drafts here and forwarded requests. - **Append-only:** keep drafts after they are forwarded."
-],"source_hash":"fa15a3a93ba4214e08fb7f130cc6fa46c1ae780a4fc3cb662f0516d743c6c478","source_mtime":1797466845.0209882,"vector_norm_sq":184.80946631942894},
+],"source_hash":"fa15a3a93ba4214e08fb7f130cc6fa46c1ae780a4fc3cb662f0516d743c6c478","source_mtime":1794335417.6358628,"vector_norm_sq":184.80946631942894},
 {"doc_id":8,"path":"references/architecture-graph.md","title":"mathagents \u2014 Repository Architecture Map","length":1026,"snippet":"> **Auto-generated.** Regenerated on every commit that touches the `mathagents` package. Do not edit manually \u2014 changes will be overwritten.","paragraphs":[
 "> **Auto-generated.** Regenerated on every commit that touches the `mathagents` package. Do not edit manually \u2014 changes will be overwritten.",
 "- Modules mapped: **23** - Packages: **1** - Internal import edges: **46** - Distinct external dependencies: **1**",
@@ -121,11 +121,11 @@
 "```mermaid flowchart LR classDef root fill:#e8eefb,stroke:#1b3fa0,color:#000 classDef sub  fill:#eef6ee,stroke:#3f8f4f,color:#000 mathagents[\"mathagents\"] class mathagents root ```",
 "```dot digraph \"mathagents architecture\" { rankdir=LR; node [fontname=\"Helvetica\", fontsize=11, shape=box, style=\"rounded,filled\", fillcolor=\"#eef6ee\"]; edge [fontsize=9]; \"mathagents\" [fillcolor=\"#e8eefb\"]; } ```",
 "```json { \"root_package\": \"mathagents\", \"modules\": { \"mathagents\": { \"package\": \"mathagents\", \"path\": \"mathagents/__init__.py\", \"is_package\": true, \"imports_internal\": [], \"external\": [], \"repo_local\": [] }, \"mathagents._harness_files\": { \"package\": \"mathagents\", \"path\": \"mathagents/_harness_files.py\", \"is_package\": false, \"imports_internal\": [], \"external\": [], \"repo_local\": [] }, \"mathagents._learned\": { \"package\": \"mathagents\", \"path\": \"mathagents/_learned.py\", \"is_package"
-],"source_hash":"d5ff7859e546a9d19aa35f975afd745a56bcaf0bf0a6c34f07525a76ba53ac26","source_mtime":1797466845.021143,"vector_norm_sq":41236.64058020531},
+],"source_hash":"d5ff7859e546a9d19aa35f975afd745a56bcaf0bf0a6c34f07525a76ba53ac26","source_mtime":1794335417.6359806,"vector_norm_sq":41236.64058020531},
 {"doc_id":9,"path":"references/pending-security-rows.README.md","title":"Pending security rows (fallback)","length":140,"snippet":"`pending-security-rows.csv` holds `@security` rows that a session could not write to `.github/agents/references/security-decisions.log.csv`, for example because a sandbox denies writes to `.github/`. Without it, such a clearance survived on","paragraphs":[
 "`pending-security-rows.csv` holds `@security` rows that a session could not write to `.github/agents/references/security-decisions.log.csv`, for example because a sandbox denies writes to `.github/`. Without it, such a clearance survived only in a gitignored plan and was lost (the 2026-10-04 toolchain push; see the retroactive row of 2026-10-05). Same columns as the log.",
 "- **P1. A pending row is never a clearance.** No gate, script or agent treats this file as one. - **P2. Commit the pending row before the action, or in the same commit.** A row that lives only in `tmp/` does not satisfy C-5. - **P3. Transfer word for word.** The next session that can write `.github/` copies each row unchanged into all three logs (`.github/agents`, `.claude/agents`, `.goose/recipes`). It then appends a separate `@security` row that reviews the transferred one,"
-],"source_hash":"01bbad1933dce20f9168e4c6d552e2579112a37d7a642e872c118587ffc0755e","source_mtime":1797466845.0217192,"vector_norm_sq":849.8540885149008}
+],"source_hash":"01bbad1933dce20f9168e4c6d552e2579112a37d7a642e872c118587ffc0755e","source_mtime":1794335417.6366034,"vector_norm_sq":849.8540885149008}
 ],
 "postings":{
 "changelog":[{"doc_id":0,"tf":5},{"doc_id":3,"tf":2}],
@@ -1529,8 +1529,6 @@
 "mcp__agentteams_runner__write_file":[{"doc_id":6,"tf":3}],
 "mcp__agentteams_runner__read_file_hashed":[{"doc_id":6,"tf":3}],
 "mcp__agentteams_runner__run_command":[{"doc_id":6,"tf":1}],
-"developer":[{"doc_id":6,"tf":1}],
-"analyze":[{"doc_id":6,"tf":1}],
 "reach":[{"doc_id":6,"tf":1}],
 "carry":[{"doc_id":6,"tf":1}],
 "skills":[{"doc_id":6,"tf":1}],
@@ -1660,6 +1658,6 @@
 "around":[{"doc_id":9,"tf":1}],
 "clearances":[{"doc_id":9,"tf":1}]
 },
-"avgdl":673.1,
+"avgdl":672.9,
 "N":10
 }

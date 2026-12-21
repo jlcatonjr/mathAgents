@@ -13,6 +13,48 @@ versioned here; a result's status is its G-KERNEL report.
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-20
+
+### release notes
+
+`v1.5.0` is the first release of the 1.5 line, tagged on `release/1.5` (cut from `main` at `b8dcdc1`). The release:
+- moves `toolchain.lock` to the verified signed releases `agentteams v1.7.4` (tag object `b06d969d`, peeled commit
+  `c91554f0`) and `researchteam v1.7.3` (tag object `d38a0ecf`, peeled commit `46f70852`), verified against
+  `~/.config/agentteams/allowed_signers` under the operator-signed first-party toolchain group (sequence 5);
+- syncs Layer-2 managed files from `researchteam v1.7.3` (including updated `scripts/survey/` tooling,
+  `scripts/survey/survey_new.py`, `scripts/survey/survey_ci.py`, `scripts/term-index-core/PINNED.json` at `v1.7.4`,
+  `scripts/claude_researchteam_bridge.sh`, `CLAUDE.md`, and protocol documentation);
+- aligns all six agent surfaces (`.github/agents`, `.claude/agents`, `.goose/recipes`, `.codex/agents`,
+  `.agents/agents`, `.grok/agents`) to `agentteams 1.7.4` (`c91554f0`), preserving the `main` surface fixes from
+  PRs #66–#69 (bespoke domain agent postures, read-only Goose `team-builder`, Antigravity and Grok surfaces) and
+  removing a duplicate `governed_workspace_term` fence in `AGENTS.md`.
+
+**To pin this release:** verify the tag against `~/.config/agentteams/allowed_signers`, then pin the commit it points
+to (its peeled commit), never a branch.
+
+### Added
+- `scripts/survey/survey_new.py` and `scripts/survey/survey_ci.py` from `researchteam v1.7.3`.
+- `references/local-ci-protocol.reference.md` across agent surfaces from `agentteams v1.7.4`.
+
+### Changed
+- Pinned `toolchain.lock` to `researchteam v1.7.3` (`46f70852`) and `agentteams v1.7.4` (`c91554f0`).
+- Synced Layer-2 managed files from `researchteam v1.7.3` (`46f70852`) and updated `scripts/term-index-core/PINNED.json`
+  to `agentteams v1.7.4` (`c91554f0`).
+- Updated all six agent surfaces (`copilot-vscode`, `claude`, `goose`, `codex`, `antigravity`, `grok`) to
+  `agentteams 1.7.4` (`c91554f0`).
+- Removed duplicate `governed_workspace_term` fence in `AGENTS.md`.
+
+**Toolchain:** agentteams `v1.7.4` at `c91554f0` · researchteam `v1.7.3` at `46f70852` · Lean `leanprover/lean4:v4.34.1` · Mathlib `d13f23b`.
+
+## [1.4.0] — 2026-12-10
+
+### release notes
+
+`v1.4.0` was tagged on `release/1.4` (`9b56837`, forward-merged into `main` in #66), pinning `researchteam v1.4.2`
+(`a55767b1`) and `agentteams v1.4.5` (`5c2d1ac7`) and re-rendering agent references for the 1.4 waterfall.
+
+**Toolchain:** agentteams `v1.4.5` at `5c2d1ac7` · researchteam `v1.4.2` at `a55767b1` · Lean `leanprover/lean4:v4.34.1` · Mathlib `d13f23b`.
+
 ## [1.3.0] — 2026-11-26
 
 ### release notes
@@ -502,7 +544,9 @@ mathagents freezes at 1.0.0 on agentteams 1.0 final (decision D43). v0.2.7 is th
 
 **Toolchain:** agentteams 1.0.0rc7 (commit not recorded) · Lean `v4.34.1` · Mathlib `d13f23b`.
 
-[Unreleased]: https://github.com/jlcatonjr/mathAgents/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/jlcatonjr/mathAgents/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/jlcatonjr/mathAgents/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/jlcatonjr/mathAgents/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jlcatonjr/mathAgents/compare/v1.3.0-rc.1...v1.3.0
 [1.3.0rc1]: https://github.com/jlcatonjr/mathAgents/compare/v1.2.0...v1.3.0-rc.1
 [1.2.0]: https://github.com/jlcatonjr/mathAgents/compare/v1.2.0-rc.1...v1.2.0
