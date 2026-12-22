@@ -157,3 +157,6 @@ _site/
 # agentteams canonical hub machine-local paths (OPSEC)
 .agentteams/canonical/team.cai.json
 .agentteams/canonical/sync-baselines/
+
+# Machine-local Copilot coord hook (embeds local .venv python path; S-8)
+.github/hooks/agentteams-coord.json

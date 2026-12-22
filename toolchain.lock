@@ -19,9 +19,9 @@
 # Release-locked (the .tag= lines): researchteam's managed scripts/agentteams_autosync_gate.sh follows the locked tags'
 # release line, verified, and never rewrites this file to main. The schedule resumes only by its own PR and the
 # operator's signed Rule 11 row (docs/release-policy.md §4).
-# researchteam tag v1.7.3 (tag object d38a0ecf, signed SHA256:IPdnLwlF…, verified 2026-12-20)
-researchteam=jlcatonjr/researchteam@46f70852efef5accfdacb7ea7077e258ec949d27
-researchteam.tag=v1.7.3
-# agentteams tag v1.7.4 (tag object b06d969d, signed SHA256:IPdnLwlF…, verified 2026-12-20)
-agentteams=jlcatonjr/agentteams@c91554f0938e2a747f5d3ee67d509080f5893f29
-agentteams.tag=v1.7.4
+# researchteam tag v1.7.4 (tag object eb5cc592, signed SHA256:IPdnLwlF…, verified 2026-12-21)
+researchteam=jlcatonjr/researchteam@ef3448d4e5c7476ea0bc2bcf34520b015654af4e
+researchteam.tag=v1.7.4
+# agentteams tag v1.7.7 (tag object d2ffb613, signed SHA256:IPdnLwlF…, verified 2026-12-21)
+agentteams=jlcatonjr/agentteams@d56f4faa490ce73f02fb3afa1ac1582a580a5bf3
+agentteams.tag=v1.7.7

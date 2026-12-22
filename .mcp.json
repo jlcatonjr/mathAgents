@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "agentteams-coord": {
+      "command": "agentteams",
+      "args": [
+        "--serve-mcp",
+        "coord",
+        "--project",
+        "."
+      ],
+      "env": {
+        "AGENTTEAMS_COORD_TEAM": "mathagents"
+      }
+    }
+  }
+}

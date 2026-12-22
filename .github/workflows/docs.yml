@@ -34,6 +34,7 @@ on:
       - "lean/MathAgentsWIP/**"
       - "scripts/build_api_site.py"
       - "scripts/check_api_doc_parity.py"
+      - "scripts/check_explorer_feature_sync.py"
       - "scripts/dossier_structure.py"
       - "references/preferences.toml"
       - "scripts/proof_integrity.py"
@@ -62,6 +63,7 @@ on:
       - "lean/MathAgentsWIP/**"
       - "scripts/build_api_site.py"
       - "scripts/check_api_doc_parity.py"
+      - "scripts/check_explorer_feature_sync.py"
       - "scripts/dossier_structure.py"
       - "references/preferences.toml"
       - "scripts/proof_integrity.py"
@@ -72,6 +74,8 @@ on:
       - "pyproject.toml"
       - ".github/ci/requirements-docs.txt"
       - ".github/workflows/docs.yml"
+  release:
+    types: [published]
   schedule:
     - cron: "0 6 * * 2"   # weekly, so the explorer's data is rebuilt even when no listed path changed
   workflow_dispatch: {}
@@ -98,6 +102,8 @@ jobs:
         run: python -m pip install --require-hashes --no-deps -r .github/ci/requirements-docs.txt
       - name: Site tests (nav, coverage, explorer sinks, pins)
         run: python -m pytest -q tests/test_api_site.py
+      - name: Major-feature tab registry gate (P3)
+        run: python scripts/check_explorer_feature_sync.py --check
       - name: Generate the API and CLI references and the explorer data
         run: python scripts/build_api_site.py
       - name: Build (strict)

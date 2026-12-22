@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "package_dir": "mathagents",
+  "explorer_entry": "docs_src/explorer/index.html",
+  "tabs": [
+    {
+      "id": "api",
+      "label": "API",
+      "modules": [
+        "mathagents.cli",
+        "mathagents.config",
+        "mathagents.errors",
+        "mathagents.machine",
+        "mathagents.preferences",
+        "mathagents.results"
+      ],
+      "cli_groups": [
+        "status",
+        "gates",
+        "dossiers",
+        "preferences",
+        "bump",
+        "init"
+      ],
+      "promoted_release": "v1.0.0"
+    },
+    {
+      "id": "library",
+      "label": "Proof library",
+      "modules": [
+        "mathagents.dossiers",
+        "mathagents.evidence",
+        "mathagents.fidelity",
+        "mathagents.kernel",
+        "mathagents.name_index",
+        "mathagents.snapshot"
+      ],
+      "cli_groups": [
+        "dossiers",
+        "kernel",
+        "fidelity",
+        "snapshot"
+      ],
+      "promoted_release": "v1.0.0"
+    },
+    {
+      "id": "pipeline",
+      "label": "Pipeline & registries",
+      "modules": [
+        "mathagents.axioms",
+        "mathagents.bindings",
+        "mathagents.blueprint",
+        "mathagents.counterexamples",
+        "mathagents.gates",
+        "mathagents.registries"
+      ],
+      "cli_groups": [
+        "gates",
+        "axioms",
+        "counterexamples",
+        "registries"
+      ],
+      "promoted_release": "v1.0.0"
+    }
+  ],
+  "integrated_features": [
+    {
+      "feature": "agentteams-coord-bus",
+      "integrated_in_tab": "pipeline",
+      "modules": [
+        "mathagents.config"
+      ]
+    }
+  ]
+}
