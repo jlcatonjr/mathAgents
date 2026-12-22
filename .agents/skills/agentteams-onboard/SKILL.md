@@ -1,6 +1,6 @@
 ---
 name: agentteams-onboard
-description: Guided onboarding and configuration wizard for agentteams. Walks the user through Quick Setup (recommended defaults, including default-on automated message bus) or the 6-group Full Guided Walkthrough using agentteams --list-features --json.
+description: "Guided onboarding and configuration wizard for agentteams. Walks the user through Quick Setup (recommended defaults, including default-on automated message bus) or the 6-group Full Guided Walkthrough using agentteams --list-features --json."
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
@@ -31,7 +31,3 @@ Use this skill whenever the user asks to install, initialize, configure, or onbo
    - Present the Host Readiness Summary (PQ keyring, `com.agentteams.coord-daemon` plist, `team-projects.json`, optional `authorized-managers.txt`), plus any explicit `--execute` daemon reload commands.
    - Verify with `agentteams --description .agentteams/brief.json --project . --post-audit --security-offline` and `python3 -m agentteams._coord_postprod_validate`.
 <!-- AGENTTEAMS:END content -->
-
-## Project-Specific Notes
-
-> ⚙️ **USER-EDITABLE** — project-specific rules, overrides, and extensions for this agent. This section lies outside every `AGENTTEAMS` fence and is preserved verbatim across `agentteams --update --merge`.
