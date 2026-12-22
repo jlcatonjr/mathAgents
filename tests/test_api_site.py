@@ -249,7 +249,8 @@ def test_docs_workflow_is_pinned_hash_locked_and_deploys_only_when_public():
     assert "--require-hashes" in wf and "secrets." not in wf
     parsed = yaml.safe_load(wf)
     triggers = parsed.get("on", parsed.get(True))  # PyYAML reads the bare key `on` as True
-    assert set(triggers) == {"pull_request", "push", "schedule", "workflow_dispatch"}, triggers
+    assert set(triggers) == {"pull_request", "push", "release", "schedule", "workflow_dispatch"}, triggers
+    assert triggers["release"] == {"types": ["published"]}
     assert parsed["permissions"] == {"contents": "read"}
     deploy = parsed["jobs"]["deploy"]
     assert "!github.event.repository.private" in deploy["if"] and "refs/heads/main" in deploy["if"]

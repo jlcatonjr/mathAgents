@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.7.4",
+  "agentteams_version": "1.7.7",
   "agentteams_source": {
     "kind": "vcs-pin",
-    "commit": "c91554f0938e2a747f5d3ee67d509080f5893f29",
+    "commit": "d56f4faa490ce73f02fb3afa1ac1582a580a5bf3",
     "branch": null,
     "dirty": false,
     "on_remote": null
   },
-  "generated_at": "2026-12-21T05:00:13.328725+00:00",
+  "generated_at": "2026-12-22T03:17:48.538065+00:00",
   "project_name": "mathAgents",
   "framework": "claude",
   "project_type": "research",
@@ -36,11 +36,11 @@
     "evaluation"
   ],
   "files_written": [
-    ".claude/agents/references/local-ci-protocol.reference.md"
+    ".claude/skills/agentteams-onboard/SKILL.md"
   ],
   "manual_required": 0,
   "template_hashes": {
-    "universal/orchestrator.template.md": "097232960a19730d",
+    "universal/orchestrator.template.md": "b38f2ad17b1bf726",
     "universal/navigator.template.md": "6c9bb249108d693a",
     "universal/security.template.md": "3412bc3bfaee1a19",
     "universal/code-hygiene.template.md": "d0aec8bc4ecdddf6",
@@ -76,7 +76,7 @@
     "universal/security-linux-hardening.reference.template.md": "4845cf83b84615f4",
     "universal/security-macos-hardening.reference.template.md": "78fd2835ec2d8869",
     "universal/security-windows-hardening.reference.template.md": "5885668f48e4c295",
-    "universal/orchestrator-workflows.reference.template.md": "8e10bc7ed91db9bf",
+    "universal/orchestrator-workflows.reference.template.md": "b12a29a9bfccb1d9",
     "universal/security-rules-detail.reference.template.md": "435eb6ce7f20b2f1",
     "universal/security-infrastructure-layers.reference.template.md": "a8c241fdfac16f2b",
     "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
@@ -662,39 +662,33 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "358c5f356a921174",
+  "manifest_fingerprint": "283dcef75688553e",
   "fingerprint_algo_version": 2,
   "file_hashes": {
-    "references/local-ci-protocol.reference.md": "648c47237708fa95",
-    "references/security-vulnerability-watch.reference.md": "3f94d006467a7dc1",
-    "references/security-vulnerability-watch.json": "ac38c457d0b56146",
-    "references/orchestrator-workflows.reference.md": "81d7c38a3b6ca748",
-    "references/framework-watch.reference.md": "85148b7da2174068",
-    "references/adjacent-repos.md": "19e3e3eef170ec9a",
-    "references/cross-agent-coordination.reference.md": "a98b5001d7a177e8",
-    "references/branch-lifecycle.reference.md": "633e8a1487bf8822",
-    "references/sandbox-handoff.reference.md": "ac4b43e970c0efc8",
-    "references/retrospective-remediation.reference.md": "0636cba3a65e338e",
-    "../CLAUDE.md": "ced6f8e344a498ea",
-    "orchestrator.md": "0e19bd4afd5934fe",
-    "security.md": "c0e0ebd60d2002eb",
-    "agent-updater.md": "42621c32e3ef6432",
-    "repo-liaison.md": "6dc372c3a12d52f2",
-    "post-production-auditor.md": "e6846ea5cea55254",
-    "pr-manager.md": "9c64356a3b710f15",
-    "../settings.coord-inbox.example.json": "d8455ef536dcc1a4",
+    "../skills/agentteams-onboard/SKILL.md": "aa7ee71250194f74",
+    "references/security-vulnerability-watch.json": "4d1167659cca3293",
+    "references/orchestrator-workflows.reference.md": "e2aa3a619623d226",
+    "references/framework-watch.reference.md": "10ef1fd99c7cfd97",
+    "orchestrator.md": "28904279105ea5c9",
     "../skills/tool-lean-4/SKILL.md": "fd8886ab95d67ed2",
     "../skills/tool-mathlib/SKILL.md": "56f4835c4f7f93b5",
+    "references/security-vulnerability-watch.reference.md": "54f9b7e9187b248a",
+    "references/adjacent-repos.md": "19e3e3eef170ec9a",
+    "references/cross-agent-coordination.reference.md": "a98b5001d7a177e8",
     "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
     "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
+    "../CLAUDE.md": "ced6f8e344a498ea",
     "references/integration-branch.reference.md": "e7c4b2a90db5c459",
     "navigator.md": "748772aeac5882c2",
+    "security.md": "c0e0ebd60d2002eb",
     "code-hygiene.md": "a5af39dec3bdc761",
     "adversarial.md": "0bb7bc0045989511",
     "conflict-auditor.md": "c2fa230487f1bb02",
     "conflict-resolution.md": "2e2364436d202916",
     "cleanup.md": "7d3118547385b261",
+    "agent-updater.md": "42621c32e3ef6432",
     "agent-refactor.md": "7a4eeab86f8d98dc",
+    "repo-liaison.md": "6dc372c3a12d52f2",
     "git-operations.md": "c8ab492ba203c8e0",
     "work-summarizer.md": "eaa2c6f5880a5e7e",
     "primary-producer.md": "eb0a047f43e6ee78",
@@ -705,8 +699,10 @@
     "reference-manager.md": "1e15501a3957d65e",
     "output-compiler.md": "613b1b9b50459df2",
     "visual-designer.md": "9aa8a1b9e82cd66e",
+    "post-production-auditor.md": "e6846ea5cea55254",
     "retrieval-integrator.md": "6d57f008c9e7be9a",
     "research-analyst.md": "db72b2b4fd5d990b",
+    "pr-manager.md": "9c64356a3b710f15",
     "devops-bloat.md": "719730783bd685ba",
     "references/github-workflows-merge.reference.md": "bc86aa03e692f2fe",
     "references/work-summary-spec.reference.md": "96232231a1f7c6be",
@@ -714,6 +710,7 @@
     "references/work-summary-backfill.reference.md": "9af5942d044c0d29",
     "references/parallelization.reference.md": "64bb176fc4d2e99f",
     "references/instruction-authority.reference.md": "ffa699495e6eaded",
+    "references/retrospective-remediation.reference.md": "0636cba3a65e338e",
     "references/cli-tool-discovery.reference.md": "f99ce2cdb1f915e2",
     "references/skill-generation.reference.md": "8f3627914a67db2e",
     "references/external-retrieval-quality-gate.reference.md": "fbe8d3f594613687",
@@ -730,46 +727,15 @@
     "references/pipeline-graph.md": "662997c4f9bf7a4e"
   },
   "front_matter_baseline": {
+    "../skills/agentteams-onboard/SKILL.md": {
+      "name": "agentteams-onboard",
+      "description": "Guided onboarding and configuration wizard for agentteams. Walks the user through Quick Setup (recommended defaults, including default-on automated message bus) or the 6-group Full Guided Walkthrough using agentteams --list-features --json."
+    },
     "orchestrator.md": {
       "name": "Orchestrator \u2014 mathAgents",
       "description": "\"Coordinates all agent operations for mathAgents: routes work to domain agents, enforces constitutional rules, and closes every multi-file session with a consistency check.\"",
       "tools": "Read, Edit, Write, Grep, Glob, Bash, TodoWrite, Task",
       "model": "claude-fable-5-2",
-      "effort": "medium"
-    },
-    "security.md": {
-      "name": "Security \u2014 mathAgents",
-      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
-      "tools": "Read, Grep, Glob",
-      "model": "opus",
-      "effort": "medium"
-    },
-    "agent-updater.md": {
-      "name": "Agent Updater \u2014 mathAgents",
-      "description": "\"Synchronizes agent documentation after project structure, deliverable, or reference changes in mathAgents\"",
-      "tools": "Read, Grep, Glob",
-      "model": "opus",
-      "effort": "medium"
-    },
-    "repo-liaison.md": {
-      "name": "Repo Liaison \u2014 mathAgents",
-      "description": "\"Tracks agent documentation in repositories adjacent to mathAgents, communicates cross-repository impacts, maintains the adjacent-repos registry, and coordinates between orchestrators when this project's activity affects neighboring agent infrastructures.\"",
-      "tools": "Read, Grep, Glob",
-      "model": "opus",
-      "effort": "medium"
-    },
-    "post-production-auditor.md": {
-      "name": "Post-Production Auditor \u2014 mathAgents",
-      "description": "\"Outcome-verification specialist for mathAgents: validates claimed completed work against source-of-truth state using risk-tiered sampling and evidence-backed verdicts\"",
-      "tools": "Read, Grep, Glob",
-      "model": "opus",
-      "effort": "medium"
-    },
-    "pr-manager.md": {
-      "name": "PR Manager \u2014 mathAgents",
-      "description": "\"Coordinates the GitHub pull-request lifecycle in mathAgents: opening PRs, reviewer and assignee wiring, labels, and the end-of-task disposition prompt. Delegates raw git operations to @git-operations and never merges.\"",
-      "tools": "Read, Grep, Glob",
-      "model": "opus",
       "effort": "medium"
     },
     "../skills/tool-lean-4/SKILL.md": {
@@ -783,6 +749,13 @@
     "navigator.md": {
       "name": "Navigator \u2014 mathAgents",
       "description": "\"Repository structure navigation, project map maintenance, file location lookups, and dependency queries for mathAgents\"",
+      "tools": "Read, Grep, Glob",
+      "model": "opus",
+      "effort": "medium"
+    },
+    "security.md": {
+      "name": "Security \u2014 mathAgents",
+      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
       "tools": "Read, Grep, Glob",
       "model": "opus",
       "effort": "medium"
@@ -822,9 +795,23 @@
       "model": "opus",
       "effort": "medium"
     },
+    "agent-updater.md": {
+      "name": "Agent Updater \u2014 mathAgents",
+      "description": "\"Synchronizes agent documentation after project structure, deliverable, or reference changes in mathAgents\"",
+      "tools": "Read, Grep, Glob",
+      "model": "opus",
+      "effort": "medium"
+    },
     "agent-refactor.md": {
       "name": "Agent Refactor \u2014 mathAgents",
       "description": "\"Extracts shared data to reference files and enforces spec compliance across all agent documentation in mathAgents\"",
+      "tools": "Read, Grep, Glob",
+      "model": "opus",
+      "effort": "medium"
+    },
+    "repo-liaison.md": {
+      "name": "Repo Liaison \u2014 mathAgents",
+      "description": "\"Tracks agent documentation in repositories adjacent to mathAgents, communicates cross-repository impacts, maintains the adjacent-repos registry, and coordinates between orchestrators when this project's activity affects neighboring agent infrastructures.\"",
       "tools": "Read, Grep, Glob",
       "model": "opus",
       "effort": "medium"
@@ -899,6 +886,13 @@
       "model": "opus",
       "effort": "medium"
     },
+    "post-production-auditor.md": {
+      "name": "Post-Production Auditor \u2014 mathAgents",
+      "description": "\"Outcome-verification specialist for mathAgents: validates claimed completed work against source-of-truth state using risk-tiered sampling and evidence-backed verdicts\"",
+      "tools": "Read, Grep, Glob",
+      "model": "opus",
+      "effort": "medium"
+    },
     "retrieval-integrator.md": {
       "name": "Retrieval Integrator \u2014 mathAgents",
       "description": "\"Validates retrieval integration contracts in mathAgents \u2014 query entrypoints, maintenance entrypoints, trigger channels, and freshness obligations\"",
@@ -909,6 +903,13 @@
     "research-analyst.md": {
       "name": "Research Analyst \u2014 mathAgents",
       "description": "\"Orchestrates the optional agentteams[research] runtime library in mathAgents \u2014 web search, reputable-source rating, and dual-lens claim verification\"",
+      "tools": "Read, Grep, Glob",
+      "model": "opus",
+      "effort": "medium"
+    },
+    "pr-manager.md": {
+      "name": "PR Manager \u2014 mathAgents",
+      "description": "\"Coordinates the GitHub pull-request lifecycle in mathAgents: opening PRs, reviewer and assignee wiring, labels, and the end-of-task disposition prompt. Delegates raw git operations to @git-operations and never merges.\"",
       "tools": "Read, Grep, Glob",
       "model": "opus",
       "effort": "medium"
@@ -971,20 +972,38 @@
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
-    "references/local-ci-protocol.reference.md": {
-      "local_ci_protocol": "a7a5aeff656e860d863a9c3b3a9d74ff29a7a792098007c5e68e65cb44173232"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "82d1a658fefa55f8d6d8d0e3195277d93729583b89c4343ad4d38db2ffbc6723",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    "../skills/agentteams-onboard/SKILL.md": {
+      "content": "9218e498f36463630b27f209e68959a05d1bb0fe48c85aa9a9b52f1c04a97d25"
     },
     "references/orchestrator-workflows.reference.md": {
-      "workflow_procedures": "0ee4069232f1eb01b8d550910bd64b79f9fe1079fac60e9bef0c91a856fbf34e"
+      "workflow_procedures": "a1aff25c2da10b3d362964d991df4c9bd4853a89876d74d9e68bb8c84893866d"
     },
     "references/framework-watch.reference.md": {
-      "framework_data": "4097870494e13e46d4bc46e669989d0cf3af8dbc360947938559bd300e9507fb",
+      "framework_data": "d8adf97a1f6c73652f75d6cc890199b2455415b771f596250ef286767a899b77",
       "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
       "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "orchestrator.md": {
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "f62fc5859a42130d9eb619a34d174e078b8793e94e866cf9ffdb055442310310",
+      "routing_table_rows": "6013b6994f104cda4f555ab7d50ddec9058479b95af7aa858a0f0e564a1bf6d4",
+      "update_compatibility_source_pack": "23f951e47e106be6118308507d377c4f4e0537c060436dafdfe24d80faa1122e",
+      "available_workflows": "b9b3cad0e420e52359877afc6f0cc134c1b79976f4263c92da32f01248bc6595",
+      "write_policy": "1e245edb02f88d308dcf2e0968630e6951e399103b8bbcc7a80f969b0762e94d"
+    },
+    "../skills/tool-lean-4/SKILL.md": {
+      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
+      "tool_api_surface": "2caea1b389b6c6ec5592390f7d6a50df62d8dac4b5631f29eb4e74dbee7ecf0b",
+      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
+    },
+    "../skills/tool-mathlib/SKILL.md": {
+      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
+      "tool_api_surface": "99fd76ffc056641631f675ad38333f6b005f3fa7b250e099e9aa156fc32ba8cd",
+      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "6199903cffc925b6b8320927a10e7752968e06b15597d4a10453e41bfd9d0903",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
     },
     "references/adjacent-repos.md": {
       "registry_header": "70f83686bb45ae0e4776b6998e71faf2da065465bd9c355cf57f10a075036d27",
@@ -995,14 +1014,11 @@
       "bounded_listeners_security": "6a9d7a9ed42b9ae0f9bf2829ddd8c1a65372e331cc5e29d06f7a53f1b8eef922",
       "project_coordination_notes": "82ac27534346b181e8ea41a8abf038f44cef05625d7d51c05f6224ba39934f61"
     },
-    "references/branch-lifecycle.reference.md": {
-      "branch_lifecycle": "f2d446866cd12674c4e6a715d28b15f84db37d9f6986945fd2c348f02207982d"
+    "references/retrieval-integration.reference.md": {
+      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
     },
-    "references/sandbox-handoff.reference.md": {
-      "sandbox_handoff": "336937c9f76dd4b23b75231a4af1b2dd5310d0f126da763533e5bb774e649de6"
-    },
-    "references/retrospective-remediation.reference.md": {
-      "content": "0636cba3a65e338e14b8d0c3faac68c7f2a47b1baf5a921c4b50d329a6b381a7"
+    "references/retrieval-trigger-contract.reference.md": {
+      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
     },
     "../CLAUDE.md": {
       "project_overview": "2e5d490c645705421ee3c2b6bb6c24ce6e852a879d1b7b0b298c9f69771d8442",
@@ -1020,13 +1036,12 @@
       "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
       "write_policy": "0baf736c166d97cd042e76c7fa009b1ce45e4f06435fc2ebfb141332fca3e0cf"
     },
-    "orchestrator.md": {
-      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
-      "authority_hierarchy": "f62fc5859a42130d9eb619a34d174e078b8793e94e866cf9ffdb055442310310",
-      "routing_table_rows": "6013b6994f104cda4f555ab7d50ddec9058479b95af7aa858a0f0e564a1bf6d4",
-      "update_compatibility_source_pack": "23f951e47e106be6118308507d377c4f4e0537c060436dafdfe24d80faa1122e",
-      "available_workflows": "ed2bda8d74135420eeb799f09f8d2b882dac9a3811576dd152013cdda58572bf",
-      "write_policy": "1e245edb02f88d308dcf2e0968630e6951e399103b8bbcc7a80f969b0762e94d"
+    "navigator.md": {
+      "invariant_core": "f619832cc2eea36baf16fe36b01bf3e2f0d7b2f5793397e1013ff73f1344ff4c",
+      "workstream_source_map": "17c14e9a0096a09da4e5a39b686c5d9c98a293e74f6e5d276419e0977fc09d81",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41",
+      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
     },
     "security.md": {
       "security_authority": "65c01769e1409ffda7d241cba6c2e26a321191c0418ddd4a6e64b49457fa6d63",
@@ -1034,48 +1049,6 @@
       "security_rules_invariant": "687fa4263cf06a60440390e5c46bdd7d33b903e7ca4d13c283a351ac85f2d2ba",
       "threat_intelligence": "4e82402bb890b0543099c68a12c1065863cd29b929323182cab49a4e38bded9e",
       "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
-      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
-    },
-    "agent-updater.md": {
-      "content": "ff95e5a7345515c650a738bc3c02d228bcb5e377a66b4bc79701ce667a9f3322"
-    },
-    "repo-liaison.md": {
-      "purpose": "2696b1718abd662780eeb1a284bb915b38ca8b3b0abb9192a5e52b19359ad3e8",
-      "invariant_core": "661d62465a1bd8c2fcca448737f547981575445052994213fd585a6d866543d6",
-      "protocols": "4989a6616cecff67f93b6ce28d7787d5c0d3dffd9cbabc5c594aa171bd51378e",
-      "output_format": "8410710a5a827f0725223fc581007cb419b7a9321823d4d674a31c25f67d1639",
-      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
-    },
-    "post-production-auditor.md": {
-      "content": "f310e66e4b824fb4c815891ecedc0d40fee24775c10541fc00a540924e0e85ee"
-    },
-    "pr-manager.md": {
-      "invariant_core": "1e0e4ee8ccf278a7ba91f37c0f091175bbda8596df5f902b31b0c643433a53ea",
-      "github_access": "69c970dd6f2b98fffa0d5b7a37f071b3314ab0f5f291e9a8e45adef86113d640",
-      "disposition_prompt": "2ce3db180466c418f049e61ea8cf9520c4fd80541360c7a121e22b348c92991b",
-      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
-    },
-    "../skills/tool-lean-4/SKILL.md": {
-      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
-      "tool_api_surface": "2caea1b389b6c6ec5592390f7d6a50df62d8dac4b5631f29eb4e74dbee7ecf0b",
-      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
-    },
-    "../skills/tool-mathlib/SKILL.md": {
-      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
-      "tool_api_surface": "99fd76ffc056641631f675ad38333f6b005f3fa7b250e099e9aa156fc32ba8cd",
-      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
-    },
-    "references/retrieval-integration.reference.md": {
-      "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"
-    },
-    "references/retrieval-trigger-contract.reference.md": {
-      "content": "0ee12734f686939b38b5b6b9f0dcc7ec6cc44d09e33d943a54a84f1470dcfaef"
-    },
-    "navigator.md": {
-      "invariant_core": "f619832cc2eea36baf16fe36b01bf3e2f0d7b2f5793397e1013ff73f1344ff4c",
-      "workstream_source_map": "17c14e9a0096a09da4e5a39b686c5d9c98a293e74f6e5d276419e0977fc09d81",
-      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
-      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41",
       "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
     },
     "code-hygiene.md": {
@@ -1107,8 +1080,18 @@
     "cleanup.md": {
       "content": "2e9bb90e34966014222850d7acf524d7ab3bfae47f843dff38b6bba797e63ce5"
     },
+    "agent-updater.md": {
+      "content": "ff95e5a7345515c650a738bc3c02d228bcb5e377a66b4bc79701ce667a9f3322"
+    },
     "agent-refactor.md": {
       "content": "19ff8643675d6020c2719f5f92619e48a1bd11e77276eba3e22e3ccc5771ef08"
+    },
+    "repo-liaison.md": {
+      "purpose": "2696b1718abd662780eeb1a284bb915b38ca8b3b0abb9192a5e52b19359ad3e8",
+      "invariant_core": "661d62465a1bd8c2fcca448737f547981575445052994213fd585a6d866543d6",
+      "protocols": "4989a6616cecff67f93b6ce28d7787d5c0d3dffd9cbabc5c594aa171bd51378e",
+      "output_format": "8410710a5a827f0725223fc581007cb419b7a9321823d4d674a31c25f67d1639",
+      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
     },
     "git-operations.md": {
       "content": "5794615a9104a69ca118e8488884ab85b23ccf991bacab8f59c9985d6d4a9556"
@@ -1153,6 +1136,9 @@
     "visual-designer.md": {
       "content": "ccfc2a0b786fbafddd018a1ecf9a911ba2c11e15e41aa46b8507ea2a78b369ba"
     },
+    "post-production-auditor.md": {
+      "content": "f310e66e4b824fb4c815891ecedc0d40fee24775c10541fc00a540924e0e85ee"
+    },
     "retrieval-integrator.md": {
       "invariant_core": "c6e2ebd81a8bf4709f2e941bc865ef0e063a86a8c87d85e9eee3ae26db803205",
       "memory_index_consultation": "d2b225360709018676d13dd25afa66da1b2047759b7a5b97c29c66e8b9c6b23e",
@@ -1169,6 +1155,12 @@
       "external_retrieval_quality_gate": "77f54ec03535c1bc9ce99cc3090889913fa3441c6261c7df3d9562288aed1ef6",
       "output_format": "f751fcb4fa4f36501bc3ec3bba179f2483438521a4bb529a6e3ef7a1e73fe218",
       "external_retrieval_quality_gate_output": "5b130293ed8b3531d99ad4e53bf2ec6d9cddcba11cc28df28e962a185e16c04a",
+      "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
+    },
+    "pr-manager.md": {
+      "invariant_core": "1e0e4ee8ccf278a7ba91f37c0f091175bbda8596df5f902b31b0c643433a53ea",
+      "github_access": "69c970dd6f2b98fffa0d5b7a37f071b3314ab0f5f291e9a8e45adef86113d640",
+      "disposition_prompt": "2ce3db180466c418f049e61ea8cf9520c4fd80541360c7a121e22b348c92991b",
       "write_policy": "344c071911ca18e2356c63a9033470a088301fb946a9e955e4463a0348f6bb83"
     },
     "devops-bloat.md": {
@@ -1194,6 +1186,9 @@
     },
     "references/instruction-authority.reference.md": {
       "content": "ffa699495e6eaded2c3d48249facbe022360a2119f49f5686e516f6c74ed1029"
+    },
+    "references/retrospective-remediation.reference.md": {
+      "content": "0636cba3a65e338e14b8d0c3faac68c7f2a47b1baf5a921c4b50d329a6b381a7"
     },
     "references/cli-tool-discovery.reference.md": {
       "content": "f99ce2cdb1f915e2c90323b35545c3d9fde4c1d265fb0107635f5228e4605df7"
@@ -1381,7 +1376,7 @@
       "authority_hierarchy": "f62fc5859a42130d9eb619a34d174e078b8793e94e866cf9ffdb055442310310",
       "routing_table_rows": "6013b6994f104cda4f555ab7d50ddec9058479b95af7aa858a0f0e564a1bf6d4",
       "update_compatibility_source_pack": "23f951e47e106be6118308507d377c4f4e0537c060436dafdfe24d80faa1122e",
-      "available_workflows": "ed2bda8d74135420eeb799f09f8d2b882dac9a3811576dd152013cdda58572bf",
+      "available_workflows": "b9b3cad0e420e52359877afc6f0cc134c1b79976f4263c92da32f01248bc6595",
       "write_policy": "1e245edb02f88d308dcf2e0968630e6951e399103b8bbcc7a80f969b0762e94d"
     },
     ".claude/agents/output-compiler.md": {
