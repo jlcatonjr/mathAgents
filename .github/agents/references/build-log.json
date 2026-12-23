@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.7.8",
+  "agentteams_version": "1.7.9",
   "agentteams_source": {
     "kind": "vcs-pin",
-    "commit": "7f56fe62a336d37a90b71c03958a9d3debfd75c2",
+    "commit": "41dbfa6947881d3d6dc6fb463c0c08766cb50ef8",
     "branch": null,
     "dirty": false,
     "on_remote": null
   },
-  "generated_at": "2026-12-22T14:53:50.126029+00:00",
+  "generated_at": "2026-12-23T17:51:22.267510+00:00",
   "project_name": "mathAgents",
   "framework": "copilot-vscode",
   "project_type": "research",
@@ -38,7 +38,7 @@
   "files_written": [],
   "manual_required": 0,
   "template_hashes": {
-    "universal/orchestrator.template.md": "9726716ebf5adca8",
+    "universal/orchestrator.template.md": "d9082c263b921653",
     "universal/navigator.template.md": "6c9bb249108d693a",
     "universal/security.template.md": "3412bc3bfaee1a19",
     "universal/code-hygiene.template.md": "d0aec8bc4ecdddf6",
@@ -74,14 +74,14 @@
     "universal/security-linux-hardening.reference.template.md": "4845cf83b84615f4",
     "universal/security-macos-hardening.reference.template.md": "78fd2835ec2d8869",
     "universal/security-windows-hardening.reference.template.md": "5885668f48e4c295",
-    "universal/orchestrator-workflows.reference.template.md": "b12a29a9bfccb1d9",
+    "universal/orchestrator-workflows.reference.template.md": "3b9f7c587a51e4dd",
     "universal/security-rules-detail.reference.template.md": "435eb6ce7f20b2f1",
     "universal/security-infrastructure-layers.reference.template.md": "a8c241fdfac16f2b",
     "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
     "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
     "universal/adjacent-repos.reference.template.md": "81744b71ebe8057a",
     "universal/cross-agent-coordination.reference.template.md": "c0994703e37f0339",
-    "universal/handoff-request.template.md": "abb7061efa305640",
+    "universal/handoff-request.template.md": "319cc31b4314f747",
     "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
     "universal/branch-lifecycle.reference.template.md": "d066c3fce2d06e8a",
     "universal/work-summary-spec.reference.template.md": "d29ca7e680ad715d",
@@ -105,7 +105,7 @@
     "universal/retrieval-integration.reference.template.md": "dcc52c50f20039fc",
     "universal/retrieval-trigger-contract.reference.template.md": "34a8d42d21c79a63",
     "workstream-expert.template.md": "af5c3b474bd5cc7b",
-    "copilot-instructions.template.md": "ee92e95fb749e59b",
+    "copilot-instructions.template.md": "66150ebff034306f",
     "builder/team-builder-copilot-vscode.template.md": "2754dbaacf3814d0",
     "domain/content-enricher.template.md": "5395c3a1e385d1c5",
     "universal/integration-branch.reference.template.md": "755ea869ce55518a",
@@ -660,18 +660,18 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "edd94b94fbc0000e",
+  "manifest_fingerprint": "5b86d2a3577e1648",
   "fingerprint_algo_version": 2,
   "file_hashes": {
-    "orchestrator.agent.md": "04253ebf86c3fac8",
-    "security.agent.md": "24aedefd4a9a70c7",
-    "references/security-vulnerability-watch.reference.md": "a10c1c88a57a4b3c",
-    "references/security-vulnerability-watch.json": "447bb71a8e4c308f",
-    "references/framework-watch.reference.md": "7e36095f65594f3f",
-    "references/cross-agent-coordination.reference.md": "ac4ca446299de4f9",
+    "references/security-vulnerability-watch.reference.md": "9e668dfd0142a490",
+    "references/security-vulnerability-watch.json": "5fb9bec72f9d1ae0",
+    "references/orchestrator-workflows.reference.md": "cc11fb8833e184b6",
+    "references/handoff-request.template.md": "319cc31b4314f747",
     "references/pipeline-graph.md": "665308e0b2d55c1f",
     "references/pipeline-graph.svg": "046efdaa3e6f500c",
+    "orchestrator.agent.md": "04253ebf86c3fac8",
     "navigator.agent.md": "945ae2489c9a0dd4",
+    "security.agent.md": "24aedefd4a9a70c7",
     "code-hygiene.agent.md": "7fa6ebbf87605e2b",
     "adversarial.agent.md": "b4cf19ed097deffb",
     "conflict-auditor.agent.md": "582209d1d1e938b8",
@@ -699,6 +699,7 @@
     "references/ref-lean-4-reference.md": "816fe8da794dcdc3",
     "references/ref-mathlib-reference.md": "fc8f89ad91a8d9ee",
     "references/adjacent-repos.md": "19e3e3eef170ec9a",
+    "references/cross-agent-coordination.reference.md": "ac4ca446299de4f9",
     "references/retrieval-integration.reference.md": "c1294ec7e1465d9b",
     "references/retrieval-trigger-contract.reference.md": "0ee12734f686939b",
     "methods-review-expert.agent.md": "0d2061aa4d5fbc69",
@@ -724,6 +725,16 @@
     "../skills/agentteams-onboard/SKILL.md": "aa7ee71250194f74"
   },
   "front_matter_baseline": {
+    "references/handoff-request.template.md": {
+      "id": "YYYY-Www-<slug>",
+      "from": "<sender-team>",
+      "to": "<target-team>",
+      "date": "YYYY-MM-DD",
+      "target_branch": "<branch-or-worktree>",
+      "status": "open",
+      "updated_at": "YYYY-MM-DDTHH:MM:SSZ",
+      "events_file": "YYYY-Www-<slug>.events.jsonl"
+    },
     "orchestrator.agent.md": {
       "name": "Orchestrator \u2014 mathAgents",
       "description": "\"Coordinates all agent operations for mathAgents: routes work to domain agents, enforces constitutional rules, and closes every multi-file session with a consistency check.\"",
@@ -734,15 +745,6 @@
       "handoffs": "\n  - label: Produce / Revise Deliverable\n    agent: primary-producer\n    prompt: \"A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions.\"\n    send: false\n  - label: Audit Quality\n    agent: quality-auditor\n    prompt: \"A deliverable is ready for quality audit. Provide the file path.\"\n    send: false\n  - label: Repair Cohesion\n    agent: cohesion-repairer\n    prompt: \"A deliverable section has structural cohesion failures. Provide the file and section.\"\n    send: false\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path.\"\n    send: false\n  - label: Convert / Transform Output\n    agent: format-converter\n    prompt: \"Convert a primary deliverable to its secondary format. Provide the source file.\"\n    send: false\n  - label: Manage References / Dependencies\n    agent: reference-manager\n    prompt: \"Perform a reference operation: add, verify, deduplicate, or retire. Describe the operation.\"\n    send: false\n  - label: Compile Final Output\n    agent: output-compiler\n    prompt: \"Assemble and compile the final deliverable from all sources.\"\n    send: false\n  - label: Generate / Revise Diagram\n    agent: visual-designer\n    prompt: \"Generate or revise a diagram. Describe what is needed.\"\n    send: false\n  - label: Navigate Project\n    agent: navigator\n    prompt: \"Locate files, answer structural questions, or regenerate the project map.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"Review the planned action for credentials, destructive operations, or sensitive content.\"\n    send: false\n  - label: Code Hygiene Audit\n    agent: code-hygiene\n    prompt: \"Run a code hygiene audit. Provide scope or 'full' for all rules.\"\n    send: false\n  - label: Adversarial Review\n    agent: adversarial\n    prompt: \"Challenge the presuppositions underlying this plan before execution.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Detect contradictions across project files. Provide scope if targeted.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Decide each flagged conflict: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict.\"\n    send: false\n  - label: Clean Up Artifacts\n    agent: cleanup\n    prompt: \"Remove stale build artifacts, orphaned files, or abandoned drafts.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Project structure or conventions have changed. Sync all affected agent files.\"\n    send: false\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Check agent docs for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Cross-Repository Liaison\n    agent: repo-liaison\n    prompt: \"Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos.\"\n    send: false\n  - label: Summarize Work Period\n    agent: work-summarizer\n    prompt: \"Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period.\"\n    send: false\n  - label: Git Operations\n    agent: git-operations\n    prompt: \"Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed.\"\n    send: false",
       "reasoning-effort": "medium"
     },
-    "security.agent.md": {
-      "name": "Security \u2014 mathAgents",
-      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
-      "tools": "['read', 'search']",
-      "user-invocable": "false",
-      "model": "[\"Claude Opus 4.8 (copilot)\"]",
-      "reasoning-effort": "medium",
-      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Security review is complete. Return to the orchestrator with findings.\"\n    send: false"
-    },
     "navigator.agent.md": {
       "name": "Navigator \u2014 mathAgents",
       "description": "\"Repository structure navigation, project map maintenance, file location lookups, and dependency queries for mathAgents\"",
@@ -751,6 +753,15 @@
       "model": "[\"Claude Opus 4.8 (copilot)\"]",
       "reasoning-effort": "medium",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Navigation query is complete. Here are the structural findings.\"\n    send: false"
+    },
+    "security.agent.md": {
+      "name": "Security \u2014 mathAgents",
+      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
+      "tools": "['read', 'search']",
+      "user-invocable": "false",
+      "model": "[\"Claude Opus 4.8 (copilot)\"]",
+      "reasoning-effort": "medium",
+      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Security review is complete. Return to the orchestrator with findings.\"\n    send: false"
     },
     "code-hygiene.agent.md": {
       "name": "Code Hygiene \u2014 mathAgents",
@@ -1033,6 +1044,19 @@
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "8cff241f0531096dff8e1e7982e54309588a3288354c763c998c40863bc07d85",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/orchestrator-workflows.reference.md": {
+      "workflow_procedures": "b6e832c8bbf3ce011331f71beb24fb283ad600d6d47e72ae2ec4a2a882f5c662"
+    },
+    "references/handoff-request.template.md": {
+      "handoff_request_template": "de7ea3298e98c49a5d835674bd10501c6e6b6717c61ee2da4e23deb473cf3581"
+    },
+    "references/pipeline-graph.md": {
+      "content": "cbc2a04f7e9e0d6b249848189728a186e4ca844205fce7c45ebd23fa5f4bf0ca"
+    },
     "orchestrator.agent.md": {
       "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
       "authority_hierarchy": "f62fc5859a42130d9eb619a34d174e078b8793e94e866cf9ffdb055442310310",
@@ -1040,34 +1064,18 @@
       "update_compatibility_source_pack": "9e7d840aca21251fe36b00cbe4599093060e67a08c712c648eb6e70356aa897d",
       "available_workflows": "db609991d68975165b2fb3adfeb9c0cf36d354926343e4f074bebe2d2c4ad226"
     },
+    "navigator.agent.md": {
+      "workstream_source_map": "17c14e9a0096a09da4e5a39b686c5d9c98a293e74f6e5d276419e0977fc09d81",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41",
+      "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4"
+    },
     "security.agent.md": {
       "security_authority": "65c01769e1409ffda7d241cba6c2e26a321191c0418ddd4a6e64b49457fa6d63",
       "security_rules_invariant": "a47372d16b5da591d2e22b01add2cccb7d03ed1dd25fade416d4c65c87ab7738",
       "threat_intelligence": "53ed6e3804ddacb440580abd7431bacb9957fd554a360d465a6ebe1eb53dc77f",
       "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
       "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "6666065fa591c8333a081208e975e6f40f6cab9cd064ef34007eb2f609f6dc9a",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
-    },
-    "references/framework-watch.reference.md": {
-      "framework_data": "ed57f6beb6ae18ff6d84aef8fbb9f36e56eeb3690611b26c476fcb131f01d400",
-      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
-      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
-    },
-    "references/cross-agent-coordination.reference.md": {
-      "bounded_listeners_security": "980fbda2cb2bd66dc9506b906281247004aafb7b0a00b46add5f147a38a4fd20",
-      "project_coordination_notes": "82ac27534346b181e8ea41a8abf038f44cef05625d7d51c05f6224ba39934f61"
-    },
-    "references/pipeline-graph.md": {
-      "content": "cbc2a04f7e9e0d6b249848189728a186e4ca844205fce7c45ebd23fa5f4bf0ca"
-    },
-    "navigator.agent.md": {
-      "workstream_source_map": "17c14e9a0096a09da4e5a39b686c5d9c98a293e74f6e5d276419e0977fc09d81",
-      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
-      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41",
-      "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4"
     },
     "code-hygiene.agent.md": {
       "content": "ce3d471392399e423474055a42d1c4a50ad99296beaf7290b7f803156c88abfb"
@@ -1197,6 +1205,10 @@
       "registry_header": "70f83686bb45ae0e4776b6998e71faf2da065465bd9c355cf57f10a075036d27",
       "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
       "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
+    },
+    "references/cross-agent-coordination.reference.md": {
+      "bounded_listeners_security": "980fbda2cb2bd66dc9506b906281247004aafb7b0a00b46add5f147a38a4fd20",
+      "project_coordination_notes": "82ac27534346b181e8ea41a8abf038f44cef05625d7d51c05f6224ba39934f61"
     },
     "references/retrieval-integration.reference.md": {
       "content": "c1294ec7e1465d9b6d1f518b22b838b42c8d62b5bc332ffe6c901131b23d2cb3"

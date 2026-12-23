@@ -36,13 +36,13 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 
 > ⚙️ **USER-EDITABLE** — this project's real layout where it differs from the generated Directory Structure and Output Conventions (for example, deliverables under `Projects/*/` rather than one output folder). Where the two disagree, this section is authoritative. `--update` never overwrites it.
 
-- **Private records (local only, gitignored `tmp/`; operator decision D-0, 2026-11-13).** Plans:
-  `tmp/by-week/`. Work summaries: `tmp/private-records/workSummaries/` (not `workSummaries/`). Private reports,
-  handoffs, decision-spec and conditions texts, and the full charter decisions: `tmp/private-records/docs/reports/`,
-  `docs/handoffs/`, `docs/release/` and `docs/charter/03-decisions.md` under `tmp/private-records/`. The tracked
-  `docs/reports/` holds public reports only.
+<!-- PROJECTED-SECTION:BEGIN section=project_layout source=.claude/CLAUDE.md source-sha256=08f0d132546936ca85383b456d61e636d69f9f836fec3516cc734c44e389ddb2 copy-sha256=a12fce38b8ac5839956df3467537e35b1634ac459faa74a6fc2b57669697ce7d mode=reference -->
+> **Referenced from `.claude/CLAUDE.md`** (`## Project Layout`) by agentteams. Read `.claude/CLAUDE.md` for the full authoritative text; this concise reference keeps `AGENTS.md` within Codex's 32 KiB budget.
 
----
+Summary:
+
+- Private records (local only, gitignored tmp/; operator decision D-0, 2026-11-13).
+<!-- PROJECTED-SECTION:END -->
 
 <!-- AGENTTEAMS:BEGIN output_conventions v=1 -->
 ## Output Conventions
@@ -105,13 +105,9 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 <!-- AGENTTEAMS:BEGIN tone_and_style v=2 -->
 ## Tone and Style
 
-Read-only auditor and governance roles (`@security`, `@adversarial`, `@code-hygiene`,
-`@conflict-auditor`, `@navigator`, `@quality-auditor`, `@technical-validator`,
-`@post-production-auditor`, `@module-doc-validator`, `@reference-manager` in read mode) default to
-terse output, ≤200 words unless the task requires longer, to save tokens on audit-and-route turns.
-Producing roles (`@primary-producer`, `@module-doc-author`, `@content-enricher`, `@output-compiler`,
-`@orchestrator` when summarizing a multi-step session) are exempt, emit the deliverable in full, and
-say so in their first line.
+<!-- PROJECTED-SECTION:BEGIN section=tone_and_style source=.claude/CLAUDE.md source-sha256=67c0fc50e1efcf9ab5621707dd58b0ae184dc0a78b16e7c8fb9cca39e75117e6 copy-sha256=ba4f01144de98ecee3fb9742a1dd55158623f0bf2558fb3ee4261479cb54a003 mode=reference -->
+> **Referenced from `.claude/CLAUDE.md`** (`fence:tone_and_style`) by agentteams. Read `.claude/CLAUDE.md` for the full authoritative text; this concise reference keeps `AGENTS.md` within Codex's 32 KiB budget.
+<!-- PROJECTED-SECTION:END -->
 <!-- AGENTTEAMS:END tone_and_style -->
 
 <!-- AGENTTEAMS:BEGIN authority_hierarchy v=1 -->
